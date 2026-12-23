@@ -102,3 +102,25 @@ test("Translated pages point to each other", () => {
     assert.equal(web(page).match(/rel="alternate" hreflang=/g).length, 3, page);
   }
 });
+
+test("Unknown addresses have their own page, in each language, hidden from search engines", () => {
+  for (const [page, lang, home] of [["404.html", "fr", "/"], ["en/404.html", "en", "/en/"]]) {
+    assert.ok(web(page).includes(`<html lang="${lang}">`), page);
+    assert.ok(web(page).includes('<meta name="robots" content="noindex">'), page);
+    assert.ok(web(page).includes(`action="${home}"`), page);
+  }
+});
+
+test("Every internal link and file of the website leads somewhere", () => {
+  const pages = ["index.html", "methode.html", "404.html", "en/index.html", "en/how-it-works.html", "en/404.html"];
+  for (const page of pages) {
+    const links = [...web(page).matchAll(/(?:href|src|action)="(\/[^"]*)"/g)].map((match) => match[1]);
+    assert.ok(links.length > 5, page);
+    for (const link of links) {
+      const [path, anchor] = link.replace(/\?[^#]*/, "").split("#");
+      const file = path.endsWith("/") ? `${path}index.html` : /\.\w+$/.test(path) ? path : `${path}.html`;
+      assert.doesNotThrow(() => web(file.slice(1)), `${page}: ${link}`);
+      if (anchor) assert.ok(web(file.slice(1)).includes(`id="${anchor}"`), `${page}: ${link}`);
+    }
+  }
+});
