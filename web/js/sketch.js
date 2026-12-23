@@ -1,11 +1,11 @@
-// Le croquis : une page web dessinée au trait, avec le numéro de chaque point
-// à l'endroit où il se situe. C'est un schéma, pas une image du vrai site.
+// The sketch: a web page drawn by hand, with the number of each finding
+// where it belongs. It is a diagram, not a picture of the real website.
 import { el, svg, texts } from './dom.js';
 
 const NUMBER_SIZE = 25;
 const NUMBERS_PER_ROW = 3;
 
-// Pour chaque zone : les règles concernées, l'endroit visé, et le côté où écrire les numéros.
+// For each zone: the rules it covers, the spot it points to, and the side where numbers go.
 const ZONES = [
   { name: 'tab', rules: ['title', 'favicon'], target: [116, 25], side: 'left' },
   { name: 'address', rules: ['https', 'https-redirect', 'mixed-content', 'hsts', 'nosniff', 'frame-protection'], target: [338, 52], side: 'right' },
@@ -36,7 +36,7 @@ export function sketch(findings) {
     el('figcaption', { class: 'discret' }, t.caption));
 }
 
-// --- Le dessin -------------------------------------------------------------
+// --- The drawing -----------------------------------------------------------
 
 function page() {
   return svg('g', { class: 'encre' },
@@ -89,7 +89,7 @@ function stopwatch() {
     path('M365 106v-6M360 100h10M365 118l4-6M374 109l3-3'));
 }
 
-// --- Les numéros et leurs flèches ------------------------------------------
+// --- The numbers and their arrows ------------------------------------------
 
 function callout({ numbers, target: [x, y], side }) {
   const rows = Math.ceil(numbers.length / NUMBERS_PER_ROW);
@@ -115,19 +115,19 @@ function arrowPath(x1, y1, x2, y2, head) {
   return `M${x1} ${y1 + 1}Q${(x1 + x2) / 2} ${y1 - 3} ${x2} ${y2}M${x2 + head} ${y2 - 5}L${x2} ${y2}L${x2 + head} ${y2 + 5}`;
 }
 
-// --- Traits à main levée ----------------------------------------------------
+// --- Hand-drawn strokes ----------------------------------------------------
 
 function path(d) {
   return svg('path', { d });
 }
 
-// Une ligne un peu courbe, comme tracée sans règle.
+// A slightly curved line, as if drawn without a ruler.
 function line(x1, y1, x2, y2, className = '') {
   const bend = (x1 + y1) % 2 === 0 ? 1.2 : -1.2;
   return svg('path', { class: className, d: `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 + bend} ${x2} ${y2}` });
 }
 
-// Un cadre dont les traits dépassent légèrement aux coins.
+// A box whose strokes stick out a little at the corners.
 function box(x, y, width, height) {
   const right = x + width;
   const bottom = y + height;

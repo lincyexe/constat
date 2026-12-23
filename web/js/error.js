@@ -1,4 +1,4 @@
-// Écran d'erreur : le message de l'API tel quel, puis quoi faire ensuite.
+// Error screen: the message of the API as is, then what to do next.
 import { el, texts } from './dom.js';
 import { shortAddress } from './format.js';
 

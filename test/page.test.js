@@ -5,7 +5,7 @@ import { hasEmailAddress } from "../lib/patterns.js";
 import { hasFrenchPhone } from "../lib/phone.js";
 
 describe("page.js — extractPageFacts (Node pur)", () => {
-  it("extrait les métadonnées, titres, images, accessibilité, liens et ressources", () => {
+  it("extracts metadata, headings, images, accessibility, links and resources", () => {
     const html = `<!doctype html>
       <html lang="fr-FR">
       <head>
@@ -84,7 +84,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
     assert.ok(res.resources.some((r) => r.url === "https://commerce.fr/boutique/css/app.css"));
   });
 
-  it("détecte les téléphones français et adresses e-mail sans faux positifs évidents", () => {
+  it("detects French phone numbers and email addresses without obvious false positives", () => {
     for (const ok of [
       "Appelez le 03 89 45 67 89",
       "Mobile : 06.12.34.56.78",
@@ -95,7 +95,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
       "Intl 00 33 1 23 45 67 89",
       "Espace insécable 03\u00a089\u202f45\u00a067\u00a089",
     ]) {
-      assert.equal(hasFrenchPhone(ok), true, `devrait détecter : ${ok}`);
+      assert.equal(hasFrenchPhone(ok), true, `should detect: ${ok}`);
     }
 
     for (const ko of [
@@ -104,7 +104,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
       "Prix 12,50 €",
       "Année 2026",
     ]) {
-      assert.equal(hasFrenchPhone(ko), false, `ne devrait pas détecter : ${ko}`);
+      assert.equal(hasFrenchPhone(ko), false, `should not detect: ${ko}`);
     }
 
     assert.equal(hasEmailAddress("Contact : bonjour@boulangerie-dupont.fr !"), true);
@@ -120,7 +120,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
     assert.equal(pageWithNbsp.html.email, false);
   });
 
-  it("compte textLength exactement jusqu'à 5 000 puis plafonne à 5 000", () => {
+  it("counts textLength exactly up to 5,000, then stops at 5,000", () => {
     const shortHtml =
       "<!doctype html><head><title>Ignoré</title></head>" +
       "<body><script>const x='ignoré';</script><p>Bonjour   le\nmonde</p></body>";
@@ -132,7 +132,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
     assert.equal(longRes.html.textLength, 5000);
   });
 
-  it("détecte les pages anti-robot et les pages jsRendered", () => {
+  it("detects anti-bot pages and jsRendered pages", () => {
     const cf = extractPageFacts(
       '<html><head><title>Just a moment...</title></head><body><p>Vérification</p></body></html>',
       { finalUrl: "https://ex.fr/" },
@@ -147,7 +147,7 @@ describe("page.js — extractPageFacts (Node pur)", () => {
     assert.equal(spa.html.jsRendered, true);
   });
 
-  it("reste linéaire (< 500 ms) sur des pages hostiles de 1 Mo", () => {
+  it("stays linear on hostile 1 MB pages", () => {
     const ONE_MB = 1024 * 1024;
     const cases = [
       ["'<' répété 1 Mo", "<".repeat(ONE_MB)],
@@ -177,12 +177,12 @@ describe("page.js — extractPageFacts (Node pur)", () => {
   });
 });
 
-it("Un <h1> mal fermé s'arrête à la fin de titre suivante, comme dans un navigateur", () => {
+it("A badly closed <h1> stops at the next heading end tag, as in a browser", () => {
   const { html: facts } = extractPageFacts("<body><h1>Ma boutique</h2><p>Tout le reste</p></body>", { finalUrl: "https://a.fr/" });
   assert.deepEqual(facts.h1, ["Ma boutique"]);
 });
 
-it("Un lien masqué aux lecteurs vocaux n'est pas compté sans nom", () => {
+it("A link hidden from screen readers is not counted as nameless", () => {
   const html = '<body><a href="/1" aria-hidden="true"></a><a href="/2"></a><button aria-hidden="true"></button></body>';
   const { html: facts } = extractPageFacts(html, { finalUrl: "https://a.fr/" });
   assert.equal(facts.links.withoutName, 1);

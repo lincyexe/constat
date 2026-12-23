@@ -12,8 +12,8 @@ import { formatDate } from "../web/js/format.js";
 import { reportView } from "../web/js/report.js";
 import { makeGoodFacts } from "./fixtures/facts.js";
 
-describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () => {
-  it("5 — X-Robots-Tag visant un autre robot (GPTBot, bingbot) ne bloque pas Google", () => {
+describe("Accuracy and interface fixes (defects 5 to 12, 14 and 15)", () => {
+  it("5 — X-Robots-Tag aimed at another robot (GPTBot, bingbot) does not block Google", () => {
     const html = "<!doctype html><html lang='fr'><head><title>Boulangerie Martin — Mulhouse</title></head><body><h1>Bonjour</h1></body></html>";
     const parsed = extractPageFacts(html, {
       finalUrl: "https://shop.fr/",
@@ -24,7 +24,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     );
     assert.equal(rule.status, "ok");
 
-    // Même chose si la règle reçoit directement la chaîne brute.
+    // Same thing when the rule receives the raw string directly.
     assert.equal(
       RULES_BY_ID.indexable.evaluate(
         makeGoodFacts({ robotsBlocksAll: false, html: { robotsMeta: "bingbot: noindex" } }),
@@ -32,7 +32,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
       "ok",
     );
 
-    // En revanche, googlebot: noindex bloque bien Google.
+    // However, googlebot: noindex does block Google.
     const blocked = extractPageFacts(html, {
       finalUrl: "https://shop.fr/",
       xRobotsTag: "GPTBot: noindex, googlebot: noindex",
@@ -45,7 +45,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     );
   });
 
-  it("6 — robots.txt : Crawl-delay ne sépare pas les groupes (comme Google), /* et /$ bloquent, timeout -> null", async () => {
+  it("6 — robots.txt: Crawl-delay does not split groups (like Google), /* and /$ block, timeout -> null", async () => {
     const runRobots = async (robotsResFactory) => {
       const fakeFetch = async (url, init) => {
         if (url === "https://shop.fr/robots.txt") return robotsResFactory(init);
@@ -98,7 +98,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(dripping.robotsBlocksAll, null);
   });
 
-  it("7 — HTML5 minifié : un attribut non guillemeté finissant par '/' n'est pas auto-fermant", () => {
+  it("7 — minified HTML5: an unquoted attribute ending with '/' is not self-closing", () => {
     const html =
       "<!doctype html><html lang=fr><head><base href=https://boulangerie.fr/boutique/>" +
       "<title>Boulangerie Martin</title></head><body>" +
@@ -114,7 +114,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(parsed.resources[0]?.url, "https://boulangerie.fr/boutique/pain.jpg");
   });
 
-  it("8 — décode les entités HTML (&amp;) dans les attributs d'URL", () => {
+  it("8 — decodes HTML entities (&amp;) in URL attributes", () => {
     const html = `<!doctype html><html lang="fr"><head>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato&amp;display=swap">
       <link rel="canonical" href="https://shop.fr/?page=home&amp;lang=fr">
@@ -133,7 +133,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(parsed.html.legalLink?.href, "https://shop.fr/index.php?p=legal&lang=fr");
   });
 
-  it("9 — icônes <svg> : <svg><title> et aria-label enfant nomment les liens/boutons/H1 sans fausser titleCount", () => {
+  it("9 — <svg> icons: <svg><title> and a child aria-label name links/buttons/H1 without skewing titleCount", () => {
     const html1 = `<!doctype html><html lang="fr"><head><title>Boulangerie Martin — Mulhouse</title></head><body>
       <h1><svg viewBox="0 0 100 20"><title>Boulangerie Martin</title><path d="M0 0"/></svg></h1>
       <button><svg viewBox="0 0 24 24"><title>Ouvrir le menu</title><path d="M0 0"/></svg></button>
@@ -144,9 +144,9 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     const p1 = extractPageFacts(html1, { finalUrl: "https://shop.fr/" });
     assert.deepEqual(p1.html.h1, ["Boulangerie Martin"]);
     assert.equal(p1.html.buttons.withoutName, 0);
-    assert.equal(p1.html.links.withoutName, 1, "seul le lien avec icône aria-hidden sans nom doit manquer de nom");
+    assert.equal(p1.html.links.withoutName, 1, "only the link with a nameless aria-hidden icon should lack a name");
 
-    // HTML5 sans balise <body> explicite + <svg><title>
+    // HTML5 without an explicit <body> tag + <svg><title>
     const html2 = `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Boulangerie Martin — Mulhouse</title>
       <header><a href="/"><svg><title>Logo</title></svg></a></header>
       <main><h1>Bienvenue</h1></main>`;
@@ -154,7 +154,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(p2.html.titleCount, 1);
   });
 
-  it("10 — frame-protection : refuse CSP frame-ancestors * et accepte les en-têtes XFO/CSP multiples", async () => {
+  it("10 — frame-protection: rejects CSP frame-ancestors * and accepts multiple XFO/CSP headers", async () => {
     const checkHeaders = async (headers) => {
       const fakeFetch = async (url) => {
         if (url === "https://shop.fr/") {
@@ -185,7 +185,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(await checkHeaders(twoCsp), true);
   });
 
-  it("11 — détecte les téléphones/e-mails/liens français courants sans faux positifs sur dates ou prix", () => {
+  it("11 — detects common French phone numbers and emails without false positives on dates or prices", () => {
     for (const ok of [
       "+33-3-89-12-34-56",
       "+33.3.89.12.34.56",
@@ -193,7 +193,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
       "03/89/12/34/56",
       "03 - 89 - 12 - 34 - 56",
     ]) {
-      assert.equal(hasFrenchPhone(ok), true, `devrait reconnaître ${ok}`);
+      assert.equal(hasFrenchPhone(ok), true, `should recognize ${ok}`);
     }
 
     for (const ko of [
@@ -203,7 +203,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
       "Le 03-12-2026 14h30",
       "Prix : 01 234,50 €",
     ]) {
-      assert.equal(hasFrenchPhone(ko), false, `ne devrait pas reconnaître ${ko}`);
+      assert.equal(hasFrenchPhone(ko), false, `should not recognize ${ko}`);
     }
 
     const htmlPhoneEntities =
@@ -228,7 +228,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.ok(pLinks.privacyLink);
   });
 
-  it("12 — ne compte pas dns-prefetch/preconnect ni <script type='text/plain'> comme traceurs actifs", () => {
+  it("12 — does not count dns-prefetch/preconnect or <script type='text/plain'> as active trackers", () => {
     const html = `<!doctype html><html lang="fr"><head>
       <link rel="dns-prefetch" href="//www.google-analytics.com">
       <link rel="preconnect" href="https://connect.facebook.net">
@@ -240,12 +240,12 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(parsed.resources.length, 0);
   });
 
-  it("14 — interface web/js : résiste aux champs null/vides et distingue une erreur serveur non JSON", async () => {
-    // 1. formatDate sur "" et null
+  it("14 — web/js interface: survives null/empty fields and tells a non-JSON server error apart", async () => {
+    // 1. formatDate on "" and null
     assert.equal(formatDate(""), "");
     assert.equal(formatDate(null), "");
 
-    // 2. api.js sur HTML 502, JSON null et JSON sans .error
+    // 2. api.js on a 502 HTML page, null JSON and JSON without .error
     const origFetch = globalThis.fetch;
     try {
       globalThis.fetch = async () =>
@@ -272,7 +272,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
       globalThis.fetch = origFetch;
     }
 
-    // 3. reportView & errorView dans un DOM minimal
+    // 3. reportView & errorView in a minimal DOM
     class FakeNode {
       constructor(tag) {
         this.tagName = tag;
@@ -295,7 +295,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     emptyReport.findings[0].evidence = null;
     assert.doesNotThrow(() => renderWith(fakePage, "fr", () => reportView(emptyReport)));
 
-    // Une erreur serveur non JSON ne mentionne pas de connexion internet
+    // A non-JSON server error does not mention the internet connection
     const errNode = renderWith(fakePage, "fr", () =>
       errorView({ code: "SERVER_ERROR", message: "Constat ne répond pas pour le moment." }, "shop.fr"));
     const allText = [];
@@ -309,7 +309,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.equal(rendered.toLowerCase().includes("connexion internet"), false);
   });
 
-  it("15 — XHTML : <script ... /> auto-fermant seulement en application/xhtml+xml, xml:lang en repli partout", async () => {
+  it("15 — XHTML: self-closing <script ... /> only in application/xhtml+xml, xml:lang as a fallback everywhere", async () => {
     const xhtmlDoc =
       '<?xml version="1.0" encoding="UTF-8"?>' +
       '<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr">' +
@@ -331,7 +331,7 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
     assert.deepEqual(asXhtml.html.h1, ["Bienvenue"]);
     assert.equal(asXhtml.html.legalLink?.text, "Mentions légales");
 
-    // En text/html, un navigateur ne ferme pas <script ... />, mais xml:lang reste lu en repli sur <html>.
+    // In text/html, a browser does not close <script ... />, but xml:lang is still read as a fallback on <html>.
     const asHtml = await runWithType("text/html; charset=utf-8");
     assert.equal(asHtml.html.lang, "fr");
     assert.deepEqual(asHtml.html.h1, []);

@@ -1,9 +1,9 @@
-// Point de départ : l'adresse de la page décide de ce qu'on affiche.
-//   /                    l'accueil (déjà dans index.html)
-//   /?site=exemple.fr    lance l'analyse
-//   /?exemple            montre le rapport d'exemple
-// En anglais : /en/, /en/?site=example.com, /en/?example
-// Chaque écran a sa propre adresse : le bouton Précédent marche sans code en plus.
+// Starting point: the address of the page decides what is shown.
+//   /                    the home page (already in index.html)
+//   /?site=example.com   runs the analysis
+//   /?exemple            shows the sample report
+// In English: /en/, /en/?site=example.com, /en/?example
+// Every screen has its own address, so the Back button works without extra code.
 import { texts } from './dom.js';
 import { actionBar } from './actions.js';
 import { fetchExample, fetchReport } from './api.js';
@@ -46,7 +46,7 @@ async function run(name, getReport) {
   }
 }
 
-// Remplace l'écran, le dit aux lecteurs d'écran et place le focus sur le titre.
+// Replaces the screen, tells screen readers and moves the focus to the title.
 function show(view, message) {
   result.replaceChildren(view);
   announcer.textContent = message;

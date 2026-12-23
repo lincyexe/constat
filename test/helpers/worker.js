@@ -1,5 +1,5 @@
-// Lance un Worker Miniflare local (127.0.0.1 uniquement) avec un faux Internet (outboundService).
-// Permet de tester HTMLRewriter et la Cache API sans jamais contacter un vrai site.
+// Starts a local Miniflare Worker (127.0.0.1 only) with a fake Internet (outboundService).
+// Makes it possible to test the Cache API without ever contacting a real site.
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,7 +52,7 @@ const stubReportPlugin = {
 };
 
 /**
- * Réponse sentinelle demandant au Worker de simuler un échec réseau (DNS / TCP / TLS).
+ * Sentinel response asking the Worker to simulate a network failure (DNS / TCP / TLS).
  */
 export function networkErrorResponse() {
   return new MfResponse(null, {
@@ -61,19 +61,19 @@ export function networkErrorResponse() {
   });
 }
 
-/** Vrai si le collecteur demande seulement la taille d'un fichier. */
+/** True if the collector only asks for the size of a file. */
 export function isWeighing(request) {
   return request.headers.get("range") === "bytes=0-0";
 }
 
-/** Réponse partielle d'un octet, qui annonce la taille totale du fichier. */
+/** One-byte partial response, which announces the total size of the file. */
 export function sizeResponse(totalBytes) {
   return new MfResponse("x", { status: 206, headers: { "content-range": `bytes 0-0/${totalBytes}` } });
 }
 
 /**
- * Construit un Worker de test qui expose soit `collect()`, soit `handleAudit()`.
- * Le gestionnaire `setOutbound(fn)` peut être remplacé entre chaque test sans redémarrer Miniflare.
+ * Builds a test Worker that exposes either `collect()` or `handleAudit()`.
+ * The `setOutbound(fn)` handler can be replaced between tests without restarting Miniflare.
  */
 export async function createTestWorker(mode) {
   const entrySource =

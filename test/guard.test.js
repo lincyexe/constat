@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { checkUrl, hasExplicitProtocol } from "../lib/guard.js";
 
 describe("guard.js — checkUrl", () => {
-  it("accepte les adresses HTTP et HTTPS valides", () => {
+  it("accepts valid HTTP and HTTPS addresses", () => {
     assert.deepEqual(checkUrl("https://boulangerie-dupont.fr"), {
       ok: true,
       url: "https://boulangerie-dupont.fr/",
@@ -14,7 +14,7 @@ describe("guard.js — checkUrl", () => {
     });
   });
 
-  it("ajoute https:// quand le protocole est absent et supprime les fragments", () => {
+  it("adds https:// when the protocol is missing and removes fragments", () => {
     assert.equal(hasExplicitProtocol("boulangerie-dupont.fr"), false);
     assert.equal(hasExplicitProtocol("https://boulangerie-dupont.fr"), true);
     assert.deepEqual(checkUrl("  boulangerie-dupont.fr/contact#bas  "), {
@@ -23,7 +23,7 @@ describe("guard.js — checkUrl", () => {
     });
   });
 
-  it("normalise les majuscules, le point final et les noms internationaux (IDN)", () => {
+  it("normalizes uppercase letters, the trailing dot and international names (IDN)", () => {
     assert.deepEqual(checkUrl("HTTPS://BOULANGERIE-DUPONT.FR./Contact"), {
       ok: true,
       url: "https://boulangerie-dupont.fr/Contact",
@@ -33,7 +33,7 @@ describe("guard.js — checkUrl", () => {
     assert.equal(idn.url, "https://xn--caf-mulhouse-deb.fr/menu");
   });
 
-  it("autorise uniquement les ports vides, 80 et 443", () => {
+  it("only allows empty ports, 80 and 443", () => {
     assert.equal(checkUrl("https://boulangerie-dupont.fr:443/").ok, true);
     assert.equal(checkUrl("http://boulangerie-dupont.fr:80/").ok, true);
     assert.equal(checkUrl("https://boulangerie-dupont.fr:80/").ok, true);
@@ -51,7 +51,7 @@ describe("guard.js — checkUrl", () => {
     });
   });
 
-  it("refuse toute adresse IP (v4, v6, décimale, hexadécimale, octale, raccourcie)", () => {
+  it("refuses any IP address (v4, v6, decimal, hexadecimal, octal, shortened)", () => {
     const ips = [
       "http://127.0.0.1/",
       "https://127.0.0.1./",
@@ -80,7 +80,7 @@ describe("guard.js — checkUrl", () => {
     }
   });
 
-  it("refuse localhost, les noms sans point, les suffixes privés et constat-web.pages.dev", () => {
+  it("refuses localhost, names without a dot, private suffixes and constat-web.pages.dev", () => {
     const blocked = [
       "http://localhost/",
       "http://LOCALHOST/",
@@ -112,7 +112,7 @@ describe("guard.js — checkUrl", () => {
     }
   });
 
-  it("refuse les identifiants, mauvais protocoles, caractères de contrôle et URL trop longues", () => {
+  it("refuses credentials, wrong protocols, control characters and overlong URLs", () => {
     const invalid = [
       "",
       "   ",
@@ -143,7 +143,7 @@ describe("guard.js — checkUrl", () => {
     }
   });
 
-  it("permet de refuser l'ajout implicite de protocole pour les redirections et ressources", () => {
+  it("can refuse to add a protocol implicitly for redirects and resources", () => {
     assert.deepEqual(
       checkUrl("boulangerie-dupont.fr", { allowImplicitProtocol: false }),
       { ok: false, code: "INVALID_URL" },

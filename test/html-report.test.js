@@ -1,4 +1,4 @@
-// Rapport HTML autonome : complet, sans requête réseau, et sans rien exécuter de ce qui vient du site.
+// Standalone HTML report: complete, without network requests, and without running anything that comes from the site.
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -13,7 +13,7 @@ const web = (path) => fs.readFileSync(new URL(`../web/${path}`, import.meta.url)
 const hash = (text) => `'sha256-${createHash("sha256").update(text).digest("base64")}'`;
 const HOSTILE = `</title></style></script><script>alert(1)</script><img src=x onerror="alert(1)">'"&`;
 
-test("Une page complète dans chaque langue, avec chaque point du rapport", () => {
+test("A complete page in each language, with every finding of the report", () => {
   for (const lang of ["en", "fr"]) {
     const report = generateExampleReport(lang);
     const html = renderHtml(report, { lang });
@@ -25,14 +25,14 @@ test("Une page complète dans chaque langue, avec chaque point du rapport", () =
   }
 });
 
-test("Aucune ressource extérieure ; tous les liens sont absolus ou internes", () => {
+test("No external resource; every link is absolute or internal", () => {
   const html = renderHtml(generateExampleReport("en"), { lang: "en" });
   assert.doesNotMatch(html, /<(?:img|link|iframe|object|embed)\b|<[^>]*\ssrc=|@import/);
   for (const [, url] of html.matchAll(/url\('([^']{0,30})/g)) assert.match(url, /^data:font\/woff2;base64,/);
   for (const [, href] of html.matchAll(/ href="([^"]*)"/g)) assert.match(href, /^(?:https:\/\/|#)/);
 });
 
-test("Les empreintes de la CSP correspondent exactement au script et aux styles", () => {
+test("The CSP hashes match the script and the styles exactly", () => {
   const html = renderHtml(generateExampleReport("en"), { lang: "en" });
   const [, policy] = html.match(/Content-Security-Policy" content="([^"]+)"/);
   const [, script] = html.match(/<script>([^]*?)<\/script>/);
@@ -40,11 +40,11 @@ test("Les empreintes de la CSP correspondent exactement au script et aux styles"
   assert.ok(policy.includes(`script-src ${hash(script)}`));
   assert.ok(policy.includes(`style-src ${hash(style)}`));
   assert.ok(policy.startsWith("default-src 'none'"));
-  // Un attribut style serait bloqué par cette règle : le rapport ne doit pas en contenir.
+  // A style attribute would be blocked by this policy: the report must not contain any.
   assert.doesNotMatch(html, /\sstyle="/);
 });
 
-test("Un texte hostile reste du texte, où qu'il apparaisse", () => {
+test("Hostile text stays text, wherever it appears", () => {
   const report = generateExampleReport("en");
   const finding = { ...report.findings[0], title: HOSTILE, detail: HOSTILE, evidence: [HOSTILE], why: HOSTILE, fix: HOSTILE };
   const html = renderHtml(
@@ -56,7 +56,7 @@ test("Un texte hostile reste du texte, où qu'il apparaisse", () => {
   assert.equal(html.match(/<\/style>/g).length, 1);
 });
 
-test("Le petit document refuse le code et les adresses dangereuses", () => {
+test("The small document refuses dangerous code and addresses", () => {
   const link = nodeDocument.createElement("a");
   assert.throws(() => link.setAttribute("onclick", "alert(1)"));
   assert.throws(() => nodeDocument.createElement("a b"));
@@ -64,31 +64,31 @@ test("Le petit document refuse le code et les adresses dangereuses", () => {
   assert.equal(String(link), "<a></a>");
 });
 
-test("Le code d'un conseil garde ses guillemets droits, pour être copié tel quel", () => {
+test("Code inside advice keeps its straight quotes, so it can be copied as is", () => {
   const html = renderHtml(generateExampleReport("en"), { lang: "en" });
   assert.ok(html.includes("<code>loading=&quot;lazy&quot;</code>"));
 });
 
-test("« Prepared by » n'apparaît que si un auteur est donné", () => {
+test("The author line only appears when an author is given", () => {
   const report = generateExampleReport("en");
   assert.ok(renderHtml(report, { lang: "en", author: "Jane Doe" }).includes("Prepared by Jane Doe"));
   assert.ok(!renderHtml(report, { lang: "en" }).includes("Prepared by"));
 });
 
-test("Les traits de stylo sont les mêmes sur les pages du site et dans le rapport", () => {
+test("The pen strokes are the same on the pages of the site and in the report", () => {
   for (const page of ["index.html", "en/index.html"]) {
     for (const [name, symbol] of Object.entries(STROKES)) assert.ok(web(page).includes(symbol), `${page} : ${name}`);
   }
 });
 
-test("Le site a les mêmes textes dans les deux langues", () => {
+test("The site has the same texts in both languages", () => {
   const keys = (value, prefix = "") => typeof value === "object"
     ? Object.entries(value).flatMap(([key, item]) => keys(item, `${prefix}.${key}`))
     : [prefix];
   assert.deepEqual(keys(TEXTS.en), keys(TEXTS.fr));
 });
 
-test("L'extrait de la page d'accueil correspond au rapport d'exemple, dans chaque langue", () => {
+test("The excerpt on the home page matches the example report, in each language", () => {
   for (const [lang, page] of [["fr", "index.html"], ["en", "en/index.html"]]) {
     const { score, host } = generateExampleReport(lang);
     assert.ok(web(page).includes(`<strong>${score}</strong><span>/100</span>`), page);
@@ -96,7 +96,7 @@ test("L'extrait de la page d'accueil correspond au rapport d'exemple, dans chaqu
   }
 });
 
-test("Les pages traduites se renvoient l'une à l'autre", () => {
+test("Translated pages point to each other", () => {
   for (const [page, other] of [["index.html", "/en/"], ["en/index.html", "/"], ["methode.html", "/en/how-it-works"], ["en/how-it-works.html", "/methode"]]) {
     assert.ok(web(page).includes(`<a href="${other}" hreflang=`), page);
     assert.equal(web(page).match(/rel="alternate" hreflang=/g).length, 3, page);

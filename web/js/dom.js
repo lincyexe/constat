@@ -1,10 +1,10 @@
-// Petites aides pour fabriquer la page sans jamais utiliser innerHTML.
+// Small helpers to build the page without ever using innerHTML.
 import { TEXTS, normalizeLang } from './texts.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-// Dans le navigateur : la page et sa langue. Dans Node, le rapport HTML autonome
-// fournit un document de remplacement (lib/html-report/document.js).
+// In the browser: the page and its language. In Node, the standalone HTML report
+// provides a replacement document (lib/html-report/document.js).
 let page = globalThis.document;
 let lang = normalizeLang(page?.documentElement.lang);
 
@@ -26,8 +26,8 @@ export function texts() {
   return TEXTS[lang];
 }
 
-// el('p', { class: 'verdict' }, 'Bonjour', autreElement)
-// Le texte est toujours ajouté comme du texte : un rapport ne peut pas glisser de HTML ici.
+// el('p', { class: 'verdict' }, 'Hello', otherElement)
+// Text is always added as text: a report can't slip HTML in here.
 export function el(tag, attributes = {}, ...children) {
   return fill(page.createElement(tag), attributes, children);
 }
@@ -51,8 +51,8 @@ function textNode(value) {
   return node;
 }
 
-// Un conseil peut contenir du code entre accents graves : « ajoutez `<h1>Titre</h1>` ».
-// Le code garde ses guillemets droits, pour pouvoir être copié tel quel.
+// Advice may contain code between backticks: "add `<h1>Title</h1>`".
+// Code keeps its straight quotes, so that it can be copied as is.
 export function advice(text) {
   return text.split('`').map((part, index) => {
     if (index % 2 === 0) return part;
@@ -62,7 +62,7 @@ export function advice(text) {
   });
 }
 
-// Typographie fine : règles françaises en français, apostrophes et guillemets courbes en anglais.
+// Fine typography: French rules in French, curly apostrophes and quotes in English.
 export function typography(text) {
   if (lang === 'en') {
     return text
@@ -78,7 +78,7 @@ export function typography(text) {
     .replace(/(\d) (?=\d{3}\b|Mo\b|Ko\b|ms\b|s\b|%)/g, '$1\u00a0');
 }
 
-// Un trait de stylo défini dans index.html : coche, croix, barre, question ou cercle.
+// A pen stroke defined in index.html: check, cross, bar, question mark or circle.
 export function stroke(name, className = 'trait') {
   return svg('svg', { class: className, 'aria-hidden': 'true' }, svg('use', { href: `#trait-${name}` }));
 }

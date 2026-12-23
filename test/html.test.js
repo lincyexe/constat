@@ -30,8 +30,8 @@ function collectTokens(html, options) {
   return { opens, closes, texts, raws };
 }
 
-describe("html.js — lecteur de balises en une passe", () => {
-  it("ignore les commentaires (fermés, courts et non fermés), doctype, CDATA et <?...?>", () => {
+describe("html.js — one-pass tag reader", () => {
+  it("ignores comments (closed, short and unclosed), doctype, CDATA and <?...?>", () => {
     const html =
       '<!DOCTYPE html><?xml version="1.0"?>' +
       '<!-- commentaire <b>ignoré</b> -->' +
@@ -46,13 +46,13 @@ describe("html.js — lecteur de balises en une passe", () => {
     assert.deepEqual(texts, ["Visible"]);
   });
 
-  it("gère un bloc CDATA non fermé en fin de document", () => {
+  it("handles an unclosed CDATA block at the end of the document", () => {
     const { opens, texts } = collectTokens("<p>Avant</p><![CDATA[<div>jamais fermé");
     assert.deepEqual(opens.map((o) => o.tag), ["p"]);
     assert.deepEqual(texts, ["Avant"]);
   });
 
-  it("lit les attributs (guillemets doubles, simples, sans guillemets, booléens, casse, doublons, '>' dans guillemets)", () => {
+  it("reads attributes (double quotes, single quotes, no quotes, booleans, case, duplicates, '>' inside quotes)", () => {
     const html =
       `<A HREF="/premier" href="/second" Title = "1 > 0" data-s='a > b' width=800 disabled alt="">` +
       `Lien</A><IMG SRC="/a.jpg" ALT="Logo"/>`;
@@ -79,7 +79,7 @@ describe("html.js — lecteur de balises en une passe", () => {
     assert.deepEqual(texts, ["Lien"]);
   });
 
-  it("n'extrait que les attributs demandés quand wantedAttrs est fourni", () => {
+  it("only extracts the requested attributes when wantedAttrs is given", () => {
     const { opens } = collectTokens(
       '<div class="grosse classe" style="color:red" id="bloc-1" data-x="123"></div>',
       { wantedAttrs: new Set(["id"]) },
@@ -87,7 +87,7 @@ describe("html.js — lecteur de balises en une passe", () => {
     assert.deepEqual(opens[0].attrs, { id: "bloc-1" });
   });
 
-  it("gère proprement les balises coupées en fin de document", () => {
+  it("cleanly handles tags cut at the end of the document", () => {
     const t1 = collectTokens('<p>OK</p><div class="coupe');
     assert.deepEqual(t1.opens.map((o) => o.tag), ["p"]);
     assert.deepEqual(t1.texts, ["OK"]);
@@ -100,7 +100,7 @@ describe("html.js — lecteur de balises en une passe", () => {
     assert.deepEqual(t3.texts, ["Fin<"]);
   });
 
-  it("gère les contenus bruts (script, style, textarea, title) et ignore noscript et template", () => {
+  it("handles raw content (script, style, textarea, title) and ignores noscript and template", () => {
     const html =
       "<title>Titre &amp; <b>brut</b></title>" +
       "<style>body > p { content: '<div>'; }</style>" +
@@ -120,7 +120,7 @@ describe("html.js — lecteur de balises en une passe", () => {
     ]);
   });
 
-  it("gère <script> contenant '</', '<!--' fermé, '<!--' non fermé et double échappement HTML5", () => {
+  it("handles <script> containing '</', a closed '<!--', an unclosed '<!--' and HTML5 double escaping", () => {
     const html =
       '<script>const a = "</" + "script>"; const b = "</div >";</script>' +
       '<script><!-- const c = 1; // --></script>' +
@@ -136,20 +136,20 @@ describe("html.js — lecteur de balises en une passe", () => {
     assert.ok(raws[3].text.includes('"<script>x</script>"'));
   });
 
-  it("conserve les '<' isolés dans du texte", () => {
+  it("keeps lone '<' characters in text", () => {
     const { opens, texts } = collectTokens("<p>2 < 3 et 5 > 4, a<3, <<<</p>");
     assert.deepEqual(opens.map((o) => o.tag), ["p"]);
     assert.deepEqual(texts, ["2 < 3 et 5 > 4, a<3, <<<"]);
   });
 
-  it("décode les entités HTML nommées, décimales et hexadécimales", () => {
+  it("decodes named, decimal and hexadecimal HTML entities", () => {
     assert.equal(
       decodeHtmlEntities("Boulangerie &amp; P&acirc;tisserie &#39;L&#x27;&eacute;pi&#x20AC; &inconnue;"),
       "Boulangerie & Pâtisserie 'L'épi€ &inconnue;",
     );
   });
 
-  it("reste linéaire (< 500 ms) sur des pages hostiles de 1 Mo", () => {
+  it("stays linear on hostile 1 MB pages", () => {
     const ONE_MB = 1024 * 1024;
     const cases = [
       ["'<' répété 1 Mo", "<".repeat(ONE_MB)],

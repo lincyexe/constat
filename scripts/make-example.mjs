@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { buildReport } from "../lib/report.js";
 
-// Faits fictifs reproductibles pour le commerce imaginaire « Boulangerie Exemple ».
+// Reproducible facts for the fictional shop "Boulangerie Exemple".
 export const EXAMPLE_FACTS = {
   requestedUrl: "http://boulangerie-exemple.example/",
   finalUrl: "https://boulangerie-exemple.example/",
@@ -111,8 +111,8 @@ export const EXAMPLE_FACTS = {
   sitemap: null,
 };
 
-// Le même commerce fictif, en version anglaise. Ses mentions légales sont présentes : hors de
-// France et d'Allemagne, leur absence pèserait moins et l'exemple parlerait moins aux lecteurs.
+// The same fictional shop, in English. Its terms page exists: outside France and Germany,
+// a missing one weighs less, and the example would say less to its readers.
 const ENGLISH_NAMES = [
   ["boulangerie-exemple.example", "corner-bakery.example"],
   ["vitrine-pains", "shop-window"],
@@ -147,6 +147,6 @@ if (process.argv[1] && resolve(process.argv[1]) === currentFile) {
   for (const [lang, name] of [["fr", "example.fr.json"], ["en", "example.en.json"]]) {
     const outPath = resolve(rootDir, "web/data", name);
     writeFileSync(outPath, formatExampleJson(lang), "utf8");
-    console.log(`Exemple généré : ${outPath}`);
+    console.log(`Example written: ${outPath}`);
   }
 }

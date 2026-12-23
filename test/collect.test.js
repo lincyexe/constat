@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createTestWorker, isWeighing, networkErrorResponse, sizeResponse } from "./helpers/worker.js";
 import { USER_AGENT } from "../lib/collect.js";
 
-describe("collect.js (dans Miniflare avec faux Internet)", () => {
+describe("collect.js (in Miniflare with a fake Internet)", () => {
   let env;
 
   before(async () => {
@@ -19,7 +19,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     return res.json();
   }
 
-  it("collecte une page complète (en-têtes, HTML, accessibilité, base, srcset, ressources, robots, sitemap)", async () => {
+  it("collects a complete page (headers, HTML, accessibility, base, srcset, resources, robots, sitemap)", async () => {
     const seenAgents = new Set();
     const html = `<!doctype html>
       <html lang="fr">
@@ -150,19 +150,19 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(f.html.generator, "WordPress 6.7");
     assert.equal(f.html.truncated, false);
     assert.equal(f.html.jsRendered, false);
-    // Le texte de <script> et <style> est exclu, seul le texte visible est compté.
+    // The text of <script> and <style> is left out, only visible text is counted.
     assert.ok(f.html.textLength > 80 && f.html.textLength < 280, `textLength=${f.html.textLength}`);
 
-    // 5 images au total (incluant data: et logo) :
-    // - 1 sans attribut alt (srcset) ; alt="" est valide -> missingAlt === 1
-    // - 1 sans width/height (ancien.jpg) -> withoutDimensions === 1
+    // 5 images in total (including data: and the logo):
+    // - 1 without an alt attribute (srcset); alt="" is valid -> missingAlt === 1
+    // - 1 without width/height (ancien.jpg) -> withoutDimensions === 1
     assert.deepEqual(f.html.images, { total: 5, missingAlt: 1, withoutDimensions: 1 });
 
     // Liens : 7 au total, seul /vide n'a aucun nom accessible.
     assert.deepEqual(f.html.links, { total: 7, withoutName: 1 });
     // Boutons : 3 au total, 1 vide.
     assert.deepEqual(f.html.buttons, { total: 3, withoutName: 1 });
-    // Champs : hidden/submit/button ignorés -> 3 champs (text englobé, email label après, textarea sans label).
+    // Fields: hidden/submit/button ignored -> 3 fields (wrapped text, email with a label after it, textarea without a label).
     assert.deepEqual(f.html.fields, { total: 3, withoutLabel: 1 });
 
     assert.equal(f.html.mixedContent, 1);
@@ -175,7 +175,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.deepEqual(f.html.trackers, ["Google Analytics"]);
     assert.equal(f.html.consentTool, "Axeptio");
 
-    // Ressources : style.css + pain.jpg + tarte.jpg (srcset avec virgule!) + ancien.jpg + logo.png + 2 scripts = 7 (data: ignoré)
+    // Resources: style.css + pain.jpg + tarte.jpg (srcset with a comma!) + ancien.jpg + logo.png + 2 scripts = 7 (data: ignored)
     assert.equal(f.resources.found, 7);
     assert.equal(f.resources.measured, 7);
     assert.equal(f.resources.totalBytes, 7 * 50000);
@@ -188,8 +188,8 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(f.sitemap, true);
   });
 
-  it("décode correctement une page windows-1252 déclarée uniquement par <meta charset>", async () => {
-    // "Café d’or" et "Mentions légales" encodés en octets windows-1252 (0xe9 = é, 0x92 = ’).
+  it("correctly decodes a windows-1252 page declared only by <meta charset>", async () => {
+    // "Café d’or" and "Mentions légales" encoded as windows-1252 bytes (0xe9 = é, 0x92 = ’).
     const enc = (s) => [...new TextEncoder().encode(s)];
     const bytes = new Uint8Array([
       ...enc('<!doctype html><html><head><meta charset="windows-1252"><title>Caf'),
@@ -220,7 +220,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(out.facts.html.legalLink?.text, "Mentions légales");
   });
 
-  it("coupe une page HTML de plus de 1 Mo et marque html.truncated = true", async () => {
+  it("cuts an HTML page larger than 1 MB and sets html.truncated = true", async () => {
     const chunkText = "<p>Bonjour depuis notre boutique artisanale de Mulhouse.</p>\n";
     const bigBody =
       "<!doctype html><html lang='fr'><head><title>Grosse page</title></head><body>" +
@@ -245,7 +245,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(out.facts.html.title, "Grosse page");
   });
 
-  it("plafonne à 25 ressources, 40 sous-requêtes au total et 5 requêtes simultanées sur une page de 200 images", async () => {
+  it("stops at 25 resources, 40 subrequests in total and 5 requests at a time on a page with 200 images", async () => {
     let totalRequests = 0;
     let inFlight = 0;
     let maxInFlight = 0;
@@ -279,12 +279,12 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(out.facts.resources.found, 200);
     assert.equal(out.facts.resources.items.length, 25);
     assert.equal(out.facts.resources.measured, 25);
-    assert.ok(totalRequests <= 40, `attendu <= 40 sous-requêtes, reçu ${totalRequests}`);
-    assert.ok(maxInFlight <= 5, `attendu <= 5 requêtes simultanées, reçu ${maxInFlight}`);
-    assert.ok(maxInFlight >= 2, `attendu du parallélisme (>= 2), reçu ${maxInFlight}`);
+    assert.ok(totalRequests <= 40, `expected <= 40 subrequests, got ${totalRequests}`);
+    assert.ok(maxInFlight <= 5, `expected <= 5 requests at a time, got ${maxInFlight}`);
+    assert.ok(maxInFlight >= 2, `expected parallel requests (>= 2), got ${maxInFlight}`);
   });
 
-  it("met bytes = null quand la taille est refusée ou absente", async () => {
+  it("sets bytes = null when the size is refused or missing", async () => {
     const html = `<!doctype html><html><head><title>Test HEAD</title></head><body>
       <img src="/refuse.jpg" alt="Refusé" width="100" height="100">
       <img src="/sans-taille.jpg" alt="Sans taille" width="100" height="100">
@@ -320,7 +320,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(out.facts.resources.totalBytes, 4096);
   });
 
-  it("bloque une redirection vers une IP privée ou localhost", async () => {
+  it("blocks a redirect to a private IP or localhost", async () => {
     let hitInternal = false;
     env.setOutbound((req) => {
       if (req.url === "https://piege.fr/") {
@@ -347,7 +347,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(hitInternal, false);
   });
 
-  it("détecte les boucles de redirections et les chaînes de plus de 5 redirections", async () => {
+  it("detects redirect loops and chains of more than 5 redirects", async () => {
     env.setOutbound((req) => {
       if (req.url === "https://boucle.fr/a") {
         return new env.Response(null, { status: 302, headers: { location: "/b" } });
@@ -370,7 +370,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.deepEqual(chain, { ok: false, code: "TOO_MANY_REDIRECTS" });
   });
 
-  it("refuse les pages anti-robot (401/403/429/503, Cloudflare challenge, DataDome)", async () => {
+  it("refuses anti-bot pages (401/403/429/503, Cloudflare challenge, DataDome)", async () => {
     env.setOutbound((req) => {
       if (req.url === "https://cf-header.fr/") {
         return new env.Response("<html><body>Checking</body></html>", {
@@ -411,7 +411,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     }
   });
 
-  it("détecte jsRendered sur une page vide remplie par JS mais pas sur une petite page statique", async () => {
+  it("detects jsRendered on an empty page filled in by JS but not on a small static page", async () => {
     env.setOutbound((req) => {
       if (req.url === "https://spa-vide.fr/") {
         return new env.Response(
@@ -437,7 +437,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(statique.facts.html.jsRendered, false);
   });
 
-  it("gère NOT_HTML, HTTP_ERROR, UNREACHABLE, TIMEOUT et le repli https -> http sans protocole", async () => {
+  it("handles NOT_HTML, HTTP_ERROR, UNREACHABLE, TIMEOUT and the https -> http fallback without a protocol", async () => {
     env.setOutbound(async (req) => {
       if (req.url === "https://json.fr/") {
         return new env.Response('{"a":1}', {
@@ -487,7 +487,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal(fallback.facts.httpRedirectsToHttps, false);
   });
 
-  it("détecte robotsBlocksAll et les traceurs/outils de consentement courants", async () => {
+  it("detects robotsBlocksAll and common trackers and consent tools", async () => {
     const html = `<!doctype html><html><head><title>Traceurs</title></head><body>
       <script src="https://connect.facebook.net/en_US/fbevents.js"></script>
       <script src="https://analytics.tiktok.com/i18n/pixel/events.js"></script>
@@ -524,14 +524,14 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     );
   });
 
-  it("traite les codes 52x et 530 de Cloudflare comme un site injoignable", async () => {
+  it("treats Cloudflare 52x and 530 codes as an unreachable site", async () => {
     env.setOutbound(() => new Response("error code: 1016", { status: 530 }));
     assert.equal((await runCollect("site-inconnu.fr")).code, "UNREACHABLE");
     env.setOutbound(() => new Response("", { status: 522 }));
     assert.equal((await runCollect("site-lent.fr")).code, "TIMEOUT");
   });
 
-  it("ne prend pas une barre de recherche pour un formulaire de contact", async () => {
+  it("does not take a search bar for a contact form", async () => {
     const page = (field) => () =>
       new Response(`<!doctype html><title>Test</title><body><form>${field}</form></body>`, {
         headers: { "content-type": "text/html" },
@@ -542,7 +542,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.equal((await runCollect("https://message.fr")).facts.html.form, true);
   });
 
-  it("pèse les images même quand la page a beaucoup de scripts", async () => {
+  it("weighs images even when the page has many scripts", async () => {
     const scripts = Array.from({ length: 40 }, (_, i) => `<script src="/s${i}.js"></script>`).join("");
     env.setOutbound((request) =>
       isWeighing(request)
@@ -568,12 +568,12 @@ describe("Compression", () => {
     return (await response.json()).facts.headers.compression;
   }
 
-  it("vu depuis Cloudflare, ne reproche rien à un site servi par Cloudflare", async () => {
+  it("seen from Cloudflare, blames nothing on a site served by Cloudflare", async () => {
     assert.equal(await compressionOf({ server: "cloudflare" }, "&viaCloudflare=1"), null);
     assert.equal(await compressionOf({ server: "nginx" }, "&viaCloudflare=1"), false);
   });
 
-  it("vu d'ailleurs, l'absence de compression est un vrai fait", async () => {
+  it("seen from elsewhere, missing compression is a real fact", async () => {
     assert.equal(await compressionOf({ server: "cloudflare" }), false);
   });
 });

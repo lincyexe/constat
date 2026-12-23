@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createTestWorker, networkErrorResponse } from "./helpers/worker.js";
 import { rateLimitCacheKey } from "../lib/limits.js";
 
-describe("API /api/audit et limits.js (dans Miniflare)", () => {
+describe("API /api/audit and limits.js (in Miniflare)", () => {
   let env;
 
   before(async () => {
@@ -19,14 +19,14 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     return env.dispatch(`/api/audit${query}`, { headers });
   }
 
-  it("ne stocke jamais l'adresse IP en clair dans la clé de cache de limite", async () => {
+  it("never stores the IP address in clear text in the rate limit cache key", async () => {
     const ip = "203.0.113.42";
     const req = await rateLimitCacheKey(ip, 12345);
     assert.equal(req.url.includes(ip), false);
     assert.match(req.url, /\/v1\/rate\/[0-9a-f]{64}\/12345$/);
   });
 
-  it("renvoie 200 avec les en-têtes requis et met en cache le rapport 10 minutes", async () => {
+  it("returns 200 with the required headers and caches the report for 10 minutes", async () => {
     let pageHits = 0;
     env.setOutbound((req) => {
       if (req.url === "https://commerce-cache.fr/") {
@@ -51,7 +51,7 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     assert.equal(body1.report.url, "https://commerce-cache.fr/");
     assert.equal(pageHits, 1);
 
-    // Second appel : doit servir depuis le cache sans re-télécharger le site.
+    // Second call: must be served from the cache without downloading the site again.
     const r2 = await callApi("https://commerce-cache.fr/", {
       "cf-connecting-ip": "198.51.100.2",
       "sec-fetch-site": "none",
@@ -63,7 +63,7 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     assert.equal(pageHits, 1);
   });
 
-  it("renvoie chaque code d'erreur et statut HTTP du contrat", async () => {
+  it("returns every error code and HTTP status of the specification", async () => {
     env.setOutbound(async (req) => {
       if (req.url === "https://api-unreachable.fr/") return networkErrorResponse();
       if (req.url === "https://api-timeout.fr/") {
@@ -153,7 +153,7 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
 
     for (const c of cases) {
       const res = await callApi(c.url, c.headers);
-      assert.equal(res.status, c.status, `statut pour ${c.code}`);
+      assert.equal(res.status, c.status, `status for ${c.code}`);
       assert.equal(res.headers.get("cache-control"), "no-store");
       assert.equal(res.headers.get("x-content-type-options"), "nosniff");
       const data = await res.json();
@@ -164,7 +164,7 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     }
   });
 
-  it("applique la limite de 10 analyses par IP puis renvoie 429 RATE_LIMITED avec Retry-After", async () => {
+  it("allows 10 audits per IP, then returns 429 RATE_LIMITED with Retry-After", async () => {
     env.setOutbound((req) => {
       if (req.url.endsWith("/")) {
         return new env.Response("<html><head><title>Site</title></head><body><p>OK</p></body></html>", {
@@ -178,7 +178,7 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     const ip = "203.0.113.99";
     for (let i = 1; i <= 10; i++) {
       const res = await callApi(`https://limite-${i}.fr/`, { "cf-connecting-ip": ip });
-      assert.equal(res.status, 200, `analyse #${i} devrait réussir`);
+      assert.equal(res.status, 200, `audit #${i} should succeed`);
     }
 
     const eleventh = await callApi("https://limite-11.fr/", { "cf-connecting-ip": ip });
@@ -189,14 +189,14 @@ describe("API /api/audit et limits.js (dans Miniflare)", () => {
     assert.equal(data.ok, false);
     assert.equal(data.error.code, "RATE_LIMITED");
 
-    // Une autre IP n'est pas bloquée.
+    // Another IP is not blocked.
     const otherIp = await callApi("https://limite-11.fr/", {
       "cf-connecting-ip": "203.0.113.100",
     });
     assert.equal(otherIp.status, 200);
   });
 
-  it("continue de fonctionner si la Cache API est en panne et ne divulgue jamais d'erreur interne", async () => {
+  it("keeps working when the Cache API is down and never leaks an internal error", async () => {
     env.setOutbound((req) => {
       if (req.url === "https://panne-cache.fr/") {
         return new env.Response("<html><head><title>OK</title></head><body><p>OK</p></body></html>", {

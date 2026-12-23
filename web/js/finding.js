@@ -1,4 +1,4 @@
-// Un point du rapport. Les trois premiers sont ouverts, les autres se déplient d'un clic.
+// One finding of the report. The first three are open, the others open with a click.
 import { advice, checkbox, el, texts } from './dom.js';
 
 export function problemPoint(finding, theme) {

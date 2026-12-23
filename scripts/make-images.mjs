@@ -1,6 +1,6 @@
-// Prépare les pages qui servent à photographier Constat pour le README et le partage :
-//   node scripts/make-images.mjs <dossier>
-// Les captures elles-mêmes se font ensuite avec un navigateur.
+// Prepares the terminal output shown in the README:
+//   node scripts/make-images.mjs <folder>
+// The screenshots themselves are then taken with a browser.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -10,7 +10,7 @@ import { generateExampleReport } from "./make-example.mjs";
 
 const COLORS = { 1: "b", 2: "d", 31: "r", 32: "g", 33: "y", 34: "l", "1;30;43": "t" };
 
-// Codes de couleur du terminal → balises. Un seul niveau : renderText n'imbrique jamais les couleurs.
+// Terminal color codes -> tags. A single level: renderText never nests colors.
 function ansiToHtml(line) {
   return line.split("\u001b[").map((part, index) => {
     if (index === 0) return escapeHtml(part);

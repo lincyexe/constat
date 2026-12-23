@@ -1,7 +1,7 @@
-// Demande un rapport. En cas d'échec, lance toujours une ReportError avec un message affichable.
+// Requests a report. On failure, always throws a ReportError with a message that can be shown.
 import { currentLang, texts } from './dom.js';
 
-const MAX_WAIT = 30_000; // l'API s'arrête à 20 s, on laisse un peu de marge
+const MAX_WAIT = 30_000; // the API stops at 20 s, so we leave a little margin
 
 export class ReportError extends Error {
   constructor(code, message) {
@@ -31,7 +31,7 @@ async function getJson(url, signal) {
   try {
     response = await fetch(url, { signal });
   } catch (error) {
-    if (error.name === 'AbortError') throw error; // annulé par le visiteur
+    if (error.name === 'AbortError') throw error; // canceled by the visitor
     if (error.name === 'TimeoutError') {
       throw new ReportError('TIMEOUT', texts().api.timeout);
     }

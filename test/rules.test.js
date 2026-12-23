@@ -53,58 +53,58 @@ const ALL_STATUSES = ["ok", "improve", "problem", "unknown"];
 const VALID_EFFORTS = new Set(["quick", "medium", "long"]);
 const VALID_WHO = new Set(["owner", "developer"]);
 
-// Une règle rend une clé de texte : on la traduit en français pour lire ce que verra l'utilisateur.
+// A rule returns a text key: it is translated into French here to read what the user will see.
 function evalRule(id, overrides) {
   const result = RULES_BY_ID[id].evaluate(makeGoodFacts(overrides));
   return { ...result, detail: renderDetail(result.detail, "fr") };
 }
 
-test("Catalogue conforme au contrat : 28 règles, catégories et poids exacts", () => {
+test("Catalog matches the specification: 28 rules, exact categories and weights", () => {
   assert.equal(ALL_RULES.length, 28);
   const actual = ALL_RULES.map((rule) => [rule.id, rule.category, rule.weight]);
   assert.deepEqual(actual, EXPECTED_RULES);
 });
 
-test("Conseils complets et conformes pour chaque règle et chaque statut", () => {
+test("Complete and valid advice for each rule and each status", () => {
   for (const [rule, lang] of ALL_RULES.flatMap((item) => [[item, "fr"], [item, "en"]])) {
     const texts = getTexts(lang);
     assert.equal(Object.keys(texts.advice).length, 28);
     for (const status of ALL_STATUSES) {
       const advice = getAdvice(texts, rule.id, status);
       assert.equal(typeof advice.title, "string");
-      assert.ok(advice.title.length > 0, `${rule.id}.${status} doit avoir un titre`);
+      assert.ok(advice.title.length > 0, `${rule.id}.${status} must have a title`);
       assert.ok(
         advice.title.length <= 60,
-        `Titre trop long (${advice.title.length} > 60) pour ${rule.id}.${status} : "${advice.title}"`,
+        `Title too long (${advice.title.length} > 60) for ${rule.id}.${status}: "${advice.title}"`,
       );
-      assert.ok(advice.why.length > 10, `${rule.id} doit expliquer le pourquoi`);
+      assert.ok(advice.why.length > 10, `${rule.id} must explain why it matters`);
       assert.ok(advice.fix.length > 10, `${rule.id} doit expliquer comment corriger`);
-      assert.ok(VALID_EFFORTS.has(advice.effort), `Effort invalide pour ${rule.id}`);
-      assert.ok(VALID_WHO.has(advice.who), `Destinataire invalide pour ${rule.id}`);
+      assert.ok(VALID_EFFORTS.has(advice.effort), `Invalid effort for ${rule.id}`);
+      assert.ok(VALID_WHO.has(advice.who), `Invalid audience for ${rule.id}`);
 
       const combined = `${advice.title} ${advice.why} ${advice.fix}`.toLowerCase();
-      assert.ok(!combined.includes("infraction"), `${rule.id} ne doit jamais affirmer une infraction`);
-      assert.ok(!combined.includes("premier sur google"), `${rule.id} ne doit jamais promettre la 1re place`);
+      assert.ok(!combined.includes("infraction"), `${rule.id} must never claim that a law is broken`);
+      assert.ok(!combined.includes("premier sur google"), `${rule.id} must never promise the first place`);
     }
   }
 });
 
-// --- Catégorie Sécurité ---
+// --- Security ---
 
-test("Règle https : ok, problem, unknown", () => {
+test("Rule https: ok, problem, unknown", () => {
   assert.equal(evalRule("https", { finalUrl: "https://site.example/" }).status, "ok");
   assert.equal(evalRule("https", { finalUrl: "http://site.example/" }).status, "problem");
   assert.equal(evalRule("https", { finalUrl: null }).status, "unknown");
   assert.equal(evalRule("https", { finalUrl: "pas-une-url" }).status, "unknown");
 });
 
-test("Règle https-redirect : ok, problem, unknown", () => {
+test("Rule https-redirect: ok, problem, unknown", () => {
   assert.equal(evalRule("https-redirect", { httpRedirectsToHttps: true }).status, "ok");
   assert.equal(evalRule("https-redirect", { httpRedirectsToHttps: false }).status, "problem");
   assert.equal(evalRule("https-redirect", { httpRedirectsToHttps: null }).status, "unknown");
 });
 
-test("Règle mixed-content : ok, problem (tableau et nombre), unknown", () => {
+test("Rule mixed-content: ok, problem (array and number), unknown", () => {
   assert.equal(evalRule("mixed-content", { html: { mixedContent: [] } }).status, "ok");
   assert.equal(evalRule("mixed-content", { html: { mixedContent: 0 } }).status, "ok");
 
@@ -128,7 +128,7 @@ test("Règle mixed-content : ok, problem (tableau et nombre), unknown", () => {
   assert.equal(evalRule("mixed-content", { finalUrl: "http://site.example/" }).status, "unknown");
 });
 
-test("Règles d'en-têtes sécurité (hsts, nosniff, frame-protection)", () => {
+test("Security header rules (hsts, nosniff, frame-protection)", () => {
   assert.equal(evalRule("hsts", { headers: { hsts: true } }).status, "ok");
   assert.equal(evalRule("hsts", { headers: { hsts: false } }).status, "improve");
   assert.equal(evalRule("hsts", { headers: { hsts: null } }).status, "unknown");
@@ -142,9 +142,9 @@ test("Règles d'en-têtes sécurité (hsts, nosniff, frame-protection)", () => {
   assert.equal(evalRule("frame-protection", { headers: { frameProtection: null } }).status, "unknown");
 });
 
-// --- Catégorie Mobile et vitesse ---
+// --- Mobile and speed ---
 
-test("Règle viewport : ok, improve, problem, unknown", () => {
+test("Rule viewport: ok, improve, problem, unknown", () => {
   assert.equal(evalRule("viewport", { html: { viewport: "width=device-width, initial-scale=1" } }).status, "ok");
   assert.equal(evalRule("viewport", { html: { viewport: "width=1024" } }).status, "improve");
   assert.equal(
@@ -159,7 +159,7 @@ test("Règle viewport : ok, improve, problem, unknown", () => {
   assert.equal(evalRule("viewport", { html: null }).status, "unknown");
 });
 
-test("Règle page-weight : seuils exacts à 1,5 Mo et 4 Mo + unknown", () => {
+test("Rule page-weight: exact thresholds at 1.5 MB and 4 MB + unknown", () => {
   assert.equal(
     evalRule("page-weight", { html: { bytes: 0 }, resources: { found: 2, measured: 2, totalBytes: PAGE_WEIGHT_OK_MAX } })
       .status,
@@ -193,7 +193,7 @@ test("Règle page-weight : seuils exacts à 1,5 Mo et 4 Mo + unknown", () => {
   );
 });
 
-test("Règle heavy-images : seuils exacts à 500 Ko et 1 Mo, aucune image et unknown", () => {
+test("Rule heavy-images: exact thresholds at 500 KB and 1 MB, no image and unknown", () => {
   const noImage = evalRule("heavy-images", {
     html: { images: { total: 0, missingAlt: 0, withoutDimensions: 0 } },
     resources: { items: [{ url: "https://site.example/app.js", type: "script", bytes: 50000 }] },
@@ -234,7 +234,7 @@ test("Règle heavy-images : seuils exacts à 500 Ko et 1 Mo, aucune image et unk
   assert.equal(evalRule("heavy-images", { resources: null }).status, "unknown");
 });
 
-test("Règle response-time : seuils exacts à 800 ms et 1 800 ms + unknown", () => {
+test("Rule response-time: exact thresholds at 800 ms and 1,800 ms + unknown", () => {
   assert.equal(evalRule("response-time", { responseMs: RESPONSE_OK_MAX }).status, "ok");
   assert.equal(evalRule("response-time", { responseMs: RESPONSE_OK_MAX + 1 }).status, "improve");
   assert.equal(evalRule("response-time", { responseMs: RESPONSE_IMPROVE_MAX }).status, "improve");
@@ -242,13 +242,13 @@ test("Règle response-time : seuils exacts à 800 ms et 1 800 ms + unknown", () 
   assert.equal(evalRule("response-time", { responseMs: null }).status, "unknown");
 });
 
-test("Règle compression : ok, improve, unknown", () => {
+test("Rule compression: ok, improve, unknown", () => {
   assert.equal(evalRule("compression", { headers: { compression: true } }).status, "ok");
   assert.equal(evalRule("compression", { headers: { compression: false } }).status, "improve");
   assert.equal(evalRule("compression", { headers: { compression: null } }).status, "unknown");
 });
 
-test("Règle image-dimensions : ok, aucune image, improve, unknown et jsRendered", () => {
+test("Rule image-dimensions: ok, no image, improve, unknown and jsRendered", () => {
   assert.equal(evalRule("image-dimensions", { html: { images: { total: 3, withoutDimensions: 0 } } }).status, "ok");
   const zero = evalRule("image-dimensions", { html: { images: { total: 0, withoutDimensions: 0 } } });
   assert.equal(zero.status, "ok");
@@ -258,9 +258,9 @@ test("Règle image-dimensions : ok, aucune image, improve, unknown et jsRendered
   assert.equal(evalRule("image-dimensions", { html: { jsRendered: true } }).status, "unknown");
 });
 
-// --- Catégorie Visibilité sur Google ---
+// --- Search ---
 
-test("Règle indexable : ok, problem (robots.txt ou noindex), unknown", () => {
+test("Rule indexable: ok, problem (robots.txt or noindex), unknown", () => {
   assert.equal(evalRule("indexable", { robotsBlocksAll: false, html: { robotsMeta: "index, follow" } }).status, "ok");
   assert.equal(evalRule("indexable", { robotsBlocksAll: true, html: { robotsMeta: null } }).status, "problem");
   assert.equal(evalRule("indexable", { robotsBlocksAll: false, html: { robotsMeta: "noindex, nofollow" } }).status, "problem");
@@ -268,7 +268,7 @@ test("Règle indexable : ok, problem (robots.txt ou noindex), unknown", () => {
   assert.equal(evalRule("indexable", { robotsBlocksAll: null, html: { robotsMeta: null } }).status, "unknown");
 });
 
-test("Règle title : seuils exacts à 15 et 65 caractères, doublons, absent, unknown", () => {
+test("Rule title: exact thresholds at 15 and 65 characters, duplicates, missing, unknown", () => {
   assert.equal(evalRule("title", { html: { title: "a".repeat(TITLE_MIN - 1), titleCount: 1 } }).status, "improve");
   assert.equal(evalRule("title", { html: { title: "a".repeat(TITLE_MIN), titleCount: 1 } }).status, "ok");
   assert.equal(evalRule("title", { html: { title: "a".repeat(TITLE_MAX), titleCount: 1 } }).status, "ok");
@@ -278,7 +278,7 @@ test("Règle title : seuils exacts à 15 et 65 caractères, doublons, absent, un
   assert.equal(evalRule("title", { html: null }).status, "unknown");
 });
 
-test("Règle description : seuils exacts à 70 et 170 caractères, absent, unknown", () => {
+test("Rule description: exact thresholds at 70 and 170 characters, missing, unknown", () => {
   assert.equal(evalRule("description", { html: { description: "a".repeat(DESCRIPTION_MIN - 1) } }).status, "improve");
   assert.equal(evalRule("description", { html: { description: "a".repeat(DESCRIPTION_MIN) } }).status, "ok");
   assert.equal(evalRule("description", { html: { description: "a".repeat(DESCRIPTION_MAX) } }).status, "ok");
@@ -287,7 +287,7 @@ test("Règle description : seuils exacts à 70 et 170 caractères, absent, unkno
   assert.equal(evalRule("description", { html: null }).status, "unknown");
 });
 
-test("Règle h1 : ok, improve, problem, unknown et jsRendered", () => {
+test("Rule h1: ok, improve, problem, unknown and jsRendered", () => {
   assert.equal(evalRule("h1", { html: { h1: ["Titre principal"] } }).status, "ok");
   assert.equal(evalRule("h1", { html: { h1: ["Titre 1", "Titre 2"] } }).status, "improve");
   assert.equal(evalRule("h1", { html: { h1: [] } }).status, "problem");
@@ -295,7 +295,7 @@ test("Règle h1 : ok, improve, problem, unknown et jsRendered", () => {
   assert.equal(evalRule("h1", { html: { h1: [], jsRendered: true } }).status, "unknown");
 });
 
-test("Règle social-preview : ok, improve (partiel et vide), unknown", () => {
+test("Rule social-preview: ok, improve (partial and empty), unknown", () => {
   assert.equal(
     evalRule("social-preview", { html: { og: { title: "T", description: "D", image: "https://x.example/i.jpg" } } })
       .status,
@@ -312,15 +312,15 @@ test("Règle social-preview : ok, improve (partiel et vide), unknown", () => {
   assert.equal(evalRule("social-preview", { html: { og: null } }).status, "unknown");
 });
 
-test("Règle sitemap : ok, improve, unknown", () => {
+test("Rule sitemap: ok, improve, unknown", () => {
   assert.equal(evalRule("sitemap", { sitemap: true }).status, "ok");
   assert.equal(evalRule("sitemap", { sitemap: false }).status, "improve");
   assert.equal(evalRule("sitemap", { sitemap: null }).status, "unknown");
 });
 
-// --- Catégorie Accessibilité ---
+// --- Accessibility ---
 
-test("Règle lang : ok, improve, problem, unknown", () => {
+test("Rule lang: ok, improve, problem, unknown", () => {
   assert.equal(evalRule("lang", { html: { lang: "fr" } }).status, "ok");
   assert.equal(evalRule("lang", { html: { lang: "fr-FR" } }).status, "ok");
   assert.equal(evalRule("lang", { html: { lang: "français" } }).status, "improve");
@@ -328,7 +328,7 @@ test("Règle lang : ok, improve, problem, unknown", () => {
   assert.equal(evalRule("lang", { html: null }).status, "unknown");
 });
 
-test("Règle image-alt : ok, aucune image, improve, problem, unknown et jsRendered", () => {
+test("Rule image-alt: ok, no image, improve, problem, unknown and jsRendered", () => {
   assert.equal(evalRule("image-alt", { html: { images: { total: 4, missingAlt: 0 } } }).status, "ok");
   const zero = evalRule("image-alt", { html: { images: { total: 0, missingAlt: 0 } } });
   assert.equal(zero.status, "ok");
@@ -340,7 +340,7 @@ test("Règle image-alt : ok, aucune image, improve, problem, unknown et jsRender
   assert.equal(evalRule("image-alt", { html: { images: { total: 5, missingAlt: 5 }, jsRendered: true } }).status, "unknown");
 });
 
-test("Règle headings : ok, improve, problem, unknown et jsRendered", () => {
+test("Rule headings: ok, improve, problem, unknown and jsRendered", () => {
   assert.equal(evalRule("headings", { html: { headingLevels: [1, 2, 2, 3, 2] } }).status, "ok");
   assert.equal(evalRule("headings", { html: { headingLevels: [1, 3] } }).status, "improve");
   assert.equal(evalRule("headings", { html: { headingLevels: [] } }).status, "problem");
@@ -348,7 +348,7 @@ test("Règle headings : ok, improve, problem, unknown et jsRendered", () => {
   assert.equal(evalRule("headings", { html: { headingLevels: [], jsRendered: true } }).status, "unknown");
 });
 
-test("Règle link-names : ok, aucun lien, improve, problem, unknown et jsRendered", () => {
+test("Rule link-names: ok, no link, improve, problem, unknown and jsRendered", () => {
   assert.equal(
     evalRule("link-names", { html: { links: { total: 10, withoutName: 0 }, buttons: { total: 2, withoutName: 0 } } })
       .status,
@@ -378,7 +378,7 @@ test("Règle link-names : ok, aucun lien, improve, problem, unknown et jsRendere
   assert.equal(evalRule("link-names", { html: { jsRendered: true } }).status, "unknown");
 });
 
-test("Règle field-labels : ok, aucun champ, improve, problem, unknown et jsRendered", () => {
+test("Rule field-labels: ok, no field, improve, problem, unknown and jsRendered", () => {
   assert.equal(evalRule("field-labels", { html: { fields: { total: 3, withoutLabel: 0 } } }).status, "ok");
   const zero = evalRule("field-labels", { html: { fields: { total: 0, withoutLabel: 0 } } });
   assert.equal(zero.status, "ok");
@@ -390,9 +390,9 @@ test("Règle field-labels : ok, aucun champ, improve, problem, unknown et jsRend
   assert.equal(evalRule("field-labels", { html: { jsRendered: true } }).status, "unknown");
 });
 
-// --- Catégorie Confiance ---
+// --- Trust ---
 
-test("Règle legal : ok, problem (sans accuser d'infraction), unknown et jsRendered", () => {
+test("Rule legal: ok, problem (without accusing anyone), unknown and jsRendered", () => {
   assert.equal(evalRule("legal", { html: { legalLink: { text: "Mentions", href: "/mentions" } } }).status, "ok");
   const missing = evalRule("legal", { html: { legalLink: null } });
   assert.equal(missing.status, "problem");
@@ -402,7 +402,7 @@ test("Règle legal : ok, problem (sans accuser d'infraction), unknown et jsRende
   assert.equal(evalRule("legal", { html: { legalLink: null, jsRendered: true } }).status, "unknown");
 });
 
-test("Règle contact : ok, problem, unknown et jsRendered", () => {
+test("Rule contact: ok, problem, unknown and jsRendered", () => {
   assert.equal(evalRule("contact", { html: { phone: true, email: false, form: false, contactLink: null } }).status, "ok");
   assert.equal(
     evalRule("contact", { html: { phone: false, email: false, form: false, contactLink: { text: "Contact", href: "/contact" } } })
@@ -420,7 +420,7 @@ test("Règle contact : ok, problem, unknown et jsRendered", () => {
   );
 });
 
-test("Règle privacy : ok, problem (sans accuser d'infraction), unknown et jsRendered", () => {
+test("Rule privacy: ok, problem (without accusing anyone), unknown and jsRendered", () => {
   assert.equal(evalRule("privacy", { html: { privacyLink: { text: "Confidentialité", href: "/rgpd" } } }).status, "ok");
   const missing = evalRule("privacy", { html: { privacyLink: null } });
   assert.equal(missing.status, "problem");
@@ -430,7 +430,7 @@ test("Règle privacy : ok, problem (sans accuser d'infraction), unknown et jsRen
   assert.equal(evalRule("privacy", { html: { privacyLink: null, jsRendered: true } }).status, "unknown");
 });
 
-test("Règle trackers : ok (aucun ou avec bandeau), improve (sans bandeau, jamais problem), unknown", () => {
+test("Rule trackers: ok (none, or with a consent tool), improve (without one, never problem), unknown", () => {
   assert.equal(evalRule("trackers", { html: { trackers: [], consentTool: null } }).status, "ok");
   assert.equal(
     evalRule("trackers", { html: { trackers: ["Google Analytics", "Meta Pixel"], consentTool: "Axeptio" } }).status,
@@ -444,13 +444,13 @@ test("Règle trackers : ok (aucun ou avec bandeau), improve (sans bandeau, jamai
   assert.equal(evalRule("trackers", { html: { trackers: null } }).status, "unknown");
 });
 
-test("Règle favicon : ok, improve, unknown", () => {
+test("Rule favicon: ok, improve, unknown", () => {
   assert.equal(evalRule("favicon", { html: { favicon: "/favicon.ico" } }).status, "ok");
   assert.equal(evalRule("favicon", { html: { favicon: null } }).status, "improve");
   assert.equal(evalRule("favicon", { html: null }).status, "unknown");
 });
 
-test("Page coupée : un lien ou un contact non trouvé devient non vérifiable", () => {
+test("Truncated page: a link or a contact that was not found can no longer be verified", () => {
   const html = { legalLink: null, privacyLink: null, contactLink: null, phone: false, email: false, form: false, truncated: true };
   for (const id of ["legal", "privacy", "contact"]) {
     assert.equal(evalRule(id, { html }).status, "unknown", id);
@@ -459,14 +459,14 @@ test("Page coupée : un lien ou un contact non trouvé devient non vérifiable",
   assert.equal(evalRule("legal", { html: found }).status, "ok");
 });
 
-test("Poids partiel : prouve qu'une page est lourde, jamais qu'elle est légère", () => {
+test("Partial weight: proves that a page is heavy, never that it is light", () => {
   const facts = (measured, totalBytes) => ({ html: { bytes: 1000 }, resources: { found: 20, measured, totalBytes, items: [] } });
   assert.equal(evalRule("page-weight", facts(4, 200_000)).status, "unknown");
   assert.equal(evalRule("page-weight", facts(4, 9_000_000)).status, "problem");
   assert.equal(evalRule("page-weight", facts(15, 200_000)).status, "ok");
 });
 
-test("Dimensions des images : accord au singulier et au pluriel", () => {
+test("Image dimensions: singular and plural", () => {
   const detail = (withoutDimensions) => evalRule("image-dimensions", { html: { images: { total: 8, withoutDimensions } } }).detail;
   assert.match(detail(1), /1 image sur 8 n'indique pas ses dimensions/);
   assert.match(detail(3), /3 images sur 8 n'indiquent pas leurs dimensions/);

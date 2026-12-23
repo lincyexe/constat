@@ -1,19 +1,19 @@
-// Assemble le rapport : résultat, priorités, croquis, thèmes, détail en deux colonnes.
-// Sert à la page du site et au rapport HTML autonome (lib/html-report.js).
+// Assembles the report: result, priorities, sketch, themes, details in two columns.
+// Used by the website and by the standalone HTML report (lib/html-report.js).
 import { sketch } from './sketch.js';
 import { checkbox, el, stroke, svg, texts } from './dom.js';
 import { formatBytes, formatDate, formatSeconds } from './format.js';
 import { shortPoint, problemPoint } from './finding.js';
 
-// options.actions : fabrique la barre de boutons (absente du rapport autonome).
-// options.siteUrl : adresse du site de Constat, pour des liens valables hors du site.
-// options.author  : « Préparé par … ».
+// options.actions: builds the button bar (absent from the standalone report).
+// options.siteUrl: address of the Constat website, for links that work outside of it.
+// options.author:  "Prepared by ...".
 export function reportView(report, { actions = () => null, siteUrl = '', author = '' } = {}) {
   const t = texts().report;
   const origin = originOf(report.url);
   const findings = (report.findings ?? []).map((finding) => shortenEvidence(finding, origin));
   const byStatus = (status) => findings.filter((finding) => finding.status === status);
-  // Le moteur trie déjà : problèmes d'abord, puis améliorations. Le numéro suit cet ordre.
+  // The engine has already sorted them: problems first, then improvements. Numbers follow that order.
   const toFix = [...byStatus('problem'), ...byStatus('improve')]
     .map((finding, index) => ({ ...finding, number: index + 1 }));
 
@@ -42,7 +42,7 @@ function originOf(address) {
   return URL.canParse(address) ? new URL(address).origin : '';
 }
 
-// Les fichiers du site s'affichent sans répéter son adresse : /photos/vitrine.jpg
+// Files of the website are shown without repeating its address: /photos/window.jpg
 function shortenEvidence(finding, siteOrigin) {
   const raw = Array.isArray(finding.evidence) ? finding.evidence : [];
   const evidence = siteOrigin
@@ -71,7 +71,7 @@ function heading(report, author) {
     lines.length ? el('p', { class: 'discret' }, ...lines) : null);
 }
 
-// --- Note et verdict -------------------------------------------------------
+// --- Score and verdict -----------------------------------------------------
 
 function result(report) {
   const t = texts().report;
@@ -107,7 +107,7 @@ function totals(counts) {
     ...shown.map((name) => el('li', {}, checkbox(status[name].mark), t.totals[name](counts[name]))));
 }
 
-// --- Les trois priorités ---------------------------------------------------
+// --- The three priorities --------------------------------------------------
 
 function priorities(toFix) {
   const { report: t, effort, who } = texts();
@@ -124,7 +124,7 @@ function priorities(toFix) {
         )))));
 }
 
-// --- Thèmes et mesures -----------------------------------------------------
+// --- Themes and measurements -----------------------------------------------
 
 function themes(report) {
   const t = texts().report;
@@ -167,7 +167,7 @@ function measures(facts) {
     facts.truncated ? el('p', { class: 'discret' }, t.truncated) : null);
 }
 
-// --- Détail ----------------------------------------------------------------
+// --- Details ---------------------------------------------------------------
 
 function problemColumn(toFix, categories) {
   const t = texts().report;

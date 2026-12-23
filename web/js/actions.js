@@ -1,4 +1,4 @@
-// Les trois boutons du rapport : PDF, lien, nouvelle analyse.
+// The three buttons of the report: PDF, link, new analysis.
 import { el, texts, typography } from './dom.js';
 
 export function actionBar(report) {
@@ -28,7 +28,7 @@ async function copyLink(report, feedback) {
   }
 }
 
-// À l'impression, tous les points repliés s'ouvrent, puis reprennent leur état.
+// When printing, all closed findings open, then go back to their previous state.
 let closedDetails = [];
 window.addEventListener('beforeprint', () => {
   closedDetails = [...document.querySelectorAll('details:not([open])')];

@@ -9,10 +9,10 @@ import { makeAllNullFacts, makeGoodFacts } from "./fixtures/facts.js";
 
 const ROOT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-test("Calcul de la note à la main sur un petit cas (ok=1, improve=0.5, problem=0, unknown ignoré)", () => {
+test("Score computed by hand on a small case (ok=1, improve=0.5, problem=0, unknown ignored)", () => {
   // Poids total = 3 + 2 + 2 + 1 + 2 = 10
-  // Poids vérifiable = 3 + 2 + 2 + 1 = 8 (>= 5, donc calculable)
-  // Points pondérés = (1 * 3) + (0.5 * 2) + (0 * 2) + (1 * 1) = 5
+  // Verifiable weight = 3 + 2 + 2 + 1 = 8 (>= 5, so it can be computed)
+  // Weighted points = (1 * 3) + (0.5 * 2) + (0 * 2) + (1 * 1) = 5
   // Note attendue = Math.round(100 * 5 / 8) = Math.round(62.5) = 63
   const sample = [
     { weight: 3, status: "ok" },
@@ -24,8 +24,8 @@ test("Calcul de la note à la main sur un petit cas (ok=1, improve=0.5, problem=
   assert.equal(computeScore(sample), 63);
 });
 
-test("Seuil exact de la moitié du poids vérifiable pour la note", () => {
-  // Poids total = 10 : 4 vérifiable (< 5) -> null ; 5 vérifiable (= 5) -> calculé
+test("Exact threshold: half of the weight must be verifiable to get a score", () => {
+  // Total weight = 10: 4 verifiable (< 5) -> null; 5 verifiable (= 5) -> computed
   assert.equal(
     computeScore([
       { weight: 4, status: "ok" },
@@ -55,7 +55,7 @@ test("Site parfait : note 100, aucun plafond, verdict au vert", () => {
   }
 });
 
-test("Plafond à 40 sans HTTPS", () => {
+test("Capped at 40 without HTTPS", () => {
   const report = buildReport(makeGoodFacts({ finalUrl: "http://commerce-test.example/" }));
   assert.equal(report.score, 40);
   assert.ok(report.capped);
@@ -64,7 +64,7 @@ test("Plafond à 40 sans HTTPS", () => {
   assert.match(report.verdict, /plafonnée à 40\/100/);
 });
 
-test("Plafond à 60 si le site est caché à Google (robots.txt ou noindex)", () => {
+test("Capped at 60 if the site is hidden from Google (robots.txt or noindex)", () => {
   const viaRobots = buildReport(makeGoodFacts({ robotsBlocksAll: true }));
   assert.equal(viaRobots.score, 60);
   assert.equal(viaRobots.capped?.max, 60);
@@ -74,7 +74,7 @@ test("Plafond à 60 si le site est caché à Google (robots.txt ou noindex)", ()
   assert.equal(viaMeta.capped?.max, 60);
 });
 
-test("Si pas de HTTPS ET caché à Google, le plafond le plus bas (40) s'applique", () => {
+test("Without HTTPS AND hidden from Google, the lowest cap (40) applies", () => {
   const report = buildReport(
     makeGoodFacts({ finalUrl: "http://commerce-test.example/", robotsBlocksAll: true }),
   );
@@ -82,10 +82,10 @@ test("Si pas de HTTPS ET caché à Google, le plafond le plus bas (40) s'appliqu
   assert.equal(report.capped?.max, 40);
 });
 
-test("Tri des résultats : problem, improve, unknown, ok, puis poids décroissant", () => {
+test("Order of the findings: problem, improve, unknown, ok, then decreasing weight", () => {
   const report = buildReport(
     makeGoodFacts({
-      finalUrl: "https://boulangerie-exemple.fr/", // site français : mentions légales obligatoires
+      finalUrl: "https://boulangerie-exemple.fr/", // French site: legal notice required
       headers: { hsts: false, frameProtection: null },
       html: {
         description: null, // problem, poids 2
@@ -105,7 +105,7 @@ test("Tri des résultats : problem, improve, unknown, ok, puis poids décroissan
     const statusDiff = order[prev.status] - order[curr.status];
     assert.ok(
       statusDiff < 0 || (statusDiff === 0 && prev.weight >= curr.weight),
-      `Mauvais tri entre ${prev.id} (${prev.status}, ${prev.weight}) et ${curr.id} (${curr.status}, ${curr.weight})`,
+      `Wrong order between ${prev.id} (${prev.status}, ${prev.weight}) and ${curr.id} (${curr.status}, ${curr.weight})`,
     );
   }
 
@@ -114,7 +114,7 @@ test("Tri des résultats : problem, improve, unknown, ok, puis poids décroissan
   assert.equal(report.findings[2].id, "lang");
 });
 
-test("Accord grammatical du verdict pour 0, 1 et plusieurs points", () => {
+test("Grammar of the verdict for 0, 1 and several findings", () => {
   const oneProblem = buildReport(makeGoodFacts({ html: { legalLink: null } }));
   assert.match(oneProblem.verdict, /1 point important mérite/);
 
@@ -134,7 +134,7 @@ test("Accord grammatical du verdict pour 0, 1 et plusieurs points", () => {
   assert.match(twoUnknowns.verdict, /2 points n'ont pas pu être vérifiés/);
 });
 
-test("Faits tous à null (ou objet vide / null) : note null sans erreur", () => {
+test("Every fact null (or empty object / null): null score without an error", () => {
   for (const input of [makeAllNullFacts(), {}, null]) {
     const report = buildReport(input);
     assert.equal(report.score, null);
@@ -148,7 +148,7 @@ test("Faits tous à null (ou objet vide / null) : note null sans erreur", () => 
   }
 });
 
-test("web/data/example.fr.json est identique à la sortie de scripts/make-example.mjs et conforme", () => {
+test("web/data/example.fr.json is identical to the output of scripts/make-example.mjs and valid", () => {
   const diskContent = readFileSync(resolve(ROOT_DIR, "web/data/example.fr.json"), "utf8");
   assert.equal(diskContent, formatExampleJson());
 
@@ -156,7 +156,7 @@ test("web/data/example.fr.json est identique à la sortie de scripts/make-exampl
   assert.equal(report.demo, true);
   assert.equal(report.url, "https://boulangerie-exemple.example/");
   assert.equal(report.host, "boulangerie-exemple.example");
-  assert.ok(report.score >= 55 && report.score <= 65, `Note attendue entre 55 et 65, reçu ${report.score}`);
+  assert.ok(report.score >= 55 && report.score <= 65, `Score expected between 55 and 65, got ${report.score}`);
   assert.ok(report.counts.problem >= 3);
   assert.ok(report.counts.improve >= 4);
   assert.ok(report.counts.ok >= 10);

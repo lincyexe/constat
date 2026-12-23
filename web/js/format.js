@@ -1,8 +1,8 @@
-// Mise en forme des adresses, des nombres et des dates, dans la langue de la page.
+// Formatting of addresses, numbers and dates, in the language of the page.
 import { currentLang } from './dom.js';
 import { formatBytesLocale, formatDateLocale, formatSecondsLocale } from './texts.js';
 
-// Pour les titres : sans https://, et coupée si elle est interminable.
+// For titles: without https://, and shortened if it is endless.
 export function shortAddress(address) {
   const text = address.replace(/^https?:\/\//i, '').replace(/\/$/, '');
   return text.length > 60 ? `${text.slice(0, 59)}…` : text;

@@ -62,7 +62,7 @@ npm run dev    # http://127.0.0.1:8450
 npm test
 ```
 
-Le détail (faits, règles, seuils, calcul de la note) est dans [docs/CONTRACT.md](docs/CONTRACT.md).
+Le détail (faits, règles, seuils, calcul de la note) est dans [docs/SPEC.md](docs/SPEC.md).
 
 ## Crédits
 

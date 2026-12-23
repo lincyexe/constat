@@ -1,4 +1,4 @@
-// Fabrique les rapports HTML d'exemple dans docs/ : node scripts/make-html-example.mjs
+// Builds the sample HTML reports in docs/: node scripts/make-html-example.mjs
 import { writeFileSync } from "node:fs";
 import { renderHtml } from "../lib/html-report.js";
 import { generateExampleReport } from "./make-example.mjs";

@@ -1,4 +1,4 @@
-/* Pied de page imprimé, en anglais. Complète print.css. */
+/* Printed page footer, in English. Completes print.css. */
 @page {
   @bottom-right { content: 'Page ' counter(page) ' of ' counter(pages); font: 8pt sans-serif; color: #444; }
 }

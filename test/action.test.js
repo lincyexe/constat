@@ -1,4 +1,4 @@
-// Action GitHub : entrées, sorties, résumé, annotations et commandes glissées par le site.
+// GitHub Action: inputs, outputs, summary, annotations, and commands slipped in by the website.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -35,7 +35,7 @@ async function launch(extra = {}) {
   return { code, lines, log: lines.join("\n") };
 }
 
-test("Une bonne page : code 0, résumé, sorties, rapport JSON, badge", async () => {
+test("A good page: exit code 0, summary, outputs, JSON report, badge", async () => {
   const { code } = await launch({ "INPUT_MIN-SCORE": "50", INPUT_BADGE: "constat.svg" });
   assert.equal(code, 0);
   assert.match(fs.readFileSync(env.GITHUB_STEP_SUMMARY, "utf8"), /^## Constat/);
@@ -47,7 +47,7 @@ test("Une bonne page : code 0, résumé, sorties, rapport JSON, badge", async ()
   assert.match(fs.readFileSync(path.join(folder, "constat.svg"), "utf8"), /^<svg/);
 });
 
-test("Une mauvaise page n'échoue que si un seuil est demandé", async () => {
+test("A bad page only fails when a threshold is set", async () => {
   const url = { INPUT_URL: `http://${site.host}/bad` };
   const free = await launch(url);
   assert.equal(free.code, 0);
@@ -59,15 +59,15 @@ test("Une mauvaise page n'échoue que si un seuil est demandé", async () => {
   assert.equal((await launch({ ...url, "INPUT_MIN-SCORE": "100" })).code, 1);
 });
 
-test("Le texte du site est affiché commandes suspendues", async () => {
+test("Text from the website is printed while commands are suspended", async () => {
   const { lines } = await launch({ INPUT_URL: `http://${site.host}/bad` });
   const token = lines[0].match(/^::stop-commands::([0-9a-f]{32})$/)[1];
   assert.equal(lines[2], `::${token}::`);
-  // Après la reprise, seules nos annotations sont des commandes, une par ligne.
+  // After commands resume, only our own annotations are commands, one per line.
   for (const line of lines.slice(3)) assert.match(line, /^::(warning|error|notice) title=[^\n]*$/);
 });
 
-test("Entrées invalides et site injoignable : une erreur claire, jamais un succès", async () => {
+test("Invalid inputs and an unreachable site: a clear error, never a success", async () => {
   assert.equal((await launch({ INPUT_URL: "" })).code, 2);
   assert.equal((await launch({ "INPUT_ALLOW-LOCAL": "yes" })).code, 2);
   assert.equal((await launch({ "INPUT_FAIL-ON": "nope" })).code, 2);
@@ -76,7 +76,7 @@ test("Entrées invalides et site injoignable : une erreur claire, jamais un succ
   assert.match(refused.log, /^::error title=Constat::/);
 });
 
-test("Le résumé reste sous 1 Mo et le dit", () => {
+test("The summary stays under 1 MB and says so", () => {
   const file = path.join(folder, "big.md");
   assert.equal(writeStepSummary(file, "é".repeat(700_000)).truncated, true);
   assert.ok(fs.statSync(file).size <= 1024 * 1024);

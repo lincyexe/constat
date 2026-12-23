@@ -1,5 +1,5 @@
-/* Feuille A4 du rapport : tout est déplié, aucun point n'est coupé entre deux pages.
-   Les fonds colorés sont facultatifs : le rapport reste lisible en noir et blanc. */
+/* A4 sheet of the report: everything is open, and no finding is split between two pages.
+   Colored backgrounds are optional: the report stays readable in black and white. */
 @page {
   size: A4;
   margin: 10mm 13mm 13mm;
@@ -17,7 +17,7 @@ main { max-width: none; padding: 0; }
 .feuille, .colonne { background: #fff; }
 a { color: inherit; text-decoration: none; }
 
-/* Des blocs simples : les grilles se coupent mal entre deux pages. */
+/* Simple blocks: grids split badly between two pages. */
 .rapport, .colonnes { display: block; }
 .rapport > * + *, .colonne + .colonne { margin-top: 1.2rem; }
 .point, .point-replie, .priorites li, .resultat, .rapport-haut, .feuille-double, .non-verifiables { break-inside: avoid; }
@@ -36,7 +36,7 @@ h2, summary { break-after: avoid; }
 .cercle { animation: none !important; }
 .jauge, .numero, .bande, .croquis-numero rect { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 
-/* Bandes à fond clair : si l'imprimante ignore les fonds, le texte reste noir sur blanc. */
+/* Light bands: if the printer ignores backgrounds, the text stays black on white. */
 .bande { padding-block: 0.35rem; }
 .bande-bleue { background: var(--bleu-pale); color: #000; }
 
@@ -53,7 +53,7 @@ h2, summary { break-after: avoid; }
 .explications { grid-template-columns: 1fr 1.75fr; }
 .pratique { margin-top: 0.4rem; padding-top: 0.3rem; border-color: #999; }
 
-/* Au cas où le navigateur n'aurait pas ouvert les points repliés. */
+/* In case the browser didn't open the closed findings. */
 details::details-content { display: block; content-visibility: visible; block-size: auto; }
 
 .colonne-bleue { display: grid; grid-template-columns: 1fr 1fr; }

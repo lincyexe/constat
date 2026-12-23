@@ -1,5 +1,5 @@
-// Chargé avant l'affichage : si l'adresse demande un rapport, on cache l'accueil tout de suite.
-const recherche = new URLSearchParams(location.search);
-if (recherche.get('site')?.trim() || recherche.has('exemple') || recherche.has('example')) {
+// Loaded before the first paint: if the address asks for a report, the home page is hidden right away.
+const params = new URLSearchParams(location.search);
+if (params.get('site')?.trim() || params.has('exemple') || params.has('example')) {
   document.documentElement.classList.add('mode-rapport');
 }

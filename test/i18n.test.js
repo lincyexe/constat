@@ -1,4 +1,4 @@
-// Deux langues, un seul jugement : mêmes textes disponibles, même note, mêmes états.
+// Two languages, one judgment: same texts available, same score, same statuses.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -21,13 +21,13 @@ const CASES = {
   "page en JavaScript": makeGoodFacts({ html: { ...BAD_HTML, jsRendered: true } }),
 };
 
-// Rend « a.b.c » pour chaque texte d'un catalogue.
+// Returns "a.b.c" for each text of a catalog.
 function keysOf(value, prefix = "") {
   if (typeof value !== "object" || value === null) return [prefix];
   return Object.entries(value).flatMap(([key, item]) => keysOf(item, prefix ? `${prefix}.${key}` : key));
 }
 
-test("Chaque langue a exactement les mêmes textes, et aucun n'est vide", () => {
+test("Each language has exactly the same texts, and none is empty", () => {
   const reference = keysOf(getTexts("fr")).sort();
   for (const lang of SUPPORTED_LANGS) {
     assert.deepEqual(keysOf(getTexts(lang)).sort(), reference, lang);
@@ -36,7 +36,7 @@ test("Chaque langue a exactement les mêmes textes, et aucun n'est vide", () => 
   assert.throws(() => getTexts("xx"), /xx/);
 });
 
-test("La langue du rapport ne change ni la note, ni un état, ni une preuve chiffrée", () => {
+test("The language of the report changes neither the score, nor a status, nor measured evidence", () => {
   for (const [name, facts] of Object.entries(CASES)) {
     const shape = (lang) => {
       const report = buildReport(facts, { lang });
@@ -46,7 +46,7 @@ test("La langue du rapport ne change ni la note, ni un état, ni une preuve chif
   }
 });
 
-test("Aucun mot français ne reste dans un rapport anglais, ni l'inverse", () => {
+test("No French word is left in an English report, and the other way around", () => {
   const french = /[«»]|\b(?:votre|vous|pas|sur|les|des|une|est|aucun|aucune|trouvé|le|la)\b/i;
   const english = /\b(?:your|the|was|found|with|this|missing)\b/i;
   for (const [name, facts] of Object.entries(CASES)) {
@@ -54,7 +54,7 @@ test("Aucun mot français ne reste dans un rapport anglais, ni l'inverse", () =>
       const report = buildReport(facts, { lang });
       const texts = [report.verdict, report.capped?.reason ?? "", ...report.findings.flatMap((f) => [f.title, f.detail, f.why, f.fix])];
       for (const text of texts) {
-        // Les citations de la page, le code et les noms de documents étrangers restent tels quels.
+        // Quotes from the page, code and names of foreign documents stay as they are.
         const prose = text.replace(/<[^>]+>/g, "").replace(/"[^"]*"|«[^»]*»/g, "").replace(/Mentions légales/g, "");
         assert.doesNotMatch(prose, lang === "fr" ? forbidden : french, `${name}, ${lang} : ${text}`);
         assert.doesNotMatch(prose, /undefined|NaN|\[object/, `${name}, ${lang} : ${text}`);
@@ -72,7 +72,7 @@ test("Pluriels anglais corrects", () => {
   assert.match(detail(9, 3), /\bimages\b/);
 });
 
-test("--ignore retire un point du rapport et de la note ; un identifiant inconnu est refusé", () => {
+test("--ignore removes a finding from the report and the score; an unknown id is refused", () => {
   const facts = makeGoodFacts({ html: { description: null } });
   const full = buildReport(facts, { lang: "en" });
   const lighter = buildReport(facts, { lang: "en", ignore: ["description"] });
@@ -81,7 +81,7 @@ test("--ignore retire un point du rapport et de la note ; un identifiant inconnu
   assert.throws(() => buildReport(facts, { ignore: ["nope"] }), /nope/);
 });
 
-test("Le rapport d'exemple anglais est à jour", () => {
+test("The English example report is up to date", () => {
   const file = new URL("../web/data/example.en.json", import.meta.url);
   assert.equal(fs.readFileSync(file, "utf8"), formatExampleJson("en"));
 });

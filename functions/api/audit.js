@@ -1,5 +1,5 @@
-// Route HTTP Cloudflare Pages Functions : GET /api/audit?url=<adresse>[&lang=fr|en]
-// Gère la protection cross-site, la validation, la limite par IP, le cache par langue et les erreurs.
+// HTTP route on Cloudflare Pages Functions: GET /api/audit?url=<address>[&lang=fr|en]
+// Handles cross-site protection, validation, the per-IP limit, the per-language cache and errors.
 
 import { checkUrl, hasExplicitProtocol } from "../../lib/guard.js";
 import { collect as defaultCollect, AuditError } from "../../lib/collect.js";
@@ -157,9 +157,9 @@ function parseLang(rawLang) {
 }
 
 /**
- * Traite une requête GET /api/audit?url=...&lang=fr|en
- * Les dépendances (collect, buildReport, cache, fetch, now) sont injectables pour les tests.
- * allowLocal n'est jamais exposé ni accepté dans la route publique.
+ * Handles a GET /api/audit?url=...&lang=fr|en request.
+ * Dependencies (collect, buildReport, cache, fetch, now) can be injected by the tests.
+ * allowLocal is never exposed nor accepted by the public route.
  * @param {Request} request
  * @param {{
  *   collect?: typeof defaultCollect,
@@ -187,7 +187,7 @@ export async function handleAudit(request, deps = {}) {
   }
 
   const rawUrl = reqUrl.searchParams.get("url");
-  // On analyse une page d'accueil : la partie "?…" saisie est ignorée (les redirections gardent les leurs).
+  // We analyze a home page: the "?…" part of the input is ignored (redirects keep theirs).
   const checked = checkUrl(rawUrl, { stripSearch: true, allowLocal: false });
   if (!checked.ok) {
     return errorResponse(checked.code, lang);
@@ -238,7 +238,7 @@ export async function handleAudit(request, deps = {}) {
     return errorResponse("INTERNAL_ERROR", lang);
   }
 
-  // Un repli https -> http ne doit pas empoisonner la clé de cache https://.
+  // An https -> http fallback must not poison the https:// cache key.
   const fellBackToHttp =
     checked.url.startsWith("https://") &&
     typeof report?.url === "string" &&
@@ -249,7 +249,7 @@ export async function handleAudit(request, deps = {}) {
 }
 
 /**
- * Point d'entrée Cloudflare Pages Functions pour GET /api/audit.
+ * Cloudflare Pages Functions entry point for GET /api/audit.
  */
 export async function onRequestGet(context) {
   return handleAudit(context.request);

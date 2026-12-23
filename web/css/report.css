@@ -1,6 +1,6 @@
-/* Attente, erreur et rapport. */
+/* Waiting, error and report screens. */
 
-/* --- Attente et erreur --- */
+/* --- Waiting and error --- */
 .message { max-width: 44rem; margin: clamp(0.5rem, 4vw, 3rem) auto; padding: clamp(1.25rem, 4vw, 2.5rem); }
 .message h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
 .message > * + * { margin-top: 1.1rem; }
@@ -13,7 +13,7 @@
 .etape-en-cours > .case { animation: attendre 1.4s ease-in-out infinite alternate; }
 .erreur-message { padding: 0.9rem 1rem; border: 1px solid var(--encre); background: var(--jaune-pale); font-size: 1.15rem; font-weight: 600; }
 
-/* --- Haut du rapport --- */
+/* --- Top of the report --- */
 .rapport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 .bandeau-demo { padding: 0.75rem 1rem; border: 1px solid var(--encre); background: var(--jaune-pale); }
 .rapport-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 2rem; padding: 1.1rem clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--encre); }
@@ -44,7 +44,7 @@
 .croquis-numero rect { fill: var(--jaune); stroke: var(--encre); stroke-width: 1.3; }
 .croquis-numero text { fill: var(--encre); font: 700 17px var(--titre); text-anchor: middle; }
 
-/* --- Thèmes et mesures --- */
+/* --- Themes and measurements --- */
 .feuille-double { display: grid; }
 .themes, .mesures { padding: clamp(1.25rem, 3vw, 2rem); }
 .themes ul, .mesures dl { margin-top: 0.75rem; }
@@ -58,7 +58,7 @@
 .mesures dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--filet); }
 .mesures dd { font-weight: 600; text-align: right; }
 
-/* --- Détail en deux colonnes --- */
+/* --- Details in two columns --- */
 .colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-items: start; }
 .colonne { border: 1px solid var(--encre); }
 .colonne-jaune { background: var(--jaune-pale); }
@@ -106,7 +106,7 @@
 .actions-retour { flex-basis: 100%; }
 .actions-retour:empty { display: none; }
 
-/* Sur téléphone, le croquis prend toute la largeur : ses numéros restent lisibles. */
+/* On phones, the sketch takes the full width so that its numbers stay readable. */
 @media (max-width: 30rem) {
   .croquis svg { width: calc(100% + 2rem); margin-inline: -1rem; }
 }
@@ -124,7 +124,7 @@
   .croquis { border-top: 0; border-left: 1px solid var(--encre); }
   .feuille-double { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
   .mesures { border-top: 0; border-left: 1px solid var(--encre); }
-  /* Comme sur un constat : le bleu à gauche, le jaune à droite. */
+  /* Like on the paper form: blue on the left, yellow on the right. */
   .colonnes { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
   .colonne-bleue { order: -1; }
 }

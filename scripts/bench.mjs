@@ -1,5 +1,5 @@
-// Mesure le temps CPU réel (utime + stime) du processus workerd sur des pages de taille croissante.
-// Utilise test/helpers/worker.js avec un faux Internet local (127.0.0.1 uniquement).
+// Measures the real CPU time (utime + stime) of the workerd process on pages of growing size.
+// Uses test/helpers/worker.js with a fake local Internet (127.0.0.1 only).
 
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -9,7 +9,7 @@ const CLK_TCK = Number(execFileSync("getconf", ["CLK_TCK"], { encoding: "utf8" }
 const MS_PER_TICK = 1000 / CLK_TCK;
 
 /**
- * Trouve le PID du processus enfant workerd lancé par Miniflare.
+ * Finds the PID of the workerd child process started by Miniflare.
  */
 function findWorkerdPid(rootPid) {
   const entries = fs.readdirSync("/proc");
@@ -31,7 +31,7 @@ function findWorkerdPid(rootPid) {
       if (!byParent.has(ppid)) byParent.set(ppid, []);
       byParent.get(ppid).push(pid);
     } catch {
-      // Processus terminé entre-temps.
+      // The process ended in the meantime.
     }
   }
 
@@ -47,25 +47,25 @@ function findWorkerdPid(rootPid) {
     }
   }
 
-  throw new Error("Impossible de trouver le processus enfant workerd dans /proc.");
+  throw new Error("Could not find the workerd child process in /proc.");
 }
 
 /**
- * Lit utime + stime (en millisecondes CPU) depuis /proc/<pid>/stat.
+ * Reads utime + stime (in CPU milliseconds) from /proc/<pid>/stat.
  */
 function readCpuMs(pid) {
   const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8");
   const close = stat.lastIndexOf(")");
   const fields = stat.slice(close + 2).trim().split(/\s+/);
-  // Champs 14 (utime) et 15 (stime) -> indices 11 et 12 après le champ 3 (state).
+  // Fields 14 (utime) and 15 (stime) -> indexes 11 and 12 after field 3 (state).
   return (Number(fields[11]) + Number(fields[12])) * MS_PER_TICK;
 }
 
 /**
- * Génère une page HTML réaliste contenant environ `targetTags` balises ouvrantes.
- * Pour 1 500 balises, la page pèse environ 80 Ko (et ~800 Ko pour 15 000 balises).
- * Par défaut, les images utilisent des URL data: afin d'isoler le coût de lecture/analyse HTML
- * du coût des 25 requêtes de pesée locales dans Miniflare (mesurées dans un cas dédié).
+ * Generates a realistic HTML page with about `targetTags` opening tags.
+ * With 1,500 tags, the page weighs about 80 KB (and ~800 KB with 15,000 tags).
+ * By default, images use data: URLs, to separate the cost of reading and parsing HTML
+ * from the cost of the 25 local weighing requests in Miniflare (measured in their own case).
  */
 function buildPage(targetTags, { withExternalResources = false } = {}) {
   if (targetTags === 0) {
@@ -103,7 +103,7 @@ function buildPage(targetTags, { withExternalResources = false } = {}) {
     "</body></html>",
   ].join("\n");
 
-  // 24 balises autour + 6 balises par carte (~325 octets par carte -> ~80 Ko pour 1 500 balises).
+  // 24 surrounding tags + 6 tags per card (~325 bytes per card -> ~80 KB for 1,500 tags).
   const baseTags = 24;
   const cardCount = Math.max(1, Math.round((targetTags - baseTags) / 6));
   const cards = new Array(cardCount);
@@ -147,7 +147,7 @@ async function runBatch(env, workerdPid, html, { minRuns = 40, maxRuns = 250, ta
   for (let i = 0; i < 8; i++) {
     const res = await env.dispatch(`/?url=${encodeURIComponent(`https://warmup-${i}.fr/`)}`);
     const data = await res.json();
-    if (!data.ok) throw new Error(`Échec chauffe: ${JSON.stringify(data)}`);
+    if (!data.ok) throw new Error(`Warm-up failed: ${JSON.stringify(data)}`);
   }
 
   const cpuBefore = readCpuMs(workerdPid);
@@ -157,7 +157,7 @@ async function runBatch(env, workerdPid, html, { minRuns = 40, maxRuns = 250, ta
   while (runs < maxRuns) {
     const res = await env.dispatch(`/?url=${encodeURIComponent(`https://bench-${runs}.fr/`)}`);
     const data = await res.json();
-    if (!data.ok) throw new Error(`Échec mesure: ${JSON.stringify(data)}`);
+    if (!data.ok) throw new Error(`Measurement failed: ${JSON.stringify(data)}`);
     runs += 1;
 
     const elapsedCpu = readCpuMs(workerdPid) - cpuBefore;
@@ -182,9 +182,9 @@ async function main() {
   try {
     await env.mf.ready;
     const workerdPid = findWorkerdPid(process.pid);
-    console.log(`Processus workerd PID=${workerdPid} (résolution /proc/stat : ${MS_PER_TICK} ms/tick)`);
+    console.log(`workerd process PID=${workerdPid} (/proc/stat resolution: ${MS_PER_TICK} ms/tick)`);
 
-    // 1. Toute première requête (à froid) sur une page de 1 500 balises (~80 Ko).
+    // 1. The very first request (cold) on a page of 1,500 tags (~80 KB).
     const coldHtml = buildPage(1500);
     setPageMock(env, coldHtml);
     const coldCpuBefore = readCpuMs(workerdPid);
@@ -193,22 +193,22 @@ async function main() {
     const coldJson = await coldRes.json();
     const coldCpuMs = readCpuMs(workerdPid) - coldCpuBefore;
     const coldWallMs = performance.now() - coldWallBefore;
-    if (!coldJson.ok) throw new Error(`Échec à froid: ${JSON.stringify(coldJson)}`);
+    if (!coldJson.ok) throw new Error(`Cold start failed: ${JSON.stringify(coldJson)}`);
 
     console.log(
-      `\nÀ froid (1re requête, 1 500 balises, ${(Buffer.byteLength(coldHtml) / 1024).toFixed(1)} Ko) : ` +
-      `CPU workerd = ${coldCpuMs.toFixed(1)} ms (résolution ${MS_PER_TICK} ms), temps écoulé = ${coldWallMs.toFixed(1)} ms`,
+      `\nCold (1st request, 1,500 tags, ${(Buffer.byteLength(coldHtml) / 1024).toFixed(1)} KB): ` +
+      `CPU workerd = ${coldCpuMs.toFixed(1)} ms (resolution ${MS_PER_TICK} ms), elapsed = ${coldWallMs.toFixed(1)} ms`,
     );
 
-    // 2. Mesures à chaud : part fixe (page vide) puis 100, 1 500, 6 000 et 15 000 balises,
-    //    plus un cas complet avec 25 requêtes de pesée.
+    // 2. Warm measurements: fixed part (empty page), then 100, 1,500, 6,000 and 15,000 tags,
+    //    plus a full case with 25 weighing requests.
     const cases = [
-      { label: "Vide (part fixe)", tags: 0, pageOpts: {}, runOpts: { minRuns: 80, maxRuns: 300, targetCpuMs: 600 } },
-      { label: "100 balises", tags: 100, pageOpts: {}, runOpts: { minRuns: 80, maxRuns: 250, targetCpuMs: 600 } },
-      { label: "1 500 balises", tags: 1500, pageOpts: {}, runOpts: { minRuns: 60, maxRuns: 200, targetCpuMs: 600 } },
-      { label: "6 000 balises", tags: 6000, pageOpts: {}, runOpts: { minRuns: 40, maxRuns: 150, targetCpuMs: 700 } },
-      { label: "15 000 balises", tags: 15000, pageOpts: {}, runOpts: { minRuns: 25, maxRuns: 100, targetCpuMs: 800 } },
-      { label: "1 500 balises + 25 pesées", tags: 1500, pageOpts: { withExternalResources: true }, runOpts: { minRuns: 30, maxRuns: 100, targetCpuMs: 700 } },
+      { label: "Empty (fixed part)", tags: 0, pageOpts: {}, runOpts: { minRuns: 80, maxRuns: 300, targetCpuMs: 600 } },
+      { label: "100 tags", tags: 100, pageOpts: {}, runOpts: { minRuns: 80, maxRuns: 250, targetCpuMs: 600 } },
+      { label: "1,500 tags", tags: 1500, pageOpts: {}, runOpts: { minRuns: 60, maxRuns: 200, targetCpuMs: 600 } },
+      { label: "6,000 tags", tags: 6000, pageOpts: {}, runOpts: { minRuns: 40, maxRuns: 150, targetCpuMs: 700 } },
+      { label: "15,000 tags", tags: 15000, pageOpts: {}, runOpts: { minRuns: 25, maxRuns: 100, targetCpuMs: 800 } },
+      { label: "1,500 tags + 25 weighed files", tags: 1500, pageOpts: { withExternalResources: true }, runOpts: { minRuns: 30, maxRuns: 100, targetCpuMs: 700 } },
     ];
 
     const rows = [];
@@ -220,13 +220,13 @@ async function main() {
       const result = await runBatch(env, workerdPid, html, c.runOpts);
       if (c.tags === 0) fixedCpuMs = result.cpuPerReqMs;
       rows.push({
-        Cas: c.label,
-        "Taille (Ko)": Number(sizeKb.toFixed(1)),
-        Requêtes: result.runs,
+        Case: c.label,
+        "Size (KB)": Number(sizeKb.toFixed(1)),
+        Requests: result.runs,
         "CPU total (ms)": Number(result.totalCpuMs.toFixed(0)),
         "CPU/req (ms)": Number(result.cpuPerReqMs.toFixed(2)),
         "CPU net (ms)": Number(Math.max(0, result.cpuPerReqMs - fixedCpuMs).toFixed(2)),
-        "Écoulé/req (ms)": Number(result.wallPerReqMs.toFixed(2)),
+        "Elapsed/req (ms)": Number(result.wallPerReqMs.toFixed(2)),
       });
     }
 

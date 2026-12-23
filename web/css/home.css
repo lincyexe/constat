@@ -1,4 +1,4 @@
-/* Page d'accueil. */
+/* Home page. */
 .mode-rapport #accueil { display: none; }
 
 .ouverture { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; align-items: center; padding-block: clamp(1rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5.5rem); }
@@ -12,7 +12,7 @@ mark { display: inline-block; padding: 0.02em 0.14em 0.1em; color: inherit; }
 .demande-suite a { padding-block: 0.4rem; font-weight: 600; }
 .demande-suite span { color: var(--encre-douce); font-size: 0.95rem; }
 
-/* L'extrait de rapport : une liasse de trois feuillets. */
+/* The report excerpt: a bundle of three sheets. */
 .apercu { min-width: 0; padding-right: 14px; }
 .apercu .feuille { box-shadow: 6px 6px 0 -1px var(--bleu-pale), 6px 6px 0 var(--encre), 13px 13px 0 -1px var(--jaune-pale), 13px 13px 0 var(--encre); }
 .apercu figcaption { margin-top: 1.6rem; color: var(--encre-douce); font-size: 0.9rem; }

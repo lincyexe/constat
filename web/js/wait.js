@@ -1,5 +1,5 @@
-// Écran d'attente. Le serveur répond en une seule fois : on dit ce qu'il fait,
-// sans prétendre savoir où il en est.
+// Waiting screen. The server answers all at once: we say what it is doing,
+// without pretending to know how far along it is.
 import { checkbox, el, texts } from './dom.js';
 
 export function waitView(site, onCancel) {

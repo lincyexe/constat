@@ -1,4 +1,4 @@
-// Mode local : permis dans la ligne de commande, impossible depuis le site public.
+// Local mode: allowed on the command line, impossible from the public website.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -10,7 +10,7 @@ import { RULE_IDS, audit as publicAudit } from "../index.js";
 const LOCAL = ["localhost:3000", "http://127.0.0.1:8080/", "192.168.1.20", "http://[::1]:5173/", "http://nas.local/", "http://169.254.169.254/"];
 const HTML = "<!doctype html><title>Page</title><h1>Hello</h1>";
 
-test("Sans permission, une adresse locale est refusée ; avec, elle passe en http", () => {
+test("Without permission a local address is refused; with it, it goes through over http", () => {
   for (const address of LOCAL) {
     assert.equal(checkUrl(address).ok, false, address);
     const allowed = checkUrl(address, { allowLocal: true });
@@ -21,7 +21,7 @@ test("Sans permission, une adresse locale est refusée ; avec, elle passe en htt
   assert.equal(checkUrl("ftp://localhost/", { allowLocal: true }).ok, false);
 });
 
-test("Le site public refuse les adresses locales, même si la requête réclame le mode local", async () => {
+test("The public website refuses local addresses, even if the request asks for local mode", async () => {
   let fetched = 0;
   const fetch = async () => { fetched += 1; return new Response(HTML); };
   for (const address of LOCAL) {
@@ -32,7 +32,7 @@ test("Le site public refuse les adresses locales, même si la requête réclame 
   assert.equal(fetched, 0);
 });
 
-test("Un site public ne profite jamais du mode local : redirections et fichiers", async () => {
+test("A public site never benefits from local mode: redirects and files", async () => {
   const seen = [];
   const page = `${HTML}<img src="http://127.0.0.1:9000/private.png"><script src="http://localhost/x.js"></script>`;
   await audit("https://public-shop.com/", {
@@ -49,7 +49,7 @@ test("Un site public ne profite jamais du mode local : redirections et fichiers"
   await assert.rejects(audit("https://public-shop.com/", { allowLocal: true, fetch: redirect }), { code: "BLOCKED_HOST" });
 });
 
-test("Le paquet s'importe comme une bibliothèque", () => {
+test("The package can be imported as a library", () => {
   assert.equal(publicAudit, audit);
   assert.equal(RULE_IDS.length, 28);
 });

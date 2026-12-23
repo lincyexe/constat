@@ -151,7 +151,7 @@ console.log(report.score, report.verdict);
 | **Accessibility** | Page language, image descriptions, form labels, link names, heading order |
 | **Trust** | Contact details, legal page, privacy page, trackers, site icon |
 
-Links and phone numbers are recognized on English, French, German, Spanish, Italian, Portuguese and Dutch sites. Every check, its weight and its thresholds are listed in the [specification](docs/CONTRACT.md).
+Links and phone numbers are recognized on English, French, German, Spanish, Italian, Portuguese and Dutch sites. Every check, its weight and its thresholds are listed in the [specification](docs/SPEC.md).
 
 ## What it doesn't do
 
@@ -168,6 +168,6 @@ If Constat saved you some time, a ⭐ helps other people find it.
 
 ## About
 
-Made by [Lincy](https://lincy-portfolio.pages.dev), a first-year computer science student in France, by directing AI agents (Claude and Gemini) that wrote and reviewed most of the code. Design decisions and the full specification are in [`docs/`](docs/CONTRACT.md).
+Made by [Lincy](https://lincy-portfolio.pages.dev), a first-year computer science student in France, by directing AI agents (Claude and Gemini) that wrote and reviewed most of the code. Design decisions and the full specification are in [`docs/`](docs/SPEC.md).
 
 [MIT](LICENSE)

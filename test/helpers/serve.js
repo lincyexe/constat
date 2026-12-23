@@ -1,4 +1,4 @@
-// Sert le site de test sur un port fixe, pour essayer l'action GitHub : node test/helpers/serve.js 3000
+// Serves the test site on a fixed port, to try the GitHub Action: node test/helpers/serve.js 3000
 import { startSite } from "./site.js";
 
 const { host } = await startSite(Number(process.argv[2]) || 3000);

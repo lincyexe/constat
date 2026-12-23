@@ -1,4 +1,4 @@
-// Sites du monde entier : reconnaître les bons liens et les bons numéros, sans se tromper de lien.
+// Websites from all over the world: recognize the right links and numbers, and not the wrong ones.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -10,11 +10,11 @@ import { makeGoodFacts } from "./fixtures/facts.js";
 const matches = (matcher, text, href = "/page") => matcher(normalizeForMatch(text), normalizeForMatch(href), false);
 
 function check(matcher, accepted, refused) {
-  for (const [text, href] of accepted) assert.equal(matches(matcher, text, href), true, `à reconnaître : ${text} ${href ?? ""}`);
-  for (const [text, href] of refused) assert.equal(matches(matcher, text, href), false, `à écarter : ${text} ${href ?? ""}`);
+  for (const [text, href] of accepted) assert.equal(matches(matcher, text, href), true, `should match: ${text} ${href ?? ""}`);
+  for (const [text, href] of refused) assert.equal(matches(matcher, text, href), false, `should not match: ${text} ${href ?? ""}`);
 }
 
-test("Pages légales", () => {
+test("Legal pages", () => {
   check(matchLegalLink, [
     ["Mentions légales"], ["Terms"], ["Terms of Service"], ["Terms of Use"], ["Terms & Conditions"], ["Terms and conditions"],
     ["Legal"], ["Legal notice"], ["Imprint"], ["Impressum"], ["AGB"], ["Aviso legal"], ["Términos y condiciones"],
@@ -25,7 +25,7 @@ test("Pages légales", () => {
   ]);
 });
 
-test("Pages de confidentialité", () => {
+test("Privacy pages", () => {
   check(matchPrivacyLink, [
     ["Politique de confidentialité"], ["Privacy"], ["Privacy Policy"], ["Privacy notice"], ["Datenschutz"],
     ["Datenschutzerklärung"], ["Política de privacidad"], ["Informativa sulla privacy"], ["Política de privacidade"],
@@ -43,7 +43,7 @@ test("Pages de contact", () => {
   ]);
 });
 
-test("Numéros de téléphone internationaux", () => {
+test("International phone numbers", () => {
   for (const text of ["+44 20 7946 0958", "Call +1 (555) 123-4567 today", "+49 30 901820", "+34 912 345 678", "+33 3 89 00 00 00", "+81-3-1234-5678"]) {
     assert.equal(hasPhone(text), true, text);
   }
@@ -52,7 +52,7 @@ test("Numéros de téléphone internationaux", () => {
   }
 });
 
-test("Une page légale manquante est grave en France, en Allemagne et en Autriche, sinon à améliorer", () => {
+test("A missing legal page is serious in France, Germany and Austria, otherwise to improve", () => {
   const status = (finalUrl, lang, reportLang = "en") =>
     buildReport(makeGoodFacts({ finalUrl, html: { lang, legalLink: null } }), { lang: reportLang })
       .findings.find(({ id }) => id === "legal").status;

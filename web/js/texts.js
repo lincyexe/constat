@@ -1,4 +1,4 @@
-// Tous les textes de l'interface (français et anglais) et les formats locaux.
+// All the texts of the interface (French and English) and the local formats.
 
 const NUMBER_FORMATTERS = {
   fr: new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }),

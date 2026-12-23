@@ -21,8 +21,8 @@ function createMemoryCache() {
   };
 }
 
-describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
-  it("1 — borne mémoire et temps sur aria-labelledby massif", () => {
+describe("Security and robustness fixes (defects 1 to 4 and 13)", () => {
+  it("1 — bounds memory and time on a massive aria-labelledby", () => {
     const filler = `contact ${"é".repeat(290)}`;
     const makePage = (count) => `<span id="a">${filler}</span><a href="/x" aria-labelledby="${"a ".repeat(count)}"></a>`;
 
@@ -30,17 +30,17 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assertLinear(readPage, makePage, 30_000, "aria-labelledby massif");
   });
 
-  it("2 — reste linéaire sur des dizaines de milliers de <button> et <a> non fermés", () => {
+  it("2 — stays linear on tens of thousands of unclosed <button> and <a> tags", () => {
     const buttons = (count) => "<button>".repeat(count) + "a<i></i>".repeat(1_000);
     assert.equal(readPage(buttons(90_000)).html.buttons.total, 90_000);
-    assertLinear(readPage, buttons, 22_500, "<button> non fermés");
+    assertLinear(readPage, buttons, 22_500, "unclosed <button>");
 
     const links = (count) => '<a href="/x">'.repeat(count) + "a<b></b>".repeat(count / 4);
     assert.equal(readPage(links(40_000)).html.links.total, 40_000);
-    assertLinear(readPage, links, 10_000, "<a> non fermés");
+    assertLinear(readPage, links, 10_000, "unclosed <a>");
   });
 
-  it("3a — l'API ignore les paramètres ?… de l'URL demandée mais les conserve sur les redirections", async () => {
+  it("3a — the API ignores the ?… parameters of the requested URL but keeps them on redirects", async () => {
     const cache = createMemoryCache();
     const requestedUrls = [];
 
@@ -72,7 +72,7 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assert.ok(requestedUrls.includes("https://boutique.fr/fr/?lang=fr"));
     assert.equal(requestedUrls.some((u) => u.includes("utm=1")), false);
 
-    // Deuxième appel avec un autre paramètre ?utm=2 : doit frapper le cache.
+    // Second call with another ?utm=2 parameter: must hit the cache.
     const hitsBefore = requestedUrls.length;
     const r2 = await handleAudit(
       new Request("https://constat-web.pages.dev/api/audit?url=https%3A%2F%2Fboutique.fr%2Faccueil%3Futm%3D2"),
@@ -82,7 +82,7 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assert.equal(requestedUrls.length, hitsBefore);
   });
 
-  it("3b — ignore un Sitemap déclaré sur un hôte étranger et accepte sous-domaine/parent", async () => {
+  it("3b — ignores a Sitemap declared on a foreign host and accepts a subdomain or parent domain", async () => {
     const seen = [];
     const fakeFetch = async (url) => {
       seen.push(url);
@@ -109,7 +109,7 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assert.equal(seen.some((u) => u.includes("victime.fr")), false);
     assert.ok(seen.includes("https://www.boutique.fr/sitemap.xml"));
 
-    // Domaine parent autorisé (www.boutique.fr -> boutique.fr).
+    // Parent domain allowed (www.boutique.fr -> boutique.fr).
     const seenParent = [];
     const parentFetch = async (url) => {
       seenParent.push(url);
@@ -135,14 +135,14 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assert.ok(seenParent.includes("https://boutique.fr/plan.xml"));
   });
 
-  it("3c — plafonne à 12 requêtes de pesée par hôte étranger (redirections comprises) et passe aux autres hôtes", async () => {
+  it("3c — stops at 12 weighing requests per foreign host (redirects included) and moves on to other hosts", async () => {
     const hitsByHost = new Map();
     const bump = (url) => {
       const h = new URL(url).hostname;
       hitsByHost.set(h, (hitsByHost.get(h) || 0) + 1);
     };
 
-    // 18 images sur victime.fr (qui redirigent 1 fois -> 2 req/image), 5 sur autre-cdn.fr, 15 sur cdn.boutique.fr (sous-domaine)
+    // 18 images on victime.fr (each redirects once -> 2 requests per image), 5 on autre-cdn.fr, 15 on cdn.boutique.fr (subdomain)
     const imgs = [
       ...Array.from({ length: 18 }, (_, i) => `<img src="https://victime.fr/r${i}.jpg" alt="v">`),
       ...Array.from({ length: 5 }, (_, i) => `<img src="https://autre-cdn.fr/o${i}.jpg" alt="o">`),
@@ -170,17 +170,17 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     const facts = await collect("https://boutique.fr/", { fetch: fakeFetch });
     assert.ok(
       (hitsByHost.get("victime.fr") || 0) <= 12,
-      `victime.fr a reçu ${hitsByHost.get("victime.fr")} requêtes (attendu <= 12)`,
+      `victime.fr received ${hitsByHost.get("victime.fr")} requests (expected <= 12)`,
     );
-    assert.equal(hitsByHost.get("autre-cdn.fr"), 5, "les ressources d'un autre hôte doivent être pesées");
+    assert.equal(hitsByHost.get("autre-cdn.fr"), 5, "resources from another host must be weighed");
     assert.ok(
       (hitsByHost.get("cdn.boutique.fr") || 0) >= 13,
-      `un sous-domaine du site ne doit pas être limité à 12 (reçu ${hitsByHost.get("cdn.boutique.fr")})`,
+      `a subdomain of the site must not be limited to 12 (got ${hitsByHost.get("cdn.boutique.fr")})`,
     );
     assert.ok(facts.resources.items.length <= 25);
   });
 
-  it("4 — normalise les adresses IPv6 sur leur préfixe /64 pour la limite par IP", async () => {
+  it("4 — normalizes IPv6 addresses to their /64 prefix for the limit per IP", async () => {
     const k1 = await rateLimitCacheKey("2001:db8:abcd:1234::1", 100);
     const k2 = await rateLimitCacheKey("2001:0DB8:abcd:1234:ffff:eeee:dddd:0002", 100);
     const k3 = await rateLimitCacheKey("2001:db8:abcd:1235::1", 100);
@@ -199,7 +199,7 @@ describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
     assert.equal(allowed, 10);
   });
 
-  it("13 — un repli https -> http n'empoisonne pas la clé de cache https://", async () => {
+  it("13 — an https -> http fallback does not poison the https:// cache key", async () => {
     const cache = createMemoryCache();
     let httpsWorks = false;
 

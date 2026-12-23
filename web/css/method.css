@@ -1,4 +1,4 @@
-/* Page Méthode : un texte long, une seule colonne. */
+/* Method page: a long text in a single column. */
 .methode { max-width: 56rem; }
 .methode > section { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--encre); }
 .methode h1 { margin-top: 1rem; font-size: clamp(2.3rem, 6vw, 3.6rem); }

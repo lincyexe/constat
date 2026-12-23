@@ -1,4 +1,4 @@
-// Un petit site servi sur 127.0.0.1, bon ou mauvais selon le chemin, pour tester de bout en bout.
+// A small site served on 127.0.0.1, good or bad depending on the path, for end-to-end tests.
 
 import http from "node:http";
 
