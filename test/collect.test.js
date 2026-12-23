@@ -562,14 +562,18 @@ describe("Compression", () => {
   before(async () => { env = await createTestWorker("collect"); });
   after(async () => { await env?.dispose(); });
 
-  async function compressionOf(headers) {
+  async function compressionOf(headers, query = "") {
     env.setOutbound(() => new Response("<!doctype html><title>Test</title>", { headers: { "content-type": "text/html", ...headers } }));
-    const response = await env.dispatch("/?url=https%3A%2F%2Fcompression.fr");
+    const response = await env.dispatch(`/?url=https%3A%2F%2Fcompression.fr${query}`);
     return (await response.json()).facts.headers.compression;
   }
 
-  it("ne reproche rien à un site servi par Cloudflare", async () => {
-    assert.equal(await compressionOf({ server: "cloudflare" }), null);
-    assert.equal(await compressionOf({ server: "nginx" }), false);
+  it("vu depuis Cloudflare, ne reproche rien à un site servi par Cloudflare", async () => {
+    assert.equal(await compressionOf({ server: "cloudflare" }, "&viaCloudflare=1"), null);
+    assert.equal(await compressionOf({ server: "nginx" }, "&viaCloudflare=1"), false);
+  });
+
+  it("vu d'ailleurs, l'absence de compression est un vrai fait", async () => {
+    assert.equal(await compressionOf({ server: "cloudflare" }), false);
   });
 });

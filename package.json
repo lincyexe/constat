@@ -1,11 +1,19 @@
 {
   "name": "constat",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Le constat amiable de votre site web : un audit clair, en français, pour les petits commerces.",
-  "type": "module",
+  "description": "A website check-up you can hand to a client: 28 checks in plain English, a score and the 3 things to fix first. Zero dependencies, no browser.",
+  "keywords": ["website", "audit", "cli", "seo", "accessibility", "security-headers", "performance", "report", "github-action", "agent-skills"],
+  "homepage": "https://constat-web.pages.dev/en/",
+  "bugs": "https://github.com/lincyexe/constat/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/lincyexe/constat.git" },
   "license": "MIT",
+  "author": "Lincy (https://lincy-portfolio.pages.dev)",
+  "type": "module",
   "engines": { "node": ">=22" },
+  "bin": { "constat": "bin/constat.js" },
+  "exports": { ".": "./index.js", "./package.json": "./package.json" },
+  "files": ["bin", "lib", "index.js", "web/js", "web/css", "web/favicon.svg", "README.fr.md", "CHANGELOG.md"],
   "scripts": {
     "dev": "wrangler pages dev web --ip 127.0.0.1 --port 8450",
     "test": "node --test \"test/**/*.test.js\""

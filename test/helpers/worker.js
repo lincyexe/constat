@@ -110,6 +110,7 @@ export async function createTestWorker(mode) {
                 pageTimeoutMs,
                 resourceTimeoutMs,
                 totalTimeoutMs,
+                viaCloudflare: u.searchParams.get("viaCloudflare") === "1",
               });
               return Response.json({ ok: true, facts });
             } catch (err) {

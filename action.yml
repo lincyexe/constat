@@ -1,0 +1,36 @@
+name: Constat website check-up
+description: Check a page for problems visitors and Google notice, with plain-language fixes. No dependencies, no browser.
+author: Lincy
+branding:
+  icon: check-square
+  color: yellow
+inputs:
+  url:
+    description: Address of the page to check
+    required: true
+  lang:
+    description: Language of the report (en or fr)
+    default: en
+  min-score:
+    description: Fail if the score is below this number (0 to 100)
+  fail-on:
+    description: Fail if one of these checks finds a problem (comma-separated ids)
+  ignore:
+    description: Checks to leave out of the report and the score (comma-separated ids)
+  allow-local:
+    description: Allow localhost and private addresses (true or false)
+    default: 'false'
+  html-report:
+    description: Where to save the HTML report, for example constat.html
+  badge:
+    description: Where to save the SVG score badge, for example constat.svg
+outputs:
+  score:
+    description: Score out of 100, empty if too few checks could be verified
+  problems:
+    description: Number of points to fix
+  report:
+    description: Path of the full report in JSON
+runs:
+  using: node24
+  main: action/index.js
