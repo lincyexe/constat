@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "url": "https://boulangerie-exemple.example/",
+  "host": "boulangerie-exemple.example",
+  "analyzedAt": "2026-03-15T09:30:00.000Z",
+  "demo": true,
+  "score": 64,
+  "verdict": "Votre site a de bonnes bases, mais 5 points importants méritent une correction rapide, à commencer par « Mentions légales introuvables sur la page d'accueil ».",
+  "capped": null,
+  "counts": {
+    "ok": 14,
+    "improve": 7,
+    "problem": 5,
+    "unknown": 2
+  },
+  "categories": [
+    {
+      "id": "securite",
+      "label": "Sécurité",
+      "score": 94,
+      "counts": {
+        "ok": 4,
+        "improve": 1,
+        "problem": 0,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile et vitesse",
+      "score": 64,
+      "counts": {
+        "ok": 3,
+        "improve": 2,
+        "problem": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "google",
+      "label": "Visibilité sur Google",
+      "score": 60,
+      "counts": {
+        "ok": 2,
+        "improve": 2,
+        "problem": 1,
+        "unknown": 1
+      }
+    },
+    {
+      "id": "accessibilite",
+      "label": "Accessibilité",
+      "score": 63,
+      "counts": {
+        "ok": 3,
+        "improve": 1,
+        "problem": 1,
+        "unknown": 0
+      }
+    },
+    {
+      "id": "confiance",
+      "label": "Confiance",
+      "score": 40,
+      "counts": {
+        "ok": 2,
+        "improve": 1,
+        "problem": 2,
+        "unknown": 0
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "legal",
+      "category": "confiance",
+      "weight": 3,
+      "status": "problem",
+      "title": "Mentions légales introuvables sur la page d'accueil",
+      "detail": "Nous n'avons pas trouvé de lien vers les mentions légales sur la page d'accueil.",
+      "evidence": [],
+      "why": "Vos visiteurs veulent savoir rapidement à qui appartient le commerce derrière le site. Rendre les mentions légales faciles à trouver dès l'accueil inspire confiance.",
+      "fix": "Créez une page « Mentions légales » (nom de l'entreprise, adresse, SIRET, contact et nom de l'hébergeur) et placez un lien bien visible en bas de chaque page. Demandez à votre prestataire : « Pouvez-vous ajouter ou rendre visible le lien Mentions légales dans le pied de page ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "heavy-images",
+      "category": "mobile",
+      "weight": 2,
+      "status": "problem",
+      "title": "Des photos trop lourdes ralentissent l'affichage",
+      "detail": "2 images dépassent 1 Mo (la plus lourde pèse 1,4 Mo) sur 4 images mesurées.",
+      "evidence": [
+        "https://boulangerie-exemple.example/wp-content/uploads/vitrine-pains.jpg (1,4 Mo)",
+        "https://boulangerie-exemple.example/wp-content/uploads/tartes-fraises.jpg (1,1 Mo)"
+      ],
+      "why": "Des photos publiées directement depuis un téléphone ou un appareil photo pèsent souvent plusieurs mégaoctets et font attendre vos clients avant de voir vos produits.",
+      "fix": "Réduisez vos photos avant de les envoyer sur le site (une largeur d'environ 1 600 pixels et un poids sous 300 Ko suffisent largement) avec un outil gratuit de compression. Demandez à votre prestataire : « Pouvez-vous redimensionner et convertir les photos de l'accueil en WebP (format d'image plus léger) ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "description",
+      "category": "google",
+      "weight": 2,
+      "status": "problem",
+      "title": "Aucun résumé n'est fourni pour les résultats Google",
+      "detail": "Aucune balise de description (meta description) n'a été trouvée sur la page d'accueil.",
+      "evidence": [],
+      "why": "Ces deux petites lignes sous le titre dans Google présentent vos spécialités, votre ville ou vos horaires avant même que le client ouvre votre site.",
+      "fix": "Rédigez une phrase simple de 70 à 170 caractères qui résume ce que vous proposez et où vous trouver, puis ajoutez-la dans les réglages de référencement (SEO) de l'accueil. Demandez à votre prestataire : « Pouvez-vous renseigner la meta description (résumé affiché sous le lien dans Google) de la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "image-alt",
+      "category": "accessibilite",
+      "weight": 2,
+      "status": "problem",
+      "title": "Plusieurs images n'ont pas de texte descriptif",
+      "detail": "5 images sur 9 n'ont pas de texte alternatif (attribut alt).",
+      "evidence": [],
+      "why": "Ce court texte invisible est lu à voix haute aux personnes malvoyantes et s'affiche si une photo ne charge pas. Il aide aussi Google à comprendre ce que montrent vos images.",
+      "fix": "Dans la médiathèque de votre site, ajoutez une description simple à chaque photo utile (par exemple : « Tarte aux pommes maison ») et laissez un texte vide uniquement pour les décors. Demandez à votre prestataire : « Pouvez-vous ajouter les attributs alt (textes alternatifs) sur les images de l'accueil ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "privacy",
+      "category": "confiance",
+      "weight": 2,
+      "status": "problem",
+      "title": "Politique de confidentialité introuvable à l'accueil",
+      "detail": "Nous n'avons pas trouvé de lien vers une politique de confidentialité sur la page d'accueil.",
+      "evidence": [],
+      "why": "Vos clients apprécient de savoir comment vous utilisez leur e-mail, leur numéro ou les cookies (petits fichiers mémorisés par le site) lorsqu'ils remplissent un formulaire ou visitent votre site.",
+      "fix": "Créez une page « Politique de confidentialité » expliquant simplement quelles données sont recueillies, pourquoi et comment demander leur suppression, puis liez-la en bas de page. Demandez à votre prestataire : « Pouvez-vous ajouter un lien Politique de confidentialité dans le pied de page ? »",
+      "effort": "moyen",
+      "who": "vous"
+    },
+    {
+      "id": "title",
+      "category": "google",
+      "weight": 3,
+      "status": "improve",
+      "title": "Le titre pour Google mérite d'être ajusté",
+      "detail": "Le titre compte 90 caractères, c'est trop long (conseillé : entre 15 et 65 caractères).",
+      "evidence": [
+        "Boulangerie Exemple — Pains au levain, viennoiseries et pâtisseries artisanales à Mulhouse"
+      ],
+      "why": "C'est la grande ligne bleue que voient vos futurs clients dans Google et dans l'onglet du navigateur. Un titre clair avec votre nom, votre métier et votre ville donne envie de cliquer.",
+      "fix": "Choisissez un seul titre entre 15 et 65 caractères (par exemple : « Boulangerie Exemple — Pains au levain à Mulhouse ») dans les réglages de votre page d'accueil. Demandez à votre prestataire : « Pouvez-vous définir une balise title (titre affiché sur Google) unique entre 15 et 65 caractères ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "page-weight",
+      "category": "mobile",
+      "weight": 2,
+      "status": "improve",
+      "title": "La page d'accueil est un peu lourde à charger",
+      "detail": "Poids total mesuré : 3,2 Mo (conseillé : 1,5 Mo au maximum), sur 14 ressources mesurées sur 16.",
+      "evidence": [
+        "https://boulangerie-exemple.example/wp-content/uploads/vitrine-pains.jpg (1,4 Mo)",
+        "https://boulangerie-exemple.example/wp-content/uploads/tartes-fraises.jpg (1,1 Mo)",
+        "https://boulangerie-exemple.example/wp-content/uploads/croissants.jpg (288 Ko)",
+        "https://boulangerie-exemple.example/wp-content/uploads/equipe.jpg (181 Ko)",
+        "https://boulangerie-exemple.example/wp-content/themes/boulangerie/app.js (138 Ko)"
+      ],
+      "why": "Plus une page est lourde, plus elle met de temps à s'ouvrir sur un téléphone avec un réseau moyen, ce qui décourage les visiteurs pressés.",
+      "fix": "Allégez d'abord les photos les plus lourdes et retirez les animations, vidéos automatiques ou extensions inutiles sur la page d'accueil. Demandez à votre prestataire : « Pouvez-vous réduire le poids de la page d'accueil sous 1,5 Mo en optimisant les images et les scripts (fichiers de code) ? »",
+      "effort": "moyen",
+      "who": "prestataire"
+    },
+    {
+      "id": "response-time",
+      "category": "mobile",
+      "weight": 2,
+      "status": "improve",
+      "title": "Le serveur met un peu de temps à répondre",
+      "detail": "Temps de réponse mesuré : 1 120 ms (conseillé : 800 ms au maximum).",
+      "evidence": [],
+      "why": "Avant même d'afficher votre logo ou vos horaires, le visiteur attend la première réponse de votre hébergeur. Une attente trop longue donne l'impression que le site est en panne.",
+      "fix": "Activez un système de cache (mise en mémoire d'une version prête à l'envoi de votre page) et désactivez les extensions inutilisées. Demandez à votre prestataire : « Pouvez-vous activer le cache serveur et vérifier ce qui ralentit la réponse au-delà de 800 ms ? »",
+      "effort": "moyen",
+      "who": "prestataire"
+    },
+    {
+      "id": "link-names",
+      "category": "accessibilite",
+      "weight": 2,
+      "status": "improve",
+      "title": "Quelques liens ou boutons manquent d'intitulé clair",
+      "detail": "2 liens ou boutons sur 24 n'ont pas de nom lisible.",
+      "evidence": [],
+      "why": "Un bouton composé seulement d'une icône (menu, téléphone, réseau social) sans texte associé reste muet pour les lecteurs vocaux utilisés par les personnes malvoyantes.",
+      "fix": "Ajoutez un intitulé clair à chaque lien ou bouton icône (par exemple « Ouvrir le menu » ou « Notre page Instagram »). Demandez à votre prestataire : « Pouvez-vous ajouter un attribut aria-label (intitulé lu par les lecteurs vocaux) aux liens et boutons sans texte ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "trackers",
+      "category": "confiance",
+      "weight": 2,
+      "status": "improve",
+      "title": "Outil de suivi présent sans bandeau détecté",
+      "detail": "1 outil de suivi détecté dans le code sans outil de consentement identifié.",
+      "evidence": [
+        "Google Analytics"
+      ],
+      "why": "Beaucoup de visiteurs souhaitent pouvoir accepter ou refuser les outils de mesure d'audience ou de publicité. Comme notre analyse ne clique pas sur votre site, nous signalons simplement qu'aucun bandeau de choix n'a été repéré.",
+      "fix": "Demandez-vous d'abord si cet outil de suivi vous sert vraiment ; sinon, supprimez-le. Si vous le conservez, vérifiez qu'un bandeau permet d'accepter ou de refuser facilement avant son déclenchement. Demandez à votre prestataire : « Pouvez-vous vérifier la gestion du consentement pour les outils de suivi détectés, ou retirer ceux qui sont inutiles ? »",
+      "effort": "moyen",
+      "who": "prestataire"
+    },
+    {
+      "id": "hsts",
+      "category": "securite",
+      "weight": 1,
+      "status": "improve",
+      "title": "Le navigateur n'est pas forcé à rester en HTTPS",
+      "detail": "L'en-tête de sécurité HSTS n'a pas été détecté.",
+      "evidence": [],
+      "why": "Sans cette consigne automatique, un visiteur connecté sur un Wi-Fi public passe brièvement par une connexion non chiffrée avant d'être redirigé vers votre site sécurisé.",
+      "fix": "Une fois le HTTPS bien en place partout sur votre site, demandez à votre prestataire ou hébergeur : « Pouvez-vous activer l'en-tête HSTS (règle qui impose toujours la connexion sécurisée HTTPS) ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "social-preview",
+      "category": "google",
+      "weight": 1,
+      "status": "improve",
+      "title": "L'aperçu lors d'un partage est incomplet",
+      "detail": "Aperçu de partage (Open Graph) incomplet : il manque l'image.",
+      "evidence": [],
+      "why": "Quand un client envoie l'adresse de votre site sur WhatsApp, Facebook ou par SMS, un aperçu avec une belle photo et un résumé clair rend le lien bien plus accueillant.",
+      "fix": "Dans les réglages de partage de votre page d'accueil, renseignez un titre, une courte description et une belle photo de votre commerce. Demandez à votre prestataire : « Pouvez-vous compléter les balises Open Graph (titre, description et photo pour le partage sur les réseaux) ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "frame-protection",
+      "category": "securite",
+      "weight": 1,
+      "status": "unknown",
+      "title": "Protection contre l'intégration externe non vérifiable",
+      "detail": "Impossible de vérifier si le site bloque son affichage dans un cadre externe.",
+      "evidence": [],
+      "why": "Sans cette protection, un site malveillant peut afficher votre page à l'intérieur d'un cadre caché pour tromper vos visiteurs au moment où ils cliquent.",
+      "fix": "Demandez à votre prestataire : « Pouvez-vous ajouter un en-tête X-Frame-Options ou CSP frame-ancestors (règle qui empêche d'autres sites d'encadrer vos pages) ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "sitemap",
+      "category": "google",
+      "weight": 1,
+      "status": "unknown",
+      "title": "Impossible de vérifier le plan du site pour Google",
+      "detail": "La vérification du fichier sitemap (plan du site) n'a pas pu aboutir.",
+      "evidence": [],
+      "why": "Un plan du site aide les moteurs de recherche à repérer toutes vos pages utiles (horaires, produits, contact) et à voir plus vite quand vous les mettez à jour.",
+      "fix": "Activez la génération automatique du plan du site dans votre outil de création de site ou votre extension de référencement. Demandez à votre prestataire : « Pouvez-vous activer un fichier sitemap.xml (liste des pages du site pour Google) et l'indiquer dans robots.txt ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "https",
+      "category": "securite",
+      "weight": 3,
+      "status": "ok",
+      "title": "Votre site utilise une connexion sécurisée",
+      "detail": "La page s'affiche bien en HTTPS (connexion chiffrée).",
+      "evidence": [],
+      "why": "Sans connexion HTTPS (le cadenas dans la barre d'adresse), les navigateurs affichent un avertissement « Non sécurisé » qui peut faire hésiter vos clients avant de vous contacter.",
+      "fix": "Activez un certificat de sécurité (HTTPS, souvent inclus gratuitement chez votre hébergeur). Si un prestataire gère le site, demandez-lui : « Pouvez-vous activer le certificat HTTPS et vérifier son renouvellement automatique ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "viewport",
+      "category": "mobile",
+      "weight": 3,
+      "status": "ok",
+      "title": "La page s'adapte à l'écran d'un téléphone",
+      "detail": "Une balise viewport (adaptation mobile) valide a été trouvée.",
+      "evidence": [],
+      "why": "Beaucoup de clients cherchent votre adresse, votre numéro ou vos horaires depuis leur téléphone en marchant. Sans ce réglage, la page s'affiche en tout petit et oblige à zoomer sans arrêt.",
+      "fix": "Ajoutez le réglage mobile standard dans l'en-tête du site et laissez le zoom actif pour le confort de lecture. Demandez à votre prestataire : « Pouvez-vous vérifier la balise viewport (réglage d'adaptation aux écrans de téléphone) de la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "indexable",
+      "category": "google",
+      "weight": 3,
+      "status": "ok",
+      "title": "Votre site autorise son apparition sur Google",
+      "detail": "Aucun blocage d'indexation (noindex ou robots.txt) n'a été détecté.",
+      "evidence": [],
+      "why": "Un blocage oublié après la mise en ligne peut empêcher votre site d'apparaître dans les résultats de recherche, même quand un client cherche le nom exact de votre commerce.",
+      "fix": "Vérifiez dans les réglages de votre site que l'option « Demander aux moteurs de recherche de ne pas indexer ce site » est décochée. Demandez en urgence à votre prestataire : « Pouvez-vous retirer la balise noindex ou le blocage dans robots.txt (fichier de consignes pour Google) qui cache le site ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "https-redirect",
+      "category": "securite",
+      "weight": 2,
+      "status": "ok",
+      "title": "L'adresse non sécurisée redirige bien vers HTTPS",
+      "detail": "Une visite sur http:// redirige automatiquement vers https://.",
+      "evidence": [],
+      "why": "Quand un client tape le nom de votre site ou clique sur un ancien lien en http:// (sans chiffrement), il risque d'arriver sur une version non protégée avec un message d'alerte.",
+      "fix": "Activez la redirection automatique de http:// vers https:// dans le tableau de bord de votre hébergeur. Demandez à votre prestataire : « Pouvez-vous rediriger automatiquement toutes les visites http:// vers https:// ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "mixed-content",
+      "category": "securite",
+      "weight": 2,
+      "status": "ok",
+      "title": "Tous les fichiers chargés sont bien sécurisés",
+      "detail": "Aucune ressource chargée en HTTP non sécurisé n'a été trouvée.",
+      "evidence": [],
+      "why": "Même avec une adresse en HTTPS (connexion chiffrée), une seule image ou police chargée en http:// suffit à faire disparaître le cadenas rassurant du navigateur.",
+      "fix": "Remplacez dans votre site les adresses d'images ou de fichiers qui commencent encore par http:// par https://. Demandez à votre prestataire : « Pouvez-vous corriger les ressources en contenu mixte (liens http:// dans une page https://) sur la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "field-labels",
+      "category": "accessibilite",
+      "weight": 2,
+      "status": "ok",
+      "title": "Les champs de formulaire sont bien étiquetés",
+      "detail": "Les 3 champs de formulaire trouvés ont tous une étiquette claire.",
+      "evidence": [],
+      "why": "Quand chaque case à remplir porte une étiquette bien reliée (Nom, Téléphone, Message), tous vos clients — sur téléphone comme avec un lecteur vocal — peuvent vous écrire sans se tromper.",
+      "fix": "Vérifiez dans votre outil de formulaire que chaque champ affiche un vrai libellé visible (et pas seulement un exemple grisé qui disparaît quand on écrit). Demandez à votre prestataire : « Pouvez-vous associer une balise label (étiquette reliée au champ) à chaque champ de formulaire de l'accueil ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "contact",
+      "category": "confiance",
+      "weight": 2,
+      "status": "ok",
+      "title": "Vos coordonnées sont faciles à trouver",
+      "detail": "Trouvé sur la page d'accueil : un numéro de téléphone, un formulaire de contact et un lien de contact.",
+      "evidence": [
+        "Nous contacter (/contact/)"
+      ],
+      "why": "Un client qui veut passer commande, réserver ou vérifier vos horaires doit pouvoir vous joindre en quelques secondes sans fouiller tout le site.",
+      "fix": "Affichez clairement votre numéro de téléphone, votre adresse ou un lien « Contact » dès le haut et le bas de la page d'accueil. Demandez à votre prestataire : « Pouvez-vous mettre un numéro cliquable et un lien Contact bien visibles sur la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "nosniff",
+      "category": "securite",
+      "weight": 1,
+      "status": "ok",
+      "title": "Le navigateur respecte le type des fichiers envoyés",
+      "detail": "L'en-tête de sécurité X-Content-Type-Options (nosniff) est bien présent.",
+      "evidence": [],
+      "why": "Cette protection simple évite qu'un navigateur prenne par erreur une image ou un fichier texte pour un programme exécutable, ce qui renforce la sécurité de vos visiteurs.",
+      "fix": "Demandez à votre prestataire ou à votre hébergeur : « Pouvez-vous ajouter l'en-tête HTTP X-Content-Type-Options: nosniff (consigne qui empêche le navigateur de deviner le type d'un fichier) ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "compression",
+      "category": "mobile",
+      "weight": 1,
+      "status": "ok",
+      "title": "La page est envoyée compressée pour aller plus vite",
+      "detail": "La compression du serveur (gzip ou Brotli) est active.",
+      "evidence": [],
+      "why": "Compresser le code de la page avant de l'envoyer (comme un dossier zippé) réduit les données à télécharger et accélère l'ouverture sur téléphone.",
+      "fix": "Demandez à votre hébergeur ou à votre prestataire : « Pouvez-vous activer la compression gzip ou Brotli (compression automatique des fichiers envoyés par le serveur) sur le site ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "image-dimensions",
+      "category": "mobile",
+      "weight": 1,
+      "status": "ok",
+      "title": "Les images réservent bien leur place à l'écran",
+      "detail": "Toutes les 9 images indiquent leurs dimensions.",
+      "evidence": [],
+      "why": "Quand la largeur et la hauteur d'une image ne sont pas indiquées à l'avance, le texte et les boutons sautent brusquement pendant le chargement, ce qui fait parfois cliquer au mauvais endroit sur téléphone.",
+      "fix": "Demandez à votre prestataire : « Pouvez-vous renseigner les attributs width et height (largeur et hauteur dans le code HTML) sur les images de la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "h1",
+      "category": "google",
+      "weight": 1,
+      "status": "ok",
+      "title": "La page d'accueil a un titre principal clair",
+      "detail": "1 titre principal (balise H1) a été trouvé sur la page d'accueil.",
+      "evidence": [
+        "Boulangerie Exemple, pains au levain naturel à Mulhouse"
+      ],
+      "why": "Un seul grand titre visible tout en haut de la page aide à la fois vos visiteurs et les moteurs de recherche à comprendre en un coup d'œil votre activité.",
+      "fix": "Assurez-vous que le grand titre de votre page d'accueil utilise le niveau « Titre 1 » (balise H1) et utilisez « Titre 2 » ou « Titre 3 » pour les autres sections. Demandez à votre prestataire : « Pouvez-vous faire en sorte que la page d'accueil comporte exactement une balise H1 (titre principal) ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "lang",
+      "category": "accessibilite",
+      "weight": 1,
+      "status": "ok",
+      "title": "La langue de la page est bien déclarée",
+      "detail": "Langue déclarée : « fr ».",
+      "evidence": [],
+      "why": "Indiquer que la page est en français permet aux lecteurs vocaux utilisés par les personnes malvoyantes de prononcer vos textes correctement, et évite que le navigateur propose une traduction inutile.",
+      "fix": "Vérifiez la langue du site dans ses réglages généraux. Demandez à votre prestataire : « Pouvez-vous ajouter l'attribut lang=\"fr\" (indication de la langue française) sur la balise html du site ? »",
+      "effort": "rapide",
+      "who": "prestataire"
+    },
+    {
+      "id": "headings",
+      "category": "accessibilite",
+      "weight": 1,
+      "status": "ok",
+      "title": "Les titres de la page suivent un ordre logique",
+      "detail": "6 titres bien ordonnés (niveaux 1 à 3) sans saut de niveau.",
+      "evidence": [],
+      "why": "Des titres et sous-titres bien ordonnés (comme un sommaire) rendent la page plus facile à parcourir rapidement, notamment pour les personnes qui naviguent au clavier ou avec un lecteur vocal.",
+      "fix": "Enchaînez vos titres sans sauter de niveau (Titre 1, puis Titre 2, puis Titre 3) et ne choisissez pas un niveau de titre uniquement pour changer la taille des lettres. Demandez à votre prestataire : « Pouvez-vous corriger la hiérarchie des titres H1 à H6 (niveaux de titres) sur la page d'accueil ? »",
+      "effort": "rapide",
+      "who": "vous"
+    },
+    {
+      "id": "favicon",
+      "category": "confiance",
+      "weight": 1,
+      "status": "ok",
+      "title": "Votre site affiche bien son icône dans l'onglet",
+      "detail": "Une icône de site (favicon) a été trouvée.",
+      "evidence": [],
+      "why": "Cette petite icône affichée dans l'onglet du navigateur et dans les favoris donne un aspect soigné à votre site et aide vos clients à le retrouver parmi leurs onglets ouverts.",
+      "fix": "Ajoutez une version carrée simple de votre logo dans les réglages d'identité du site (souvent appelée « Icône du site » ou « Favicon »). Demandez à votre prestataire : « Pouvez-vous ajouter une icône d'onglet (favicon) aux couleurs du commerce ? »",
+      "effort": "rapide",
+      "who": "vous"
+    }
+  ],
+  "facts": {
+    "responseMs": 1120,
+    "totalBytes": 3355443,
+    "measured": 14,
+    "found": 16,
+    "redirects": 1,
+    "generator": "WordPress 6.7",
+    "jsRendered": false,
+    "truncated": false
+  }
+}
