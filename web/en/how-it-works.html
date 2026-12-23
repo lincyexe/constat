@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Constat scores a website</title>
+  <meta name="description" content="The 28 points Constat checks, how the score out of 100 is calculated, what the tool can’t see, what it stores, and the legal notice.">
+  <link rel="canonical" href="https://constat-web.pages.dev/en/how-it-works">
+  <link rel="alternate" hreflang="fr" href="https://constat-web.pages.dev/methode">
+  <link rel="alternate" hreflang="en" href="https://constat-web.pages.dev/en/how-it-works">
+  <link rel="alternate" hreflang="x-default" href="https://constat-web.pages.dev/en/how-it-works">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://constat-web.pages.dev/en/how-it-works">
+  <meta property="og:title" content="How Constat scores a website">
+  <meta property="og:description" content="The 28 points, the calculation, and the limits of the tool.">
+  <meta property="og:image" content="https://constat-web.pages.dev/en/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/methode.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <header class="entete">
+    <a class="marque" href="/en/"><img src="/favicon.svg" alt="" width="28" height="28">Constat</a>
+    <nav aria-label="Main">
+      <a href="/en/how-it-works" aria-current="page">How it works</a>
+      <a href="https://github.com/lincyexe/constat">Source code</a>
+      <a href="/methode" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="methode" tabindex="-1">
+    <h1>How Constat scores a website</h1>
+    <p class="chapeau">Constat reads a website’s home page, checks 28 points, and calculates a score out of 100. Here are the exact rules, and their limits.</p>
+
+    <nav class="sommaire" aria-label="On this page">
+      <a href="#score">The score</a>
+      <a href="#limits">What the tool can’t see</a>
+      <a href="#checks">The 28 checks</a>
+      <a href="#privacy">What is stored</a>
+      <a href="#project">The project</a>
+      <a href="#legal">Legal notice</a>
+    </nav>
+
+    <section id="score">
+      <h2>How the score is calculated</h2>
+      <p>Each check has a weight from 1 to 3, depending on how much it matters to your visitors. It earns all of it, half of it, or nothing:</p>
+      <table>
+        <thead><tr><th scope="col">Result</th><th scope="col">Share of the weight earned</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Good</th><td>All of it</td></tr>
+          <tr><th scope="row">To improve</th><td>Half</td></tr>
+          <tr><th scope="row">To fix</th><td>Nothing</td></tr>
+          <tr><th scope="row">Could not check</th><td>Not counted</td></tr>
+        </tbody>
+      </table>
+      <p>The score is the share earned out of the possible total, brought to 100. For example, take three checks: one of weight 3 is good, one of weight 2 is to improve, one of weight 1 is to fix. The site earns 3 + 1 + 0 = 4 out of 6, or 67 out of 100.</p>
+      <h3>Two caps</h3>
+      <ul>
+        <li>Without a secure connection (HTTPS), the score can’t go above 40.</li>
+        <li>If the site asks search engines to ignore it, the score can’t go above 60.</li>
+      </ul>
+      <h3>Sometimes, no score</h3>
+      <p>If more than half of the total weight can’t be checked, Constat shows no score. It doesn’t give one either when a site blocks robots: the block page isn’t your website.</p>
+    </section>
+
+    <section id="limits">
+      <h2>What the tool can’t see</h2>
+      <ul>
+        <li><strong>One page only.</strong> Constat reads the home page, not the rest of the site. Anything after “?” in the address you type is ignored.</li>
+        <li><strong>No JavaScript.</strong> It reads the page as the server sends it. Whatever is added later in the browser is out of its sight. In that case, it answers “could not check”.</li>
+        <li><strong>Measured from Cloudflare.</strong> The response time is measured once, from a data center. Your visitors may see a different one.</li>
+        <li><strong>25 files at most.</strong> Beyond that, the weight shown is lower than the real one. The report always says how many files were measured.</li>
+        <li><strong>A weight announced by the server.</strong> For some code files, it’s the size before compression, so they weigh less on the network than the number shown. For photos, the difference is negligible.</li>
+        <li><strong>Not a full audit.</strong> <a href="https://developer.chrome.com/docs/lighthouse">Lighthouse</a> goes much deeper on performance, and nothing replaces a human tester for accessibility.</li>
+        <li><strong>Not legal advice.</strong> Constat looks for links, for example to a privacy policy. “Not found” means “we didn’t find it”, not “you are breaking the law”.</li>
+      </ul>
+    </section>
+
+    <section id="checks">
+      <h2>The 28 checks</h2>
+      <table>
+        <caption>Security</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">What we expect</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Secure connection (HTTPS)</th><td>The browser shows the connection as secure</td><td>3</td></tr>
+          <tr><th scope="row">Automatic switch to HTTPS</th><td>The old http:// address leads to the secure version</td><td>2</td></tr>
+          <tr><th scope="row">Secure files</th><td>No file on the page loads over an insecure connection</td><td>2</td></tr>
+          <tr><th scope="row">HTTPS only (HSTS)</th><td>The browser remembers to always use the secure connection</td><td>1</td></tr>
+          <tr><th scope="row">File types respected (nosniff)</th><td>The browser doesn’t try to guess what a file is</td><td>1</td></tr>
+          <tr><th scope="row">Framing protection</th><td>Another site can’t display yours inside its own</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Mobile &amp; speed</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">What we expect</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fits phone screens</th><td>The page adapts to the width of the screen</td><td>3</td></tr>
+          <tr><th scope="row">Page weight</th><td>Good up to 1.5 MB, to fix above 4 MB</td><td>2</td></tr>
+          <tr><th scope="row">Heavy images</th><td>An image is heavy from 500 KB, to fix from 1 MB</td><td>2</td></tr>
+          <tr><th scope="row">Response time</th><td>Good up to 0.8 seconds, to fix above 1.8 seconds</td><td>2</td></tr>
+          <tr><th scope="row">Compression</th><td>The server sends the page compressed</td><td>1</td></tr>
+          <tr><th scope="row">Image dimensions</th><td>The page doesn’t jump while loading</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Search visibility</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">What we expect</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Allowed in results</th><td>Nothing asks search engines to ignore the site</td><td>3</td></tr>
+          <tr><th scope="row">Title</th><td>Between 15 and 65 characters</td><td>3</td></tr>
+          <tr><th scope="row">Description</th><td>Between 70 and 170 characters</td><td>2</td></tr>
+          <tr><th scope="row">Main heading</th><td>The page has one clear main heading</td><td>1</td></tr>
+          <tr><th scope="row">Sharing preview</th><td>A title, a text, and an image appear when the link is shared</td><td>1</td></tr>
+          <tr><th scope="row">Sitemap</th><td>A file lists your pages for search engines</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Accessibility</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">What we expect</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Image descriptions</th><td>Each image has a text for people who can’t see it</td><td>2</td></tr>
+          <tr><th scope="row">Link and button names</th><td>Each link and button says what it does</td><td>2</td></tr>
+          <tr><th scope="row">Field labels</th><td>Each form field has a name</td><td>2</td></tr>
+          <tr><th scope="row">Language</th><td>The page declares its language</td><td>1</td></tr>
+          <tr><th scope="row">Heading order</th><td>Headings follow each other without skipping a level</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Trust</caption>
+        <thead><tr><th scope="col">Check</th><th scope="col">What we expect</th><th scope="col">Weight</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Legal or terms page</th><td>A link is visible on the home page. In France, Germany, and Austria, a missing link counts as “to fix”. Elsewhere, it only counts as “to improve”</td><td>3</td></tr>
+          <tr><th scope="row">Contact</th><td>A phone number, an email address, a form, or a contact link</td><td>2</td></tr>
+          <tr><th scope="row">Privacy</th><td>A link to the privacy policy</td><td>2</td></tr>
+          <tr><th scope="row">Tracking tools</th><td>A tracking tool comes with a consent request</td><td>2</td></tr>
+          <tr><th scope="row">Site icon</th><td>An icon shows in the browser tab</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="privacy">
+      <h2>What is stored</h2>
+      <ul>
+        <li><strong>The report</strong> is kept for 10 minutes, to avoid running the same check again. Then it’s deleted.</li>
+        <li><strong>Your IP address</strong> is used to limit usage to 10 checks per 10 minutes. It’s turned into a fingerprint (SHA-256) before being kept, and never stored as is.</li>
+        <li><strong>The content of the website</strong> isn’t kept. The report only quotes short excerpts, such as the title.</li>
+        <li><strong>No cookies, no analytics, no account.</strong></li>
+      </ul>
+      <p>Like any host, Cloudflare processes technical data to run the service.</p>
+    </section>
+
+    <section id="project">
+      <h2>The project</h2>
+      <p>Constat is a personal project by Lincy, a computer science student in France. It’s built with AI agents (Claude and Gemini), directed by Lincy. The check itself doesn’t use AI: it follows written rules, the same for every website.</p>
+      <p>“Constat” is the French word for a statement of facts, like the form two drivers fill in after a minor accident.</p>
+      <p><a href="https://github.com/lincyexe/constat">Read the code on GitHub</a> · <a href="https://lincy-portfolio.pages.dev">See Lincy’s portfolio</a></p>
+    </section>
+
+    <section id="legal">
+      <h2>Legal notice</h2>
+      <dl>
+        <div><dt>Publisher</dt><dd>Lincy, student. Personal website, no commercial activity.</dd></div>
+        <div><dt>Host</dt><dd>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</dd></div>
+        <div id="contact"><dt>Contact</dt><dd><a href="https://github.com/lincyexe/constat/issues">Leave a message on GitHub</a></dd></div>
+      </dl>
+      <p>The look is inspired by the French car accident form. Constat has no connection with insurers or with the official form.</p>
+    </section>
+
+    <p><a class="bouton" href="/en/">Check a website</a></p>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Information">
+      <a href="#legal">Legal notice</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+      <a href="https://lincy-portfolio.pages.dev">Lincy’s portfolio</a>
+    </nav>
+  </footer>
+</body>
+</html>

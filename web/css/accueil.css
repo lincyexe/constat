@@ -36,6 +36,10 @@ mark { display: inline-block; padding: 0.02em 0.14em 0.1em; color: inherit; }
 .themes-accueil dl { margin-block: 1.75rem; border-top: 1px solid var(--filet); }
 .themes-accueil dl div { display: grid; gap: 0.1rem 2rem; padding-block: 0.8rem; border-bottom: 1px solid var(--filet); }
 .themes-accueil dt { font: 700 1.35rem/1.25 var(--titre); }
+.terminal-accueil { margin-top: 3rem; }
+.terminal-accueil > * + .bouton, .terminal-accueil .note-projet { margin-top: 2rem; }
+.commande { max-width: 44rem; margin-block: 1.25rem; padding: 1rem 1.25rem; overflow-x: auto; border: 1px solid var(--encre); background: var(--encre); color: var(--jaune); }
+.commande code { padding: 0; background: none; font-size: 1rem; }
 .sans-js { margin-top: 1rem; padding: 1rem; border: 2px solid var(--encre); background: var(--jaune-pale); }
 
 @media (min-width: 42rem) {

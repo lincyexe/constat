@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constat: what works and what doesn’t on your website</title>
+  <meta name="description" content="Type your website’s address. Constat checks 28 points and gives you a clear report: a score out of 100 and the 3 things to fix first, in plain English.">
+  <link rel="canonical" href="https://constat-web.pages.dev/en/">
+  <link rel="alternate" hreflang="fr" href="https://constat-web.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://constat-web.pages.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://constat-web.pages.dev/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://constat-web.pages.dev/en/">
+  <meta property="og:title" content="Constat: a website check-up anyone can read">
+  <meta property="og:description" content="A score, the 3 things to fix first, and clear advice. Free and open source.">
+  <meta property="og:image" content="https://constat-web.pages.dev/en/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/accueil.css">
+  <link rel="stylesheet" href="/css/rapport.css">
+  <link rel="stylesheet" href="/css/impression.css" media="print">
+  <link rel="stylesheet" href="/css/impression-en.css" media="print">
+  <script src="/js/depart.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Skip to content</a>
+
+  <!-- Les traits de stylo, dessinés une fois et réutilisés partout avec <use>. -->
+  <svg class="reserve" aria-hidden="true" width="0" height="0">
+    <symbol id="trait-coche" viewBox="0 0 24 24"><path d="M3.5 12.8c2.3 1.9 4 4.1 5.5 7C11.6 13 15.4 7.3 21.5 2.7"/></symbol>
+    <symbol id="trait-croix" viewBox="0 0 24 24"><path d="M4 3.5c4.7 5 9.8 10.6 15.8 17M20.5 3.2C14.7 8.6 9 14.5 3.6 20.8"/></symbol>
+    <symbol id="trait-barre" viewBox="0 0 24 24"><path d="M19.5 3C14.3 8.7 9.3 14.6 4.8 21"/></symbol>
+    <symbol id="trait-question" viewBox="0 0 24 24"><path d="M7 7.5C7.4 1.5 17.6 1.7 17 7.9c-.3 3.5-5 4.2-5 8.1M12 20.6l.1.3"/></symbol>
+    <symbol id="trait-cercle" viewBox="0 0 200 120" preserveAspectRatio="none"><path pathLength="1" d="M132 9C82-2 12 14 7 58c-4 40 58 56 104 53 50-3 86-26 82-58C189 20 138 5 74 13"/></symbol>
+  </svg>
+
+  <header class="entete">
+    <a class="marque" href="/en/"><img src="/favicon.svg" alt="" width="28" height="28">Constat</a>
+    <nav aria-label="Main">
+      <a href="/en/how-it-works">How it works</a>
+      <a href="https://github.com/lincyexe/constat">Source code</a>
+      <a href="/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    <p id="annonce" class="invisible" role="status"></p>
+
+    <div id="accueil">
+      <section class="ouverture">
+        <div class="ouverture-texte">
+          <h1><mark class="surligne-bleu">What works</mark><br> and <mark class="surligne-jaune">what doesn’t</mark><br> on your website</h1>
+          <p class="chapeau">Type your website’s address. You get a score out of 100 and the 3 things to fix first, in plain English.</p>
+          <form class="demande" action="/en/" method="get">
+            <label for="site">Your website’s address</label>
+            <div class="demande-ligne">
+              <input id="site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="2000" placeholder="my-shop.com" required>
+              <button class="bouton" type="submit">Check it</button>
+            </div>
+          </form>
+          <p class="demande-suite"><a href="/en/?example">See an example</a><span>No sign-up, 20 seconds at most</span></p>
+          <noscript><p class="sans-js">The check needs JavaScript. Turn it on in your browser, then reload the page.</p></noscript>
+        </div>
+
+        <!-- Extrait du rapport d'exemple : mêmes titres et même note que web/data/example.en.json. -->
+        <figure class="apercu">
+          <div class="feuille">
+            <div class="apercu-tete">
+              <p class="apercu-site"><span>Website checked</span>corner-bakery.example</p>
+              <p class="note note-petite"><strong>70</strong><span>/100</span><svg class="cercle" aria-hidden="true"><use href="#trait-cercle"/></svg></p>
+            </div>
+            <div class="apercu-colonnes">
+              <div class="apercu-bleu">
+                <p class="bande bande-bleue">What works</p>
+                <ul>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-coche"/></svg></span>Secure connection</li>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-coche"/></svg></span>Fits phone screens</li>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-coche"/></svg></span>Contact details easy to find</li>
+                </ul>
+              </div>
+              <div class="apercu-jaune">
+                <p class="bande bande-jaune">What needs work</p>
+                <ul>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-croix"/></svg></span>Oversized images</li>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-croix"/></svg></span>No search description</li>
+                  <li><span class="case"><svg class="trait" aria-hidden="true"><use href="#trait-croix"/></svg></span>No privacy policy link</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <figcaption>From the report of a fictional shop</figcaption>
+        </figure>
+      </section>
+
+      <section class="themes-accueil" aria-labelledby="titre-themes">
+        <h2 id="titre-themes">What Constat looks at</h2>
+        <p>28 points on your home page, in 5 topics. For each one: what was measured, why it matters, how to fix it, how long it takes, and who can do it.</p>
+        <dl>
+          <div><dt>Security</dt><dd>Is the connection secure? Is your visitors’ data protected on its way to you?</dd></div>
+          <div><dt>Mobile &amp; speed</dt><dd>Does the page fit a phone screen? Is it too heavy?</dd></div>
+          <div><dt>Search visibility</dt><dd>Can search engines list your site, with a proper title and description?</dd></div>
+          <div><dt>Accessibility</dt><dd>Can someone who doesn’t see well use the page?</dd></div>
+          <div><dt>Trust</dt><dd>Can people find your contact details, your terms, and your privacy policy?</dd></div>
+        </dl>
+      </section>
+
+      <section class="themes-accueil terminal-accueil" aria-labelledby="titre-terminal">
+        <h2 id="titre-terminal">Prefer the terminal?</h2>
+        <p>Constat is also a free command-line tool and a GitHub Action. It has no dependencies, and it can write a report you can send to a client.</p>
+        <pre class="commande" tabindex="0"><code>npx github:lincyexe/constat my-shop.com</code></pre>
+        <p><a class="bouton bouton-clair" href="https://github.com/lincyexe/constat">Get it on GitHub</a></p>
+        <p class="note-projet">Constat is made by Lincy, a computer science student in France. <a href="/en/how-it-works">How the score works</a> and <a href="https://github.com/lincyexe/constat">the code</a> are public.</p>
+      </section>
+    </div>
+
+    <div id="resultat"></div>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Information">
+      <a href="/en/how-it-works#legal">Legal notice</a>
+      <a href="/en/how-it-works#privacy">Privacy</a>
+      <a href="/en/how-it-works#contact">Contact</a>
+      <a href="https://lincy-portfolio.pages.dev">Lincy’s portfolio</a>
+    </nav>
+  </footer>
+</body>
+</html>
