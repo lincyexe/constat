@@ -1,0 +1,17 @@
+name: Bug
+description: Something crashes or doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, and what happened?
+      description: Include the exact command and its output.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `node --version` and `npx github:lincyexe/constat --version`

@@ -1,0 +1,24 @@
+name: Wrong finding
+description: Constat reported something that isn't true, or missed something obvious
+labels: [wrong finding]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Page address
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: What did Constat say?
+      description: Paste the finding as it appears in the report.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

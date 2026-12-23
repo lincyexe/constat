@@ -2,17 +2,28 @@
 
 [![tests](https://github.com/lincyexe/constat/actions/workflows/tests.yml/badge.svg)](https://github.com/lincyexe/constat/actions/workflows/tests.yml)
 
-**Ce qui va et ce qui coince sur un site web, expliqué à un commerçant.**
+**Ce qui va et ce qui coince sur un site web, expliqué à un commerçant.** · [English](README.md)
 
-Vous tapez une adresse. Vous recevez une note sur 100, les 3 choses à corriger d'abord, puis le détail de 28 points : ce qui a été mesuré, pourquoi c'est important, comment le corriger, en combien de temps et par qui. Le rapport s'enregistre en PDF.
+Vous tapez une adresse [sur le site](https://constat-web.pages.dev) ou dans un terminal. Vous recevez une note sur 100, les 3 choses à corriger d'abord, puis le détail de 28 points : ce qui a été mesuré, pourquoi c'est important, comment le corriger, en combien de temps et par qui. Le rapport s'enregistre en PDF.
 
-![Rapport d'un commerce fictif](docs/rapport.png)
+![Rapport d'un commerce fictif](docs/images/rapport.png)
 
 *Le commerce montré ici est inventé.*
 
 ## Pourquoi
 
 Les outils d'audit existants parlent aux développeurs. Celui-ci parle au patron d'une boulangerie : pas de jargon, pas de peur inutile, et la phrase exacte à envoyer à son prestataire.
+
+## En ligne de commande
+
+Il faut Node 22 ou plus, et rien d'autre.
+
+```bash
+npx github:lincyexe/constat exemple.fr --lang fr
+npx github:lincyexe/constat exemple.fr --lang fr --format html --output rapport.html --author "Votre nom"
+```
+
+Le second crée un rapport HTML en un seul fichier, à envoyer à un client. Toutes les options, l'action GitHub et le format pour agents de code sont décrits dans le [README anglais](README.md#all-options).
 
 ## Comment ça marche
 
@@ -56,7 +67,3 @@ Le détail (faits, règles, seuils, calcul de la note) est dans [docs/CONTRACT.m
 ## Crédits
 
 Projet de [Lincy](https://lincy-portfolio.pages.dev), étudiant en première année à Epitech, construit avec des agents IA (Claude et Gemini) qu'il a dirigés. Polices Barlow Condensed et Geist, licence OFL. Code sous licence MIT.
-
----
-
-**In English:** Constat audits a small business website and explains the result in plain French: a score, the three things to fix first, and 28 checks. No runtime dependencies, one Cloudflare Pages Function, pure and tested rules, and a hand-written single-pass HTML reader to fit in a 10 ms CPU budget.
