@@ -13,6 +13,6 @@ test("Taille d'un fichier : réponse partielle", () => {
 test("Taille d'un fichier : serveur qui ignore la demande partielle", () => {
   assert.equal(size(200, { "content-length": "245154" }), 245154);
   assert.equal(size(200, {}), null);
-  assert.equal(size(200, { "content-length": "900", "content-encoding": "br" }), null);
+  assert.equal(size(200, { "content-length": "900", "content-encoding": "br" }), 900);
   assert.equal(size(404, { "content-length": "900" }), null);
 });

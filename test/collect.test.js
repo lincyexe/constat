@@ -556,3 +556,20 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.ok(facts.resources.items.some((item) => item.type === "image"));
   });
 });
+
+describe("Compression", () => {
+  let env;
+  before(async () => { env = await createTestWorker("collect"); });
+  after(async () => { await env?.dispose(); });
+
+  async function compressionOf(headers) {
+    env.setOutbound(() => new Response("<!doctype html><title>Test</title>", { headers: { "content-type": "text/html", ...headers } }));
+    const response = await env.dispatch("/?url=https%3A%2F%2Fcompression.fr");
+    return (await response.json()).facts.headers.compression;
+  }
+
+  it("ne reproche rien à un site servi par Cloudflare", async () => {
+    assert.equal(await compressionOf({ server: "cloudflare" }), null);
+    assert.equal(await compressionOf({ server: "nginx" }), false);
+  });
+});

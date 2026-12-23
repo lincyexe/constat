@@ -37,7 +37,7 @@ adresse ──► garde ──► téléchargement ──► faits ──► 28 
 
 - Une seule page est lue, et son JavaScript n'est pas exécuté. Si la page est vide sans lui, le rapport le dit au lieu de donner de faux reproches.
 - Le temps de réponse est mesuré depuis Cloudflare, pas depuis le téléphone d'un client.
-- 25 fichiers sont pesés au plus, avant compression.
+- 25 fichiers sont pesés au plus, d'après la taille annoncée par leur serveur.
 - La limite d'usage (10 analyses en 10 minutes) est approximative : elle est comptée par centre de données.
 - Ce n'est pas un avis juridique.
 
