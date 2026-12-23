@@ -111,18 +111,20 @@ export const EXAMPLE_FACTS = {
   sitemap: null,
 };
 
-export function generateExampleReport() {
-  return buildReport(EXAMPLE_FACTS, { demo: true });
+export function generateExampleReport(lang = "fr") {
+  return buildReport(EXAMPLE_FACTS, { demo: true, lang });
 }
 
-export function formatExampleJson() {
-  return `${JSON.stringify(generateExampleReport(), null, 2)}\n`;
+export function formatExampleJson(lang = "fr") {
+  return `${JSON.stringify(generateExampleReport(lang), null, 2)}\n`;
 }
 
 const currentFile = fileURLToPath(import.meta.url);
 if (process.argv[1] && resolve(process.argv[1]) === currentFile) {
   const rootDir = resolve(dirname(currentFile), "..");
-  const outPath = resolve(rootDir, "web/data/exemple.json");
-  writeFileSync(outPath, formatExampleJson(), "utf8");
-  console.log(`Exemple généré : ${outPath}`);
+  for (const [lang, name] of [["fr", "exemple.json"], ["en", "example.en.json"]]) {
+    const outPath = resolve(rootDir, "web/data", name);
+    writeFileSync(outPath, formatExampleJson(lang), "utf8");
+    console.log(`Exemple généré : ${outPath}`);
+  }
 }

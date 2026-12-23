@@ -85,6 +85,7 @@ test("Si pas de HTTPS ET caché à Google, le plafond le plus bas (40) s'appliqu
 test("Tri des résultats : problem, improve, unknown, ok, puis poids décroissant", () => {
   const report = buildReport(
     makeGoodFacts({
+      finalUrl: "https://boulangerie-exemple.fr/", // site français : mentions légales obligatoires
       headers: { hsts: false, frameProtection: null },
       html: {
         description: null, // problem, poids 2

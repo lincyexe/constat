@@ -4,7 +4,7 @@ import { extractPageFacts } from "../lib/page.js";
 import { collect } from "../lib/collect.js";
 import { buildReport } from "../lib/report.js";
 import { RULES_BY_ID } from "../lib/rules/index.js";
-import { hasFrenchPhone } from "../lib/patterns.js";
+import { hasFrenchPhone } from "../lib/phone.js";
 import { fetchReport } from "../web/js/api.js";
 import { formatDate } from "../web/js/format.js";
 import { makeGoodFacts } from "./fixtures/facts.js";

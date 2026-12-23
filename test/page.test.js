@@ -1,7 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { extractPageFacts } from "../lib/page.js";
-import { hasFrenchPhone, hasEmailAddress } from "../lib/patterns.js";
+import { hasEmailAddress } from "../lib/patterns.js";
+import { hasFrenchPhone } from "../lib/phone.js";
 
 describe("page.js — extractPageFacts (Node pur)", () => {
   it("extrait les métadonnées, titres, images, accessibilité, liens et ressources", () => {

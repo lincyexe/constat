@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { ALL_RULES, RULES_BY_ID } from "../lib/rules/index.js";
-import { ADVICE, getAdvice } from "../lib/advice.js";
 import {
   HEAVY_IMAGE_MIN,
   PAGE_WEIGHT_IMPROVE_MAX,
@@ -16,6 +15,7 @@ import {
   TITLE_MAX,
   TITLE_MIN,
 } from "../lib/rules/google.js";
+import { getAdvice, getTexts, renderDetail } from "../lib/i18n/index.js";
 import { makeGoodFacts } from "./fixtures/facts.js";
 
 const EXPECTED_RULES = [
@@ -53,8 +53,10 @@ const ALL_STATUSES = ["ok", "improve", "problem", "unknown"];
 const VALID_EFFORTS = new Set(["rapide", "moyen", "long"]);
 const VALID_WHO = new Set(["vous", "prestataire"]);
 
+// Une règle rend une clé de texte : on la traduit en français pour lire ce que verra l'utilisateur.
 function evalRule(id, overrides) {
-  return RULES_BY_ID[id].evaluate(makeGoodFacts(overrides));
+  const result = RULES_BY_ID[id].evaluate(makeGoodFacts(overrides));
+  return { ...result, detail: renderDetail(result.detail, "fr") };
 }
 
 test("Catalogue conforme au contrat : 28 règles, catégories et poids exacts", () => {
@@ -64,11 +66,11 @@ test("Catalogue conforme au contrat : 28 règles, catégories et poids exacts", 
 });
 
 test("Conseils complets et conformes pour chaque règle et chaque statut", () => {
-  assert.equal(Object.keys(ADVICE).length, 28);
-
-  for (const rule of ALL_RULES) {
+  for (const [rule, lang] of ALL_RULES.flatMap((item) => [[item, "fr"], [item, "en"]])) {
+    const texts = getTexts(lang);
+    assert.equal(Object.keys(texts.advice).length, 28);
     for (const status of ALL_STATUSES) {
-      const advice = getAdvice(rule.id, status);
+      const advice = getAdvice(texts, rule.id, status);
       assert.equal(typeof advice.title, "string");
       assert.ok(advice.title.length > 0, `${rule.id}.${status} doit avoir un titre`);
       assert.ok(
