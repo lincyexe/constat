@@ -116,7 +116,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: npm ci && npm run build
-      - run: npx serve dist --listen 3000 &
+      - name: Serve the site and wait until it answers
+        run: |
+          npx --yes serve dist --listen 3000 &
+          timeout 60 sh -c 'until curl -sf http://localhost:3000/ > /dev/null; do sleep 0.5; done'
       - uses: lincyexe/constat@v1
         with:
           url: http://localhost:3000
