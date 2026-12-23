@@ -447,3 +447,25 @@ test("Règle favicon : ok, improve, unknown", () => {
   assert.equal(evalRule("favicon", { html: { favicon: null } }).status, "improve");
   assert.equal(evalRule("favicon", { html: null }).status, "unknown");
 });
+
+test("Page coupée : un lien ou un contact non trouvé devient non vérifiable", () => {
+  const html = { legalLink: null, privacyLink: null, contactLink: null, phone: false, email: false, form: false, truncated: true };
+  for (const id of ["legal", "privacy", "contact"]) {
+    assert.equal(evalRule(id, { html }).status, "unknown", id);
+  }
+  const found = { ...html, legalLink: { text: "Mentions légales", href: "/mentions" } };
+  assert.equal(evalRule("legal", { html: found }).status, "ok");
+});
+
+test("Poids partiel : prouve qu'une page est lourde, jamais qu'elle est légère", () => {
+  const facts = (measured, totalBytes) => ({ html: { bytes: 1000 }, resources: { found: 20, measured, totalBytes, items: [] } });
+  assert.equal(evalRule("page-weight", facts(4, 200_000)).status, "unknown");
+  assert.equal(evalRule("page-weight", facts(4, 9_000_000)).status, "problem");
+  assert.equal(evalRule("page-weight", facts(15, 200_000)).status, "ok");
+});
+
+test("Dimensions des images : accord au singulier et au pluriel", () => {
+  const detail = (withoutDimensions) => evalRule("image-dimensions", { html: { images: { total: 8, withoutDimensions } } }).detail;
+  assert.match(detail(1), /1 image sur 8 n'indique pas ses dimensions/);
+  assert.match(detail(3), /3 images sur 8 n'indiquent pas leurs dimensions/);
+});
