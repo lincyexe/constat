@@ -1,6 +1,6 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { createTestWorker, networkErrorResponse } from "./helpers/worker.js";
+import { createTestWorker, isWeighing, networkErrorResponse, sizeResponse } from "./helpers/worker.js";
 import { USER_AGENT } from "../lib/collect.js";
 
 describe("collect.js (dans Miniflare avec faux Internet)", () => {
@@ -111,12 +111,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
           headers: { "content-type": "application/xml" },
         });
       }
-      if (req.method === "HEAD") {
-        return new env.Response(null, {
-          status: 200,
-          headers: { "content-length": "50000" },
-        });
-      }
+      if (isWeighing(req)) return sizeResponse(50000);
       return new env.Response("Not found", { status: 404 });
     });
 
@@ -134,7 +129,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
       hsts: true,
       nosniff: true,
       frameProtection: true,
-      compression: null,
+      compression: false,
     });
 
     assert.equal(f.html.lang, "fr");
@@ -269,15 +264,12 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
           headers: { "content-type": "text/html; charset=utf-8" },
         });
       }
-      if (req.method === "HEAD" && req.url.includes("/img/photo-")) {
+      if (isWeighing(req) && req.url.includes("/img/photo-")) {
         inFlight += 1;
         if (inFlight > maxInFlight) maxInFlight = inFlight;
         await new Promise((r) => setTimeout(r, 15));
         inFlight -= 1;
-        return new env.Response(null, {
-          status: 200,
-          headers: { "content-length": "12345" },
-        });
+        return sizeResponse(12345);
       }
       return new env.Response("", { status: 404 });
     });
@@ -292,7 +284,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
     assert.ok(maxInFlight >= 2, `attendu du parallélisme (>= 2), reçu ${maxInFlight}`);
   });
 
-  it("met bytes = null quand HEAD est refusé ou sans Content-Length", async () => {
+  it("met bytes = null quand la taille est refusée ou absente", async () => {
     const html = `<!doctype html><html><head><title>Test HEAD</title></head><body>
       <img src="/refuse.jpg" alt="Refusé" width="100" height="100">
       <img src="/sans-taille.jpg" alt="Sans taille" width="100" height="100">
@@ -313,7 +305,7 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
         return new env.Response(null, { status: 200 });
       }
       if (req.url.endsWith("/ok.jpg")) {
-        return new env.Response(null, { status: 200, headers: { "content-length": "4096" } });
+        return sizeResponse(4096);
       }
       return new env.Response("", { status: 404 });
     });
@@ -553,8 +545,8 @@ describe("collect.js (dans Miniflare avec faux Internet)", () => {
   it("pèse les images même quand la page a beaucoup de scripts", async () => {
     const scripts = Array.from({ length: 40 }, (_, i) => `<script src="/s${i}.js"></script>`).join("");
     env.setOutbound((request) =>
-      request.method === "HEAD"
-        ? new Response(null, { headers: { "content-length": "1000" } })
+      isWeighing(request)
+        ? sizeResponse(1000)
         : new Response(`<!doctype html><body>${scripts}<img src="/photo.jpg" alt=""></body>`, {
             headers: { "content-type": "text/html" },
           }),

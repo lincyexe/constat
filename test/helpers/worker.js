@@ -61,6 +61,16 @@ export function networkErrorResponse() {
   });
 }
 
+/** Vrai si le collecteur demande seulement la taille d'un fichier. */
+export function isWeighing(request) {
+  return request.headers.get("range") === "bytes=0-0";
+}
+
+/** Réponse partielle d'un octet, qui annonce la taille totale du fichier. */
+export function sizeResponse(totalBytes) {
+  return new MfResponse("x", { status: 206, headers: { "content-range": `bytes 0-0/${totalBytes}` } });
+}
+
 /**
  * Construit un Worker de test qui expose soit `collect()`, soit `handleAudit()`.
  * Le gestionnaire `setOutbound(fn)` peut être remplacé entre chaque test sans redémarrer Miniflare.

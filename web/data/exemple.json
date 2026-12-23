@@ -393,7 +393,7 @@
       "title": "Les images réservent bien leur place à l'écran",
       "detail": "Toutes les 9 images indiquent leurs dimensions.",
       "evidence": [],
-      "why": "Quand la largeur et la hauteur d'une image ne sont pas indiquées à l'avance, le texte et les boutons sautent brusquement pendant le chargement, ce qui fait parfois cliquer au mauvais endroit sur téléphone.",
+      "why": "Quand la largeur et la hauteur d'une image ne sont pas indiquées à l'avance, le texte et les boutons peuvent sauter pendant le chargement, ce qui fait parfois cliquer au mauvais endroit sur téléphone.",
       "fix": "Demandez à votre prestataire : « Pouvez-vous renseigner les attributs width et height (largeur et hauteur dans le code HTML) sur les images de la page d'accueil ? »",
       "effort": "rapide",
       "who": "prestataire"
