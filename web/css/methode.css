@@ -1,0 +1,36 @@
+/* Page Méthode : un texte long, une seule colonne. */
+.methode { max-width: 56rem; }
+.methode > section { margin-top: 2.75rem; padding-top: 1.5rem; border-top: 1px solid var(--encre); }
+.methode h1 { margin-top: 1rem; font-size: clamp(2.3rem, 6vw, 3.6rem); }
+.methode h2 { margin-bottom: 0.9rem; font-size: 2rem; }
+.methode h3 { margin-block: 1.4rem 0.4rem; }
+.methode p, .methode section ul { max-width: 44rem; }
+.methode p + p, .methode ul + p { margin-top: 0.75rem; }
+.methode section ul { padding-left: 1.2rem; list-style: disc; }
+.methode section li + li { margin-top: 0.6rem; }
+.chapeau { margin-top: 0.9rem; font-size: 1.2rem; }
+.sommaire { margin-top: 1.5rem; }
+.sommaire a { color: var(--bleu); }
+.methode > p:last-child { margin-top: 2.5rem; }
+
+table { width: 100%; margin-block: 1.1rem; border: 1px solid var(--encre); border-collapse: collapse; background: var(--papier); }
+caption { padding-block: 1rem 0.5rem; font: 700 1.5rem/1.15 var(--titre); text-align: left; }
+th, td { padding: 0.6rem 0.9rem; border-top: 1px solid var(--filet); text-align: left; vertical-align: top; overflow-wrap: normal; }
+thead th { border-bottom: 1px solid var(--encre); background: var(--bleu-pale); font-size: 0.95rem; }
+tbody th { font-weight: 600; }
+#points th:first-child { width: 36%; }
+#points th:last-child, #points td:last-child { width: 4.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+#mentions dl { margin-bottom: 1rem; }
+#mentions dl div { padding-block: 0.6rem; border-bottom: 1px solid var(--filet); }
+#mentions dt { font-weight: 600; }
+#contact:target { background: var(--jaune-pale); }
+
+@media (min-width: 42rem) {
+  #mentions dl div { display: grid; grid-template-columns: 9rem 1fr; }
+}
+@media (max-width: 30rem) {
+  th, td { padding-inline: 0.6rem; }
+  #points table { font-size: 0.93rem; }
+  #points th:last-child, #points td:last-child { width: 3.6rem; }
+}

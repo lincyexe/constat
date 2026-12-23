@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Méthode : comment Constat note un site web</title>
+  <meta name="description" content="Les 28 points vérifiés par Constat, le calcul de la note sur 100, ce que l’outil ne voit pas, ce qu’il conserve et les mentions légales.">
+  <link rel="canonical" href="https://constat-web.pages.dev/methode">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://constat-web.pages.dev/methode">
+  <meta property="og:title" content="Méthode : comment Constat note un site web">
+  <meta property="og:description" content="Les 28 points vérifiés, le calcul de la note et les limites de l’outil.">
+  <meta property="og:image" content="https://constat-web.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f5f4ef">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/css/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/css/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/methode.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <a class="marque" href="/"><img src="/favicon.svg" alt="" width="28" height="28">Constat</a>
+    <nav aria-label="Principal">
+      <a href="/methode" aria-current="page">Méthode</a>
+      <a href="https://github.com/lincyexe/constat">Code source</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="methode" tabindex="-1">
+    <h1>Comment Constat note un site</h1>
+    <p class="chapeau">Constat lit la page d’accueil d’un site, vérifie 28 points et calcule une note sur 100. Voici les règles exactes, et leurs limites.</p>
+
+    <nav class="sommaire" aria-label="Sommaire">
+      <a href="#note">Calcul de la note</a>
+      <a href="#limites">Ce que l’outil ne voit pas</a>
+      <a href="#points">Les 28 points</a>
+      <a href="#confidentialite">Ce qui est conservé</a>
+      <a href="#projet">Le projet</a>
+      <a href="#mentions">Mentions légales</a>
+    </nav>
+
+    <section id="note">
+      <h2>Comment la note est calculée</h2>
+      <p>Chaque point a un poids de 1 à 3 selon son importance pour vos visiteurs. Il rapporte tout, la moitié ou rien :</p>
+      <table>
+        <thead><tr><th scope="col">Résultat</th><th scope="col">Part du poids gagnée</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bon</th><td>Tout</td></tr>
+          <tr><th scope="row">À améliorer</th><td>La moitié</td></tr>
+          <tr><th scope="row">À corriger</th><td>Rien</td></tr>
+          <tr><th scope="row">Non vérifiable</th><td>Ne compte pas</td></tr>
+        </tbody>
+      </table>
+      <p>La note est la part gagnée sur le total possible, ramenée à 100. Exemple avec trois points : un point de poids 3 est bon, un point de poids 2 est à améliorer, un point de poids 1 est à corriger. Le site gagne 3 + 1 + 0 = 4 sur 6, soit 67 sur 100.</p>
+      <h3>Deux plafonds</h3>
+      <ul>
+        <li>Sans connexion sécurisée (HTTPS), la note ne dépasse pas 40.</li>
+        <li>Si le site demande à Google de l’ignorer, la note ne dépasse pas 60.</li>
+      </ul>
+      <h3>Parfois, pas de note</h3>
+      <p>Si plus de la moitié du poids total est non vérifiable, Constat n’affiche pas de note. Il n’en donne pas non plus quand un site bloque les robots : la page de blocage n’est pas votre site.</p>
+    </section>
+
+    <section id="limites">
+      <h2>Ce que l’outil ne voit pas</h2>
+      <ul>
+        <li><strong>Une seule page.</strong> Constat lit la page d’accueil, pas le reste du site.</li>
+        <li><strong>Pas de JavaScript.</strong> Il lit la page telle que le serveur l’envoie. Ce qui s’ajoute ensuite dans le navigateur lui échappe. Dans ce cas, il répond « non vérifiable ».</li>
+        <li><strong>Des mesures faites depuis Cloudflare.</strong> Le temps de réponse est mesuré depuis un centre de données, une seule fois. Chez vos clients, il peut être différent.</li>
+        <li><strong>25 fichiers au plus.</strong> Au-delà, le poids affiché est inférieur au poids réel. Le rapport indique toujours combien de fichiers ont été mesurés.</li>
+        <li><strong>Pas un avis juridique.</strong> Constat cherche des liens, par exemple vers des mentions légales. « Introuvable » veut dire « nous ne l’avons pas trouvé », pas « vous êtes en infraction ».</li>
+      </ul>
+    </section>
+
+    <section id="points">
+      <h2>Les 28 points vérifiés</h2>
+      <table>
+        <caption>Sécurité</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Ce qui est attendu</th><th scope="col">Poids</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Connexion sécurisée (HTTPS)</th><td>Le cadenas s’affiche dans le navigateur</td><td>3</td></tr>
+          <tr><th scope="row">Passage automatique en HTTPS</th><td>L’ancienne adresse en http:// mène à la version sécurisée</td><td>2</td></tr>
+          <tr><th scope="row">Fichiers sécurisés</th><td>Aucun fichier de la page ne passe par une connexion non sécurisée</td><td>2</td></tr>
+          <tr><th scope="row">HTTPS imposé (HSTS)</th><td>Le navigateur retient de toujours utiliser la connexion sécurisée</td><td>1</td></tr>
+          <tr><th scope="row">Type des fichiers respecté (nosniff)</th><td>Le navigateur n’essaie pas de deviner la nature d’un fichier</td><td>1</td></tr>
+          <tr><th scope="row">Protection contre les cadres</th><td>Un autre site ne peut pas afficher le vôtre à l’intérieur du sien</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Mobile et vitesse</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Ce qui est attendu</th><th scope="col">Poids</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Adaptation au téléphone</th><td>La page s’ajuste à la largeur de l’écran</td><td>3</td></tr>
+          <tr><th scope="row">Poids de la page</th><td>Bon jusqu’à 1,5 Mo, à corriger au-delà de 4 Mo</td><td>2</td></tr>
+          <tr><th scope="row">Images lourdes</th><td>Une image est lourde dès 500 Ko, à corriger dès 1 Mo</td><td>2</td></tr>
+          <tr><th scope="row">Temps de réponse</th><td>Bon jusqu’à 0,8 seconde, à corriger au-delà de 1,8 seconde</td><td>2</td></tr>
+          <tr><th scope="row">Compression</th><td>Le serveur envoie la page compressée</td><td>1</td></tr>
+          <tr><th scope="row">Dimensions des images</th><td>La page ne saute pas pendant l’affichage</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Visibilité sur Google</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Ce qui est attendu</th><th scope="col">Poids</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Présence autorisée</th><td>Rien ne demande à Google d’ignorer le site</td><td>3</td></tr>
+          <tr><th scope="row">Titre</th><td>Entre 15 et 65 caractères</td><td>3</td></tr>
+          <tr><th scope="row">Description</th><td>Entre 70 et 170 caractères</td><td>2</td></tr>
+          <tr><th scope="row">Titre principal</th><td>La page a un titre principal clair</td><td>1</td></tr>
+          <tr><th scope="row">Aperçu de partage</th><td>Un titre, un texte et une image s’affichent quand on partage le lien</td><td>1</td></tr>
+          <tr><th scope="row">Plan du site</th><td>Un fichier liste les pages pour les moteurs de recherche</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Accessibilité</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Ce qui est attendu</th><th scope="col">Poids</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Textes des images</th><td>Chaque image a une description pour ceux qui ne la voient pas</td><td>2</td></tr>
+          <tr><th scope="row">Noms des liens et boutons</th><td>Chaque lien et bouton dit à quoi il sert</td><td>2</td></tr>
+          <tr><th scope="row">Étiquettes des champs</th><td>Chaque champ de formulaire a un nom</td><td>2</td></tr>
+          <tr><th scope="row">Langue</th><td>La page annonce sa langue</td><td>1</td></tr>
+          <tr><th scope="row">Ordre des titres</th><td>Les titres se suivent sans sauter de niveau</td><td>1</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Confiance</caption>
+        <thead><tr><th scope="col">Point</th><th scope="col">Ce qui est attendu</th><th scope="col">Poids</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mentions légales</th><td>Un lien est visible sur la page d’accueil</td><td>3</td></tr>
+          <tr><th scope="row">Contact</th><td>Un téléphone, un e-mail, un formulaire ou un lien de contact</td><td>2</td></tr>
+          <tr><th scope="row">Confidentialité</th><td>Un lien vers la politique de confidentialité</td><td>2</td></tr>
+          <tr><th scope="row">Outils de suivi</th><td>Un outil de suivi est accompagné d’une demande de consentement</td><td>2</td></tr>
+          <tr><th scope="row">Icône du site</th><td>Une icône s’affiche dans l’onglet</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="confidentialite">
+      <h2>Ce qui est conservé</h2>
+      <ul>
+        <li><strong>Le rapport</strong> est gardé 10 minutes, pour éviter de refaire la même analyse. Il est ensuite effacé.</li>
+        <li><strong>Votre adresse IP</strong> sert à limiter l’usage à 10 analyses en 10 minutes. Elle est transformée en empreinte (SHA-256) avant d’être gardée, jamais enregistrée telle quelle.</li>
+        <li><strong>Le contenu du site analysé</strong> n’est pas conservé. Le rapport n’en reprend que de courts extraits, comme le titre.</li>
+        <li><strong>Pas de cookie, pas de mesure d’audience, pas de compte.</strong></li>
+      </ul>
+      <p>Comme tout hébergeur, Cloudflare traite des données techniques pour faire fonctionner le service.</p>
+    </section>
+
+    <section id="projet">
+      <h2>Le projet</h2>
+      <p>Constat est un projet personnel de Lincy, étudiant en informatique. Il est construit avec des agents IA (Claude et Gemini), dirigés par Lincy. L’analyse elle-même n’utilise pas d’IA : ce sont des règles écrites, les mêmes pour tous les sites.</p>
+      <p><a href="https://github.com/lincyexe/constat">Lire le code sur GitHub</a> · <a href="https://lincy-portfolio.pages.dev">Voir le portfolio de Lincy</a></p>
+    </section>
+
+    <section id="mentions">
+      <h2>Mentions légales</h2>
+      <dl>
+        <div><dt>Éditeur</dt><dd>Lincy, étudiant. Site personnel, sans activité commerciale.</dd></div>
+        <div><dt>Hébergeur</dt><dd>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA</dd></div>
+        <div id="contact"><dt>Contact</dt><dd><a href="https://github.com/lincyexe/constat/issues">Écrire un message sur GitHub</a></dd></div>
+      </dl>
+      <p>L’apparence s’inspire du constat amiable automobile. Constat n’a aucun lien avec les assureurs ni avec le formulaire officiel.</p>
+    </section>
+
+    <p><a class="bouton" href="/">Analyser un site</a></p>
+  </main>
+
+  <footer class="pied">
+    <nav aria-label="Informations">
+      <a href="#mentions">Mentions légales</a>
+      <a href="#confidentialite">Confidentialité</a>
+      <a href="#contact">Contact</a>
+      <a href="https://lincy-portfolio.pages.dev">Portfolio de Lincy</a>
+    </nav>
+  </footer>
+</body>
+</html>

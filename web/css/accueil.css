@@ -1,0 +1,54 @@
+/* Page d'accueil. */
+.mode-rapport #accueil { display: none; }
+
+.ouverture { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.75rem; align-items: center; padding-block: clamp(1rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5.5rem); }
+.ouverture h1 { font-size: clamp(2.5rem, 7.6vw, 4.9rem); line-height: 1; }
+.ouverture h1 mark { margin-block: 0.03em; }
+mark { display: inline-block; padding: 0.02em 0.14em 0.1em; color: inherit; }
+.surligne-bleu { background: var(--bleu); color: #fff; }
+.surligne-jaune { background: var(--jaune); }
+.chapeau { max-width: 34rem; margin-block: 1.25rem 2rem; font-size: 1.2rem; }
+.demande-suite { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.5rem; margin-top: 0.9rem; }
+.demande-suite a { padding-block: 0.4rem; font-weight: 600; }
+.demande-suite span { color: var(--encre-douce); font-size: 0.95rem; }
+
+/* L'extrait de rapport : une liasse de trois feuillets. */
+.apercu { min-width: 0; padding-right: 14px; }
+.apercu .feuille { box-shadow: 6px 6px 0 -1px var(--bleu-pale), 6px 6px 0 var(--encre), 13px 13px 0 -1px var(--jaune-pale), 13px 13px 0 var(--encre); }
+.apercu figcaption { margin-top: 1.6rem; color: var(--encre-douce); font-size: 0.9rem; }
+.apercu-tete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.1rem 1rem; }
+.apercu-site { font-weight: 600; line-height: 1.35; }
+.apercu-site span { display: block; color: var(--encre-douce); font-size: 0.85rem; font-weight: 400; }
+.note-petite { padding: 0.7rem 1.6rem 0.95rem 1.4rem; }
+.note-petite strong { font-size: 3.6rem; }
+.note-petite span { font-size: 1.1rem; }
+.apercu-colonnes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--encre); }
+.apercu-bleu { background: var(--bleu-pale); border-right: 1px solid var(--encre); }
+.apercu-jaune { background: var(--jaune-pale); }
+.apercu .bande { font-size: 1.3rem; }
+.apercu li { display: flex; gap: 0.7rem; padding: 0.7rem 1rem; font-size: 0.95rem; line-height: 1.35; }
+.apercu li .case { margin-top: 0.12rem; }
+.apercu li + li { border-top: 1px solid var(--filet); }
+
+.themes-accueil { border-top: 1px solid var(--encre); padding-top: 2rem; }
+.themes-accueil h2 { font-size: 2.1rem; }
+.themes-accueil > p { max-width: 44rem; margin-top: 0.6rem; }
+.themes-accueil dl { margin-block: 1.75rem; border-top: 1px solid var(--filet); }
+.themes-accueil dl div { display: grid; gap: 0.1rem 2rem; padding-block: 0.8rem; border-bottom: 1px solid var(--filet); }
+.themes-accueil dt { font: 700 1.35rem/1.25 var(--titre); }
+.sans-js { margin-top: 1rem; padding: 1rem; border: 2px solid var(--encre); background: var(--jaune-pale); }
+
+@media (min-width: 42rem) {
+  .themes-accueil dl div { grid-template-columns: 14rem 1fr; align-items: baseline; }
+}
+@media (min-width: 60rem) {
+  .ouverture { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4rem; }
+}
+@media (max-width: 25rem) {
+  .apercu .bande { padding-inline: 0.7rem; font-size: 1.15rem; }
+  .apercu-tete { gap: 0.5rem; padding: 0.8rem 0.7rem; }
+  .apercu-site { font-size: 0.86rem; }
+  .apercu li { gap: 0.5rem; padding-inline: 0.7rem; font-size: 0.88rem; }
+  .note-petite { padding: 0.6rem 1.2rem 0.8rem 1rem; }
+  .note-petite strong { font-size: 2.8rem; }
+}

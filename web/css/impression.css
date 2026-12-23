@@ -1,0 +1,65 @@
+/* Feuille A4 du rapport : tout est déplié, aucun point n'est coupé entre deux pages.
+   Les fonds colorés sont facultatifs : le rapport reste lisible en noir et blanc. */
+@page {
+  size: A4;
+  margin: 10mm 13mm 13mm;
+  @bottom-left { content: 'Constat · constat-web.pages.dev'; font: 8pt sans-serif; color: #444; }
+  @bottom-right { content: 'Page ' counter(page) ' sur ' counter(pages); font: 8pt sans-serif; color: #444; }
+}
+
+html { font-size: 8pt; }
+body { display: block; background: #fff; color: #000; line-height: 1.34; }
+main { max-width: none; padding: 0; }
+.entete { padding: 0 0 0.5rem; }
+.colonne { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.entete nav, .pied, .actions, .evitement, .bandeau-demo a, .reserve-legale a { display: none; }
+.discret, .point h4, .pratique dt { color: #333; }
+.feuille, .colonne { background: #fff; }
+a { color: inherit; text-decoration: none; }
+
+/* Des blocs simples : les grilles se coupent mal entre deux pages. */
+.rapport, .colonnes { display: block; }
+.rapport > * + *, .colonne + .colonne { margin-top: 1.2rem; }
+.point, .point-replie, .priorites li, .resultat, .rapport-haut, .feuille-double, .non-verifiables { break-inside: avoid; }
+h2, summary { break-after: avoid; }
+
+.resultat { grid-template-columns: auto 1fr; padding: 1.2rem 1.5rem; }
+.rapport-haut { grid-template-columns: 1.25fr 1fr; }
+.croquis { border-top: 0; border-left: 1px solid #000; }
+.priorites, .croquis, .themes, .mesures, .non-verifiables { padding: 1.1rem 1.5rem; }
+.priorites li { padding-block: 0.7rem; }
+.feuille-double { grid-template-columns: 2.2fr 1fr; }
+.mesures { border-top: 0; border-left: 1px solid #000; }
+.themes li { grid-template-columns: 11rem 1fr 2.5rem 11.5rem; padding-block: 0.4rem; }
+.themes .jauge, .themes .discret { grid-column: auto; grid-row: auto; }
+.mesures dl div { padding-block: 0.4rem; }
+.jauge, .numero, .bande, .croquis-numero rect { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+/* Bandes à fond clair : si l'imprimante ignore les fonds, le texte reste noir sur blanc. */
+.bande { padding-block: 0.35rem; }
+.bande-bleue { background: var(--bleu-pale); color: #000; }
+
+.point { padding: 0.5rem 1.2rem; }
+.point h3 { font-size: 1.4rem; }
+.point .numero { width: 1.75rem; height: 1.75rem; font-size: 1.2rem; }
+.point .preuves { columns: 2; margin-top: 0.1rem; }
+.point summary { grid-template-columns: auto 1fr auto; }
+.point summary::after, .point-replie summary::after { display: none; }
+.point-resume { display: none; }
+.statut { grid-area: 1 / 3; }
+.releve { margin-block: 0.4rem; padding: 0.25rem 0.8rem; }
+.releve h4 { float: left; margin: 0 0.6rem 0 0; line-height: inherit; }
+.explications { grid-template-columns: 1fr 1.75fr; }
+.pratique { margin-top: 0.4rem; padding-top: 0.3rem; border-color: #999; }
+
+/* Au cas où le navigateur n'aurait pas ouvert les points repliés. */
+details::details-content { display: block; content-visibility: visible; block-size: auto; }
+
+.colonne-bleue { display: grid; grid-template-columns: 1fr 1fr; }
+.colonne-bleue .bande, .colonne-bleue .colonne-vide { grid-column: 1 / -1; }
+.colonne-bleue .point-replie + .point-replie { border-top: 0; }
+.colonne-bleue .point-replie { border-bottom: 1px solid #bbb; }
+.colonne-bleue .point-replie:nth-of-type(odd) { border-right: 1px solid #bbb; }
+.point-replie summary { padding: 0.4rem 1.2rem 0.1rem; }
+.point-replie h3 { font-weight: 600; }
+.point-replie > :not(summary), .non-verifiables .point-replie > :not(summary) { margin: 0 1.2rem 0.2rem 3.05rem; }

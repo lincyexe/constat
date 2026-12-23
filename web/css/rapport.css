@@ -1,0 +1,138 @@
+/* Attente, erreur et rapport. */
+
+/* --- Attente et erreur --- */
+.message { max-width: 44rem; margin: clamp(0.5rem, 4vw, 3rem) auto; padding: clamp(1.25rem, 4vw, 2.5rem); }
+.message h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.message > * + * { margin-top: 1.1rem; }
+.etapes { border-top: 1px solid var(--filet); }
+.etapes > li { display: flex; gap: 0.9rem; padding-block: 0.9rem; border-bottom: 1px solid var(--filet); color: var(--encre-douce); }
+.etapes > .etape-faite, .etapes > .etape-en-cours { color: var(--encre); }
+.etapes .case { margin-top: 0.2rem; }
+.etape-en-cours p { font-weight: 600; font-variant-numeric: tabular-nums; }
+.etape-en-cours ul { margin-top: 0.4rem; padding-left: 1.1rem; list-style: disc; }
+.etape-en-cours > .case { animation: attendre 1.4s ease-in-out infinite alternate; }
+.erreur-message { padding: 0.9rem 1rem; border: 1px solid var(--encre); background: var(--jaune-pale); font-size: 1.15rem; font-weight: 600; }
+
+/* --- Haut du rapport --- */
+.rapport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.bandeau-demo { padding: 0.75rem 1rem; border: 1px solid var(--encre); background: var(--jaune-pale); }
+.rapport-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 2rem; padding: 1.1rem clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--encre); }
+.rapport-tete h1 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+.resultat { display: grid; gap: 1.25rem 2.5rem; align-items: center; justify-items: start; padding: clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--encre); }
+.resultat p + p { margin-top: 0.5rem; }
+.verdict { font-size: clamp(1.15rem, 2.2vw, 1.4rem); font-weight: 500; line-height: 1.4; }
+.note-absente { padding: 1rem 1.25rem; border: 2px dashed var(--encre); }
+.note-absente strong { font-size: 2.4rem; }
+.totaux { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; margin-top: 1.1rem; }
+.totaux li { display: flex; align-items: center; gap: 0.6rem; }
+
+.rapport-haut { display: grid; }
+.priorites, .croquis { padding: clamp(1.25rem, 3vw, 2rem); }
+.priorites li { display: flex; gap: 1rem; padding-block: 1.1rem; }
+.priorites li + li { border-top: 1px solid var(--filet); }
+.priorites li:last-child { padding-bottom: 0; }
+.priorites li p { margin-top: 0.25rem; }
+.numero { flex: none; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1.5px solid var(--encre); background: var(--jaune); font: 700 1.35rem/1 var(--titre); }
+.croquis { border-top: 1px solid var(--encre); }
+.croquis svg { display: block; width: 100%; max-width: 32rem; margin: 0.75rem auto; }
+.croquis .encre, .croquis .encre path, .croquis .encre circle { fill: none; stroke: var(--encre); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.croquis .encre .epais { stroke-width: 3; }
+.croquis .encre .papier { fill: var(--papier); }
+.croquis .encre .legende { fill: var(--encre); stroke: none; font: 600 14px var(--titre); }
+.fleche { fill: none; stroke: var(--stylo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.croquis-numero rect { fill: var(--jaune); stroke: var(--encre); stroke-width: 1.3; }
+.croquis-numero text { fill: var(--encre); font: 700 17px var(--titre); text-anchor: middle; }
+
+/* --- Thèmes et mesures --- */
+.feuille-double { display: grid; }
+.themes, .mesures { padding: clamp(1.25rem, 3vw, 2rem); }
+.themes ul, .mesures dl { margin-top: 0.75rem; }
+.themes li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 1rem; padding-block: 0.65rem; border-top: 1px solid var(--filet); }
+.themes li strong { font: 700 1.5rem/1 var(--titre); text-align: right; }
+.theme-nom { font-weight: 600; }
+.jauge { grid-column: 1 / -1; grid-row: 2; height: 0.7rem; border: 1.5px solid var(--encre); background: linear-gradient(var(--bleu) 0 0) no-repeat 0 / var(--note) 100%; }
+.themes .discret { grid-column: 1 / -1; }
+.mesures { border-top: 1px solid var(--encre); }
+.mesures dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--filet); }
+.mesures dd { font-weight: 600; text-align: right; }
+
+/* --- Détail en deux colonnes --- */
+.colonnes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+.colonne { border: 1px solid var(--encre); }
+.colonne-jaune { background: var(--jaune-pale); }
+.colonne-bleue { background: var(--bleu-pale); }
+.colonne .bande { border-bottom: 1px solid var(--encre); }
+.colonne-vide { padding: 1rem; }
+
+.point { padding: 1.1rem clamp(1rem, 2.4vw, 1.5rem); }
+.point + .point { border-top: 1px solid var(--encre); }
+.point:target { box-shadow: inset 6px 0 0 var(--stylo); }
+.point summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.4rem 0.9rem; cursor: pointer; list-style: none; }
+.point summary::-webkit-details-marker { display: none; }
+.point summary::after, .point-replie summary::after { content: '+'; font: 600 1.5rem/1 var(--titre); }
+.point[open] summary::after, .point-replie[open] summary::after { content: '–'; }
+.point summary::after { grid-area: 1 / 3; width: 0.7rem; text-align: center; }
+.point summary:hover h3, .point-replie summary:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.point-resume { grid-column: 2 / -1; }
+.point[open] .point-resume { display: none; }
+.point h3 { font-size: 1.5rem; }
+.statut { grid-column: 2; display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; font-weight: 600; }
+.point h4 { margin-bottom: 0.15rem; font: 600 0.9rem/1.4 var(--texte); color: var(--encre-douce); }
+.releve { margin-block: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--encre); background: var(--papier); }
+.releve p { font-weight: 500; }
+.preuves { margin-top: 0.4rem; padding-left: 1.1rem; list-style: disc; font-size: 0.92rem; }
+.explications { display: grid; gap: 1rem 2rem; }
+.pratique { display: flex; flex-wrap: wrap; gap: 0.2rem 1.75rem; margin-top: 1rem; padding-top: 0.8rem; border-top: 1px solid #b9ae7f; }
+.pratique div { display: flex; flex-wrap: wrap; column-gap: 0.45rem; }
+.pratique dt { color: var(--encre-douce); }
+.pratique dd { font-weight: 600; }
+
+.point-replie + .point-replie { border-top: 1px solid #a9b8cf; }
+.point-replie summary { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.8rem 1rem; cursor: pointer; list-style: none; }
+.point-replie summary::-webkit-details-marker { display: none; }
+.point-replie summary::after { margin-left: auto; }
+.point-replie summary:focus-visible { outline-offset: -3px; }
+.point-replie summary .case { margin-top: 0.15rem; }
+.point-replie h3 { font: 500 1rem/1.4 var(--texte); text-wrap: wrap; }
+.point-replie > :not(summary) { margin: 0 1rem 0.7rem 2.85rem; }
+
+.non-verifiables { padding: clamp(1.25rem, 3vw, 2rem); }
+.non-verifiables > p { max-width: 46rem; margin-block: 0.4rem 1rem; }
+.non-verifiables .point-replie { border-top: 1px solid var(--filet); }
+.non-verifiables summary { padding-inline: 0; }
+.non-verifiables .point-replie > :not(summary) { margin-left: 1.85rem; }
+.actions-retour { flex-basis: 100%; }
+.actions-retour:empty { display: none; }
+
+/* Sur téléphone, le croquis prend toute la largeur : ses numéros restent lisibles. */
+@media (max-width: 30rem) {
+  .croquis svg { width: calc(100% + 2rem); margin-inline: -1rem; }
+}
+@media (min-width: 44rem) {
+  .resultat { grid-template-columns: auto minmax(0, 1fr); }
+  .explications { grid-template-columns: 1fr 1.35fr; }
+  .point summary { grid-template-columns: auto 1fr auto auto; }
+  .point summary::after { grid-area: 1 / 4; }
+  .statut { grid-area: 1 / 3; }
+  .themes li { grid-template-columns: 11rem 1fr 2.5rem 11.5rem; }
+  .themes .jauge, .themes .discret { grid-column: auto; grid-row: auto; }
+}
+@media (min-width: 60rem) {
+  .rapport-haut { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .croquis { border-top: 0; border-left: 1px solid var(--encre); }
+  .feuille-double { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .mesures { border-top: 0; border-left: 1px solid var(--encre); }
+  /* Comme sur un constat : le bleu à gauche, le jaune à droite. */
+  .colonnes { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+  .colonne-bleue { order: -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .resultat .cercle { stroke-dasharray: 1; animation: tracer 0.8s 0.15s ease-out backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .etape-en-cours > .case { animation: none; }
+}
+@keyframes tracer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes attendre { from { background: var(--papier); } to { background: var(--stylo); } }
