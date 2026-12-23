@@ -4,6 +4,9 @@ import { extractPageFacts } from "../lib/page.js";
 import { collect } from "../lib/collect.js";
 import { handleAudit } from "../functions/api/audit.js";
 import { checkRateLimit, rateLimitCacheKey } from "../lib/limits.js";
+import { assertLinear } from "./helpers/speed.js";
+
+const readPage = (html) => extractPageFacts(html, { finalUrl: "https://shop.fr/" });
 
 function createMemoryCache() {
   const store = new Map();
@@ -21,31 +24,20 @@ function createMemoryCache() {
 describe("Correctifs sécurité et robustesse (défauts 1 à 4 et 13)", () => {
   it("1 — borne mémoire et temps sur aria-labelledby massif", () => {
     const filler = `contact ${"é".repeat(290)}`;
-    const refs = "a ".repeat(120_000);
-    const html = `<span id="a">${filler}</span><a href="/x" aria-labelledby="${refs}"></a>`;
+    const makePage = (count) => `<span id="a">${filler}</span><a href="/x" aria-labelledby="${"a ".repeat(count)}"></a>`;
 
-    const start = performance.now();
-    const res = extractPageFacts(html, { finalUrl: "https://shop.fr/" });
-    const elapsed = performance.now() - start;
-
-    assert.equal(res.html.links.withoutName, 0);
-    assert.ok(elapsed < 150, `aria-labelledby massif a pris ${elapsed.toFixed(1)} ms (attendu < 150 ms)`);
+    assert.equal(readPage(makePage(120_000)).html.links.withoutName, 0);
+    assertLinear(readPage, makePage, 30_000, "aria-labelledby massif");
   });
 
   it("2 — reste linéaire sur des dizaines de milliers de <button> et <a> non fermés", () => {
-    const buttonsPayload = "<button>".repeat(90_000) + "a<i></i>".repeat(1_000);
-    const t0 = performance.now();
-    const r1 = extractPageFacts(buttonsPayload, { finalUrl: "https://shop.fr/" });
-    const dt1 = performance.now() - t0;
-    assert.equal(r1.html.buttons.total, 90_000);
-    assert.ok(dt1 < 150, `90 000 <button> non fermés ont pris ${dt1.toFixed(1)} ms (attendu < 150 ms)`);
+    const buttons = (count) => "<button>".repeat(count) + "a<i></i>".repeat(1_000);
+    assert.equal(readPage(buttons(90_000)).html.buttons.total, 90_000);
+    assertLinear(readPage, buttons, 22_500, "<button> non fermés");
 
-    const linksPayload = '<a href="/x">'.repeat(40_000) + "a<b></b>".repeat(10_000);
-    const t1 = performance.now();
-    const r2 = extractPageFacts(linksPayload, { finalUrl: "https://shop.fr/" });
-    const dt2 = performance.now() - t1;
-    assert.equal(r2.html.links.total, 40_000);
-    assert.ok(dt2 < 150, `40 000 <a> non fermés ont pris ${dt2.toFixed(1)} ms (attendu < 150 ms)`);
+    const links = (count) => '<a href="/x">'.repeat(count) + "a<b></b>".repeat(count / 4);
+    assert.equal(readPage(links(40_000)).html.links.total, 40_000);
+    assertLinear(readPage, links, 10_000, "<a> non fermés");
   });
 
   it("3a — l'API ignore les paramètres ?… de l'URL demandée mais les conserve sur les redirections", async () => {
