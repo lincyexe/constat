@@ -30,7 +30,7 @@ tbody th { font-weight: 600; }
   #mentions dl div { display: grid; grid-template-columns: 9rem 1fr; }
 }
 @media (max-width: 30rem) {
-  th, td { padding-inline: 0.6rem; }
+  th, td { padding-inline: 0.45rem; hyphens: auto; }
   #points table { font-size: 0.93rem; }
   #points th:last-child, #points td:last-child { width: 3.6rem; }
 }

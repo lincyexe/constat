@@ -87,8 +87,10 @@ function totals(counts) {
     ['problem', `${counts.problem} à corriger`],
     ['improve', `${counts.improve} à améliorer`],
     ['ok', plural(counts.ok, 'bon point', 'bons points')],
-    ['unknown', plural(counts.unknown, 'non vérifiable', 'non vérifiables')],
   ];
+  if (counts.unknown) {
+    items.push(['unknown', plural(counts.unknown, 'non vérifiable', 'non vérifiables')]);
+  }
   return el('ul', { class: 'totaux' },
     ...items.map(([status, text]) => el('li', {}, checkbox(STATUS[status].mark), text)));
 }
