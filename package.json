@@ -1,0 +1,14 @@
+{
+  "name": "constat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Le constat amiable de votre site web : un audit clair, en français, pour les petits commerces.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "wrangler pages dev web --ip 127.0.0.1 --port 8450",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}
