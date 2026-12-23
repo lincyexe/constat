@@ -4,6 +4,7 @@ import { extractPageFacts } from "../lib/page.js";
 import { collect } from "../lib/collect.js";
 import { buildReport } from "../lib/report.js";
 import { RULES_BY_ID } from "../lib/rules/index.js";
+import { nodeDocument } from "../lib/html-report/document.js";
 import { hasFrenchPhone } from "../lib/phone.js";
 import { fetchReport } from "../web/js/api.js";
 import { renderWith } from "../web/js/dom.js";
@@ -335,5 +336,24 @@ describe("Accuracy and interface fixes (defects 5 to 12, 14 and 15)", () => {
     const asHtml = await runWithType("text/html; charset=utf-8");
     assert.equal(asHtml.html.lang, "fr");
     assert.deepEqual(asHtml.html.h1, []);
+  });
+
+  it("16 — error screen: suggests the command line when a site turns our server away, never with an unsafe address", () => {
+    const testDocument = {
+      ...nodeDocument,
+      createElement: (tag) => Object.assign(nodeDocument.createElement(tag), { addEventListener() {} }),
+    };
+    const show = (code, site, lang = "en") =>
+      renderWith(testDocument, lang, () => String(errorView({ code, message: "x" }, site)));
+
+    assert.match(show("REFUSED", "python.org"), /<code>npx github:lincyexe\/constat python\.org<\/code>/);
+    assert.match(show("HTTP_ERROR", " https://my-shop.com/en/ "), /constat https:\/\/my-shop\.com\/en\/<\/code>/);
+    assert.match(show("REFUSED", "python.org", "fr"), /constat python\.org --lang fr<\/code>/);
+    for (const code of ["TIMEOUT", "INVALID_URL", "RATE_LIMITED", "BLOCKED_HOST"]) {
+      assert.doesNotMatch(show(code, "python.org"), /npx/, code);
+    }
+    for (const site of ["", "a.com;id", "a.com/$(id)", "a.com/`id`", "a.com|id", "a.com/&id", "a.com id", "a.com\nid", "-h", "--output=x", "a.com/?q=1"]) {
+      assert.doesNotMatch(show("REFUSED", site), /npx/, site);
+    }
   });
 });

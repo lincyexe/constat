@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Website: when a site turns our server away, the error screen shows the command to run the check from your own computer.
+- README: the pull request example now waits for the local server before checking it.
+- Real 404 pages, in English and French.
+
 ## 1.0.0
 
 First public release.
