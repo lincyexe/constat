@@ -148,8 +148,8 @@ test("Faits tous à null (ou objet vide / null) : note null sans erreur", () => 
   }
 });
 
-test("web/data/exemple.json est identique à la sortie de scripts/make-example.mjs et conforme", () => {
-  const diskContent = readFileSync(resolve(ROOT_DIR, "web/data/exemple.json"), "utf8");
+test("web/data/example.fr.json est identique à la sortie de scripts/make-example.mjs et conforme", () => {
+  const diskContent = readFileSync(resolve(ROOT_DIR, "web/data/example.fr.json"), "utf8");
   assert.equal(diskContent, formatExampleJson());
 
   const report = generateExampleReport();

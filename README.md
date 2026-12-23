@@ -40,7 +40,7 @@ Constat is built for the conversation that comes after: *“So, what's wrong wit
 - **Three things first.** Every report opens with the three fixes that matter most.
 - **Plain language.** Each point says what was measured, why it matters, how to fix it, how long it takes, and who can do it.
 - **Honest.** When Constat can't verify something, it says so and leaves it out of the score. It never guesses.
-- **Light.** It reads the page the way a server sends it. Nothing to install, no headless browser, no account, no API key.
+- **Light.** It reads the page the way the server sends it. Nothing to install but Node, no headless browser, no account, no API key.
 
 *Constat* is the French word for an official statement of facts, like the form two drivers fill in after a fender bender.
 
@@ -128,6 +128,10 @@ jobs:
 </details>
 
 ## In your code
+
+```bash
+npm install github:lincyexe/constat
+```
 
 ```js
 import { audit } from 'constat';

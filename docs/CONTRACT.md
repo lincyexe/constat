@@ -18,7 +18,7 @@ Tout le texte visible est en français simple, au vouvoiement. Aucune bibliothè
 | `lib/report.js` | `buildReport(facts)` : applique les règles, calcule la note, trie. Pur. |
 | `functions/api/audit.js` | Route HTTP : limite, cache, erreurs. |
 | `web/` | Page statique (HTML, CSS, modules JS). |
-| `web/data/exemple.json` | Rapport d'un commerce **fictif**, produit par le vrai moteur. |
+| `web/data/example.fr.json` | Rapport d'un commerce **fictif**, produit par le vrai moteur. |
 
 ## 2. API
 
@@ -88,11 +88,11 @@ Si `html.jsRendered`, toute règle qui dépend du contenu visible rend `unknown`
 
 | catégorie | id (poids) |
 |---|---|
-| `securite` | `https`(3) `https-redirect`(2) `mixed-content`(2) `hsts`(1) `nosniff`(1) `frame-protection`(1) |
+| `security` | `https`(3) `https-redirect`(2) `mixed-content`(2) `hsts`(1) `nosniff`(1) `frame-protection`(1) |
 | `mobile` (Mobile et vitesse) | `viewport`(3) `page-weight`(2) `heavy-images`(2) `response-time`(2) `compression`(1) `image-dimensions`(1) |
-| `google` | `indexable`(3) `title`(3) `description`(2) `h1`(1) `social-preview`(1) `sitemap`(1) |
-| `accessibilite` | `lang`(1) `image-alt`(2) `headings`(1) `link-names`(2) `field-labels`(2) |
-| `confiance` | `legal`(3) `contact`(2) `privacy`(2) `trackers`(2) `favicon`(1) |
+| `search` | `indexable`(3) `title`(3) `description`(2) `h1`(1) `social-preview`(1) `sitemap`(1) |
+| `accessibility` | `lang`(1) `image-alt`(2) `headings`(1) `link-names`(2) `field-labels`(2) |
+| `trust` | `legal`(3) `contact`(2) `privacy`(2) `trackers`(2) `favicon`(1) |
 
 Seuils : poids total ≤ 1,5 Mo ok, ≤ 4 Mo à améliorer, au-delà problème · image ≥ 500 Ko lourde, ≥ 1 Mo problème · réponse ≤ 800 ms ok, ≤ 1 800 ms à améliorer · titre 15 à 65 caractères · description 70 à 170.
 `trackers` : un traceur trouvé dans le HTML sans outil de consentement = `improve`, jamais `problem` : on ne voit pas ce qui se passe après le clic.
@@ -116,7 +116,7 @@ Seuils : poids total ≤ 1,5 Mo ok, ≤ 4 Mo à améliorer, au-delà problème �
 - Points : ok = 1, improve = 0,5, problem = 0, `unknown` ne compte pas. Note = 100 × Σ(points × poids) / Σ(poids), arrondie.
 - Plafonds : pas de HTTPS → 40 au plus ; site caché à Google → 60 au plus.
 - Tri : `problem`, `improve`, `unknown`, `ok`, puis poids décroissant.
-- `effort` : `rapide` (moins d'une heure) | `moyen` (une demi-journée) | `long`. `who` : `vous` | `prestataire`.
+- `effort` : `quick` (moins d'une heure) | `medium` (une demi-journée) | `long`. `who` : `owner` | `developer`.
 - `title` dépend du statut (ex. « Votre site n'est pas sécurisé » / « Votre site est sécurisé »).
 
 ## 7. Langues
@@ -128,7 +128,7 @@ Le moteur ne contient plus de phrases. Une règle rend `{ status, detail: { key,
 | `lib/i18n/fr.js`, `lib/i18n/en.js` | `{ categories, advice, details, verdict, caps, format }`, mêmes clés dans les deux |
 | `lib/i18n/index.js` | `getTexts(lang)` ; langue inconnue → erreur claire |
 
-- `buildReport(facts, { lang = "fr", demo })` rend exactement la section 6, plus `lang`. En français, la sortie ne change pas d'un caractère : `web/data/exemple.json` le prouve (seul `lang` s'ajoute).
+- `buildReport(facts, { lang = "fr", demo })` rend exactement la section 6, plus `lang`. En français, la sortie ne change pas d'un caractère : `web/data/example.fr.json` le prouve (seul `lang` s'ajoute).
 - Le **jugement ne dépend jamais de la langue du rapport**, seulement des faits.
 - `format` : octets (`1,5 Mo` / `1.5 MB`) et nombres (`1 800` / `1,800`).
 - L'anglais est écrit pour un propriétaire de site, sans jargon, pas traduit mot à mot.
@@ -174,7 +174,7 @@ Entrées : `url` (obligatoire), `lang` (`en`), `min-score`, `fail-on`, `ignore`,
 L'atout de Constat : un beau rapport qu'on envoie à un client. `--format html --output report.html`.
 
 - `lib/html-report.js` exporte `renderHtml(report, { lang, author })` → une page HTML complète dans une seule chaîne : CSS et polices intégrés, **aucune requête réseau**, lisible depuis un dossier, un courriel ou GitHub Pages.
-- Mêmes vues que le site (`web/js/rapport.js` et voisins), rendues dans Node par un petit document de remplacement (`lib/html-report/document.js`). Pas de second dessin à entretenir.
+- Mêmes vues que le site (`web/js/report.js` et voisins), rendues dans Node par un petit document de remplacement (`lib/html-report/document.js`). Pas de second dessin à entretenir.
 - Contenu sans JavaScript. Un seul petit script facultatif ouvre les points repliés à l'impression ; la page porte une CSP `default-src 'none'` avec les empreintes exactes du script et des styles.
 - `--author "Jane Doe, web designer"` ajoute « Prepared by … » dans l'en-tête. Pied de page discret : « Made with Constat », lien vers le dépôt.
 - `<meta name="robots" content="noindex">` : le rapport d'un client n'a pas à sortir dans Google.
@@ -188,5 +188,5 @@ L'atout de Constat : un beau rapport qu'on envoie à un client. `--format html -
 ## 12. Site en anglais
 
 - `/en/` (accueil et rapport) et `/en/how-it-works` ; `/` et `/methode` restent en français. `hreflang` dans les deux sens, lien de langue visible, plan du site à jour.
-- Les vues lisent leurs textes dans `web/js/textes.js` selon `<html lang>`. En français, rien ne change à l'écran.
+- Les vues lisent leurs textes dans `web/js/texts.js` selon `<html lang>`. En français, rien ne change à l'écran.
 - `/api/audit?url=…&lang=en` : `lang` vaut `fr` (défaut) ou `en`, sinon `400 bad_url`. La clé de cache contient la langue. `web/data/example.en.json` : le même commerce fictif, rapport en anglais.

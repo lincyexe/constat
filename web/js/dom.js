@@ -1,5 +1,5 @@
 // Petites aides pour fabriquer la page sans jamais utiliser innerHTML.
-import { TEXTES, normalizeLang } from './textes.js';
+import { TEXTS, normalizeLang } from './texts.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -23,7 +23,7 @@ export function currentLang() {
 }
 
 export function texts() {
-  return TEXTES[lang];
+  return TEXTS[lang];
 }
 
 // el('p', { class: 'verdict' }, 'Bonjour', autreElement)

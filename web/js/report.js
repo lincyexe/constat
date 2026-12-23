@@ -1,9 +1,9 @@
 // Assemble le rapport : résultat, priorités, croquis, thèmes, détail en deux colonnes.
 // Sert à la page du site et au rapport HTML autonome (lib/html-report.js).
-import { sketch } from './croquis.js';
+import { sketch } from './sketch.js';
 import { checkbox, el, stroke, svg, texts } from './dom.js';
 import { formatBytes, formatDate, formatSeconds } from './format.js';
-import { shortPoint, problemPoint } from './point.js';
+import { shortPoint, problemPoint } from './finding.js';
 
 // options.actions : fabrique la barre de boutons (absente du rapport autonome).
 // options.siteUrl : adresse du site de Constat, pour des liens valables hors du site.

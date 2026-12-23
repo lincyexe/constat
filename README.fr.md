@@ -6,7 +6,7 @@
 
 Vous tapez une adresse [sur le site](https://constat-web.pages.dev) ou dans un terminal. Vous recevez une note sur 100, les 3 choses à corriger d'abord, puis le détail de 28 points : ce qui a été mesuré, pourquoi c'est important, comment le corriger, en combien de temps et par qui. Le rapport s'enregistre en PDF.
 
-![Rapport d'un commerce fictif](docs/images/rapport.png)
+![Rapport d'un commerce fictif](docs/images/report.fr.png)
 
 *Le commerce montré ici est inventé.*
 

@@ -7,9 +7,9 @@ import { RULES_BY_ID } from "../lib/rules/index.js";
 import { hasFrenchPhone } from "../lib/phone.js";
 import { fetchReport } from "../web/js/api.js";
 import { renderWith } from "../web/js/dom.js";
-import { errorView } from "../web/js/erreur.js";
+import { errorView } from "../web/js/error.js";
 import { formatDate } from "../web/js/format.js";
-import { reportView } from "../web/js/rapport.js";
+import { reportView } from "../web/js/report.js";
 import { makeGoodFacts } from "./fixtures/facts.js";
 
 describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () => {

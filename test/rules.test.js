@@ -14,44 +14,44 @@ import {
   DESCRIPTION_MIN,
   TITLE_MAX,
   TITLE_MIN,
-} from "../lib/rules/google.js";
+} from "../lib/rules/search.js";
 import { getAdvice, getTexts, renderDetail } from "../lib/i18n/index.js";
 import { makeGoodFacts } from "./fixtures/facts.js";
 
 const EXPECTED_RULES = [
-  ["https", "securite", 3],
-  ["https-redirect", "securite", 2],
-  ["mixed-content", "securite", 2],
-  ["hsts", "securite", 1],
-  ["nosniff", "securite", 1],
-  ["frame-protection", "securite", 1],
+  ["https", "security", 3],
+  ["https-redirect", "security", 2],
+  ["mixed-content", "security", 2],
+  ["hsts", "security", 1],
+  ["nosniff", "security", 1],
+  ["frame-protection", "security", 1],
   ["viewport", "mobile", 3],
   ["page-weight", "mobile", 2],
   ["heavy-images", "mobile", 2],
   ["response-time", "mobile", 2],
   ["compression", "mobile", 1],
   ["image-dimensions", "mobile", 1],
-  ["indexable", "google", 3],
-  ["title", "google", 3],
-  ["description", "google", 2],
-  ["h1", "google", 1],
-  ["social-preview", "google", 1],
-  ["sitemap", "google", 1],
-  ["lang", "accessibilite", 1],
-  ["image-alt", "accessibilite", 2],
-  ["headings", "accessibilite", 1],
-  ["link-names", "accessibilite", 2],
-  ["field-labels", "accessibilite", 2],
-  ["legal", "confiance", 3],
-  ["contact", "confiance", 2],
-  ["privacy", "confiance", 2],
-  ["trackers", "confiance", 2],
-  ["favicon", "confiance", 1],
+  ["indexable", "search", 3],
+  ["title", "search", 3],
+  ["description", "search", 2],
+  ["h1", "search", 1],
+  ["social-preview", "search", 1],
+  ["sitemap", "search", 1],
+  ["lang", "accessibility", 1],
+  ["image-alt", "accessibility", 2],
+  ["headings", "accessibility", 1],
+  ["link-names", "accessibility", 2],
+  ["field-labels", "accessibility", 2],
+  ["legal", "trust", 3],
+  ["contact", "trust", 2],
+  ["privacy", "trust", 2],
+  ["trackers", "trust", 2],
+  ["favicon", "trust", 1],
 ];
 
 const ALL_STATUSES = ["ok", "improve", "problem", "unknown"];
-const VALID_EFFORTS = new Set(["rapide", "moyen", "long"]);
-const VALID_WHO = new Set(["vous", "prestataire"]);
+const VALID_EFFORTS = new Set(["quick", "medium", "long"]);
+const VALID_WHO = new Set(["owner", "developer"]);
 
 // Une règle rend une clé de texte : on la traduit en français pour lire ce que verra l'utilisateur.
 function evalRule(id, overrides) {

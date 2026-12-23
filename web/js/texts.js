@@ -43,13 +43,13 @@ export function pluralLocale(count, one, many, lang = 'fr') {
   return `${count} ${isPlural ? many : one}`;
 }
 
-export const TEXTES = {
+export const TEXTS = {
   fr: {
     lang: 'fr',
     homePath: '/',
     methodPath: '/methode',
     exampleQuery: '?exemple',
-    exampleDataPath: '/data/exemple.json',
+    exampleDataPath: '/data/example.fr.json',
     status: {
       problem: { label: 'À corriger', mark: 'croix' },
       improve: { label: 'À améliorer', mark: 'barre' },
@@ -57,13 +57,13 @@ export const TEXTES = {
       ok: { label: 'Bon', mark: 'coche' },
     },
     effort: {
-      rapide: "Moins d'une heure",
-      moyen: 'Une demi-journée',
+      quick: "Moins d'une heure",
+      medium: 'Une demi-journée',
       long: "Plus d'une demi-journée",
     },
     who: {
-      vous: 'Vous-même',
-      prestataire: 'La personne qui gère votre site',
+      owner: 'Vous-même',
+      developer: 'La personne qui gère votre site',
     },
     report: {
       demoTitle: "Rapport d'exemple.",
@@ -222,13 +222,13 @@ export const TEXTES = {
       ok: { label: 'Good', mark: 'coche' },
     },
     effort: {
-      rapide: 'Under an hour',
-      moyen: 'Half a day',
+      quick: 'Under an hour',
+      medium: 'Half a day',
       long: 'More than half a day',
     },
     who: {
-      vous: 'You',
-      prestataire: 'Whoever manages your site',
+      owner: 'You',
+      developer: 'Whoever manages your site',
     },
     report: {
       demoTitle: 'Example report.',

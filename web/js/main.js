@@ -7,10 +7,10 @@
 import { texts } from './dom.js';
 import { actionBar } from './actions.js';
 import { fetchExample, fetchReport } from './api.js';
-import { errorView } from './erreur.js';
+import { errorView } from './error.js';
 import { shortAddress } from './format.js';
-import { reportView } from './rapport.js';
-import { waitView } from './attente.js';
+import { reportView } from './report.js';
+import { waitView } from './wait.js';
 
 const result = document.querySelector('#resultat');
 const announcer = document.querySelector('#annonce');

@@ -1,6 +1,6 @@
 // Mise en forme des adresses, des nombres et des dates, dans la langue de la page.
 import { currentLang } from './dom.js';
-import { formatBytesLocale, formatDateLocale, formatSecondsLocale } from './textes.js';
+import { formatBytesLocale, formatDateLocale, formatSecondsLocale } from './texts.js';
 
 // Pour les titres : sans https://, et coupée si elle est interminable.
 export function shortAddress(address) {

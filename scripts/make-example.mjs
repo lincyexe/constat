@@ -144,7 +144,7 @@ export function formatExampleJson(lang = "fr") {
 const currentFile = fileURLToPath(import.meta.url);
 if (process.argv[1] && resolve(process.argv[1]) === currentFile) {
   const rootDir = resolve(dirname(currentFile), "..");
-  for (const [lang, name] of [["fr", "exemple.json"], ["en", "example.en.json"]]) {
+  for (const [lang, name] of [["fr", "example.fr.json"], ["en", "example.en.json"]]) {
     const outPath = resolve(rootDir, "web/data", name);
     writeFileSync(outPath, formatExampleJson(lang), "utf8");
     console.log(`Exemple généré : ${outPath}`);

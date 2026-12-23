@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { STROKES, renderHtml } from "../lib/html-report.js";
 import { nodeDocument } from "../lib/html-report/document.js";
 import { generateExampleReport } from "../scripts/make-example.mjs";
-import { TEXTES } from "../web/js/textes.js";
+import { TEXTS } from "../web/js/texts.js";
 
 const web = (path) => fs.readFileSync(new URL(`../web/${path}`, import.meta.url), "utf8");
 const hash = (text) => `'sha256-${createHash("sha256").update(text).digest("base64")}'`;
@@ -85,7 +85,7 @@ test("Le site a les mêmes textes dans les deux langues", () => {
   const keys = (value, prefix = "") => typeof value === "object"
     ? Object.entries(value).flatMap(([key, item]) => keys(item, `${prefix}.${key}`))
     : [prefix];
-  assert.deepEqual(keys(TEXTES.en), keys(TEXTES.fr));
+  assert.deepEqual(keys(TEXTS.en), keys(TEXTS.fr));
 });
 
 test("L'extrait de la page d'accueil correspond au rapport d'exemple, dans chaque langue", () => {

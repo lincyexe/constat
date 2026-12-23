@@ -33,8 +33,8 @@ after(() => {
 
 function finding(overrides = {}) {
   return {
-    id: "title", category: "google", weight: 5, status: "problem", title: "A title", detail: "A detail",
-    evidence: [], why: "Because", fix: "Do this", effort: "rapide", who: "vous", ...overrides,
+    id: "title", category: "search", weight: 5, status: "problem", title: "A title", detail: "A detail",
+    evidence: [], why: "Because", fix: "Do this", effort: "quick", who: "owner", ...overrides,
   };
 }
 
@@ -45,7 +45,7 @@ function fakeReport(overrides = {}) {
   return {
     version: 1, lang: "en", url: "https://shop.example/", host: "shop.example", analyzedAt: "2026-03-15T09:30:00Z",
     demo: false, score: 64, verdict: "Good basics.", capped: null, counts,
-    categories: [{ id: "google", label: "Search", score: 64, counts }], facts: {}, ...overrides, findings,
+    categories: [{ id: "search", label: "Search", score: 64, counts }], facts: {}, ...overrides, findings,
   };
 }
 
