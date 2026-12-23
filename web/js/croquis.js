@@ -1,38 +1,39 @@
 // Le croquis : une page web dessinée au trait, avec le numéro de chaque point
 // à l'endroit où il se situe. C'est un schéma, pas une image du vrai site.
-import { el, svg } from './dom.js';
+import { el, svg, texts } from './dom.js';
 
 const NUMBER_SIZE = 25;
 const NUMBERS_PER_ROW = 3;
 
 // Pour chaque zone : les règles concernées, l'endroit visé, et le côté où écrire les numéros.
 const ZONES = [
-  { name: "l'onglet", rules: ['title', 'favicon'], target: [116, 25], side: 'left' },
-  { name: "la barre d'adresse", rules: ['https', 'https-redirect', 'mixed-content', 'hsts', 'nosniff', 'frame-protection'], target: [338, 52], side: 'right' },
-  { name: 'les titres de la page', rules: ['h1', 'headings', 'lang'], target: [122, 92], side: 'left' },
-  { name: 'la vitesse', rules: ['page-weight', 'response-time', 'compression'], target: [380, 118], side: 'right' },
-  { name: 'les images', rules: ['heavy-images', 'image-alt', 'image-dimensions'], target: [122, 160], side: 'left' },
-  { name: 'les liens et formulaires', rules: ['link-names', 'field-labels'], target: [332, 181], side: 'right' },
-  { name: 'le téléphone', rules: ['viewport'], target: [386, 262], side: 'right' },
-  { name: 'le bas de page', rules: ['legal', 'privacy', 'contact', 'trackers'], target: [122, 240], side: 'left' },
-  { name: 'le résultat Google', rules: ['description', 'indexable', 'social-preview', 'sitemap'], target: [122, 318], side: 'left' },
+  { name: 'tab', rules: ['title', 'favicon'], target: [116, 25], side: 'left' },
+  { name: 'address', rules: ['https', 'https-redirect', 'mixed-content', 'hsts', 'nosniff', 'frame-protection'], target: [338, 52], side: 'right' },
+  { name: 'headings', rules: ['h1', 'headings', 'lang'], target: [122, 92], side: 'left' },
+  { name: 'speed', rules: ['page-weight', 'response-time', 'compression'], target: [380, 118], side: 'right' },
+  { name: 'images', rules: ['heavy-images', 'image-alt', 'image-dimensions'], target: [122, 160], side: 'left' },
+  { name: 'controls', rules: ['link-names', 'field-labels'], target: [332, 181], side: 'right' },
+  { name: 'phone', rules: ['viewport'], target: [386, 262], side: 'right' },
+  { name: 'footer', rules: ['legal', 'privacy', 'contact', 'trackers'], target: [122, 240], side: 'left' },
+  { name: 'google', rules: ['description', 'indexable', 'social-preview', 'sitemap'], target: [122, 318], side: 'left' },
 ];
 
 export function sketch(findings) {
+  const t = texts().sketch;
   const marked = ZONES
     .map((zone) => ({ ...zone, numbers: findings.filter((f) => zone.rules.includes(f.id)).map((f) => f.number) }))
     .filter((zone) => zone.numbers.length > 0);
 
-  const description = marked.map((zone) => `${zone.name} : ${zone.numbers.join(', ')}`).join(' ; ');
+  const description = marked.map((zone) => t.zoneFormat(t.zones[zone.name], zone.numbers)).join(t.zoneJoin);
   const drawing = svg('svg', {
     viewBox: '0 0 480 350', role: 'img',
-    'aria-label': `Croquis d'une page web avec les numéros des points. ${description}.`,
+    'aria-label': t.ariaLabel(description),
   }, page(), googleResult(), stopwatch(), phone(), ...marked.map(callout));
 
   return el('figure', { class: 'croquis' },
-    el('h2', {}, 'Où ça coince'),
+    el('h2', {}, t.title),
     drawing,
-    el('figcaption', { class: 'discret' }, 'Croquis de principe. Les numéros renvoient aux points détaillés plus bas.'));
+    el('figcaption', { class: 'discret' }, t.caption));
 }
 
 // --- Le dessin -------------------------------------------------------------
@@ -76,7 +77,7 @@ function phone() {
 
 function googleResult() {
   return svg('g', { class: 'encre' },
-    svg('text', { x: 126, y: 294, class: 'legende' }, 'Dans Google'),
+    svg('text', { x: 126, y: 294, class: 'legende' }, texts().sketch.googleLabel),
     line(126, 307, 238, 306, 'epais'),
     line(126, 319, 290, 320),
     line(126, 330, 262, 330));

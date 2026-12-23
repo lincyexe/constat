@@ -2,7 +2,10 @@
 //   /                    l'accueil (déjà dans index.html)
 //   /?site=exemple.fr    lance l'analyse
 //   /?exemple            montre le rapport d'exemple
+// En anglais : /en/, /en/?site=example.com, /en/?example
 // Chaque écran a sa propre adresse : le bouton Précédent marche sans code en plus.
+import { texts } from './dom.js';
+import { actionBar } from './actions.js';
 import { fetchExample, fetchReport } from './api.js';
 import { errorView } from './erreur.js';
 import { shortAddress } from './format.js';
@@ -13,9 +16,10 @@ const result = document.querySelector('#resultat');
 const announcer = document.querySelector('#annonce');
 const params = new URLSearchParams(location.search);
 const site = params.get('site')?.trim();
+const { main: t, homePath } = texts();
 
 if (site) run(shortAddress(site), (signal) => fetchReport(site, signal));
-else if (params.has('exemple')) run('exemple', fetchExample);
+else if (params.has('exemple') || params.has('example')) run(t.exampleName, fetchExample);
 
 async function run(name, getReport) {
   document.querySelector('#accueil').remove();
@@ -25,17 +29,17 @@ async function run(name, getReport) {
     goHome();
   });
 
-  document.title = `Analyse de ${name} · Constat`;
-  if (site) show(wait.node, `Analyse de ${name} en cours.`);
+  document.title = t.waitTitle(name);
+  if (site) show(wait.node, t.waitAnnounce(name));
 
   try {
     const report = await getReport(controller.signal);
-    document.title = `Constat de ${report.host}`;
-    show(reportView(report), scoreSentence(report));
+    document.title = t.reportTitle(report.host);
+    show(reportView(report, { actions: actionBar }), scoreSentence(report));
   } catch (error) {
     if (error.name === 'AbortError') return;
     if (!error.code) console.error(error);
-    document.title = 'Analyse impossible · Constat';
+    document.title = t.errorTitle;
     show(errorView(error, site), error.message);
   } finally {
     wait.stop();
@@ -51,11 +55,11 @@ function show(view, message) {
 }
 
 function scoreSentence(report) {
-  return report.score === null ? 'Rapport prêt, sans note.' : `Rapport prêt. Note : ${report.score} sur 100.`;
+  return report.score === null ? t.readyNoScore : t.readyScore(report.score);
 }
 
 function goHome() {
-  const cameFromHome = document.referrer === `${location.origin}/`;
+  const cameFromHome = document.referrer === location.origin + homePath;
   if (cameFromHome) history.back();
-  else location.replace('/');
+  else location.replace(homePath);
 }

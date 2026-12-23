@@ -111,8 +111,30 @@ export const EXAMPLE_FACTS = {
   sitemap: null,
 };
 
+// Le même commerce fictif, en version anglaise. Ses mentions légales sont présentes : hors de
+// France et d'Allemagne, leur absence pèserait moins et l'exemple parlerait moins aux lecteurs.
+const ENGLISH_NAMES = [
+  ["boulangerie-exemple.example", "corner-bakery.example"],
+  ["vitrine-pains", "shop-window"],
+  ["tartes-fraises", "strawberry-tarts"],
+  ["equipe", "our-team"],
+  ["themes/boulangerie", "themes/bakery"],
+];
+
+export const EXAMPLE_FACTS_EN = {
+  ...JSON.parse(ENGLISH_NAMES.reduce((text, [from, to]) => text.replaceAll(from, to), JSON.stringify(EXAMPLE_FACTS))),
+};
+Object.assign(EXAMPLE_FACTS_EN.html, {
+  lang: "en",
+  title: "Corner Bakery | Sourdough bread, pastries and birthday cakes baked every morning in Portland",
+  h1: ["Corner Bakery, naturally leavened bread in Portland"],
+  og: { title: "Corner Bakery", description: "Sourdough bread, butter pastries and homemade cakes.", image: null },
+  contactLink: { text: "Contact us", href: "/contact/" },
+  legalLink: { text: "Terms", href: "/terms/" },
+});
+
 export function generateExampleReport(lang = "fr") {
-  return buildReport(EXAMPLE_FACTS, { demo: true, lang });
+  return buildReport(lang === "en" ? EXAMPLE_FACTS_EN : EXAMPLE_FACTS, { demo: true, lang });
 }
 
 export function formatExampleJson(lang = "fr") {

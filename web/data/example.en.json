@@ -1,17 +1,17 @@
 {
   "version": 1,
   "lang": "en",
-  "url": "https://boulangerie-exemple.example/",
-  "host": "boulangerie-exemple.example",
+  "url": "https://corner-bakery.example/",
+  "host": "corner-bakery.example",
   "analyzedAt": "2026-03-15T09:30:00.000Z",
   "demo": true,
-  "score": 64,
-  "verdict": "Your site has a solid foundation, with 5 important issues worth fixing soon, starting with \"No legal notice link found on the home page\".",
+  "score": 70,
+  "verdict": "Your site has a solid foundation, with 4 important issues worth fixing soon, starting with \"Oversized images slow down the home page\".",
   "capped": null,
   "counts": {
-    "ok": 14,
+    "ok": 15,
     "improve": 7,
-    "problem": 5,
+    "problem": 4,
     "unknown": 2
   },
   "categories": [
@@ -62,29 +62,16 @@
     {
       "id": "confiance",
       "label": "Trust",
-      "score": 40,
+      "score": 70,
       "counts": {
-        "ok": 2,
+        "ok": 3,
         "improve": 1,
-        "problem": 2,
+        "problem": 1,
         "unknown": 0
       }
     }
   ],
   "findings": [
-    {
-      "id": "legal",
-      "category": "confiance",
-      "weight": 3,
-      "status": "problem",
-      "title": "No legal notice link found on the home page",
-      "detail": "We didn't find a link to a legal notice or terms page on the home page.",
-      "evidence": [],
-      "why": "Visitors want to know who runs a website before reaching out or buying. Putting a clear legal notice, imprint, or terms link in the footer builds immediate trust.",
-      "fix": "Create a Terms or Legal Notice page (owner details, address, and contact info; called Impressum in Germany/Austria or Mentions légales in France) and link to it in the footer: <a href=\"/terms\">Terms</a> or <a href=\"/legal\">Legal Notice</a>.",
-      "effort": "rapide",
-      "who": "vous"
-    },
     {
       "id": "heavy-images",
       "category": "mobile",
@@ -93,11 +80,11 @@
       "title": "Oversized images slow down the home page",
       "detail": "2 images exceed 1 MB (the largest is 1.4 MB) out of 4 measured images.",
       "evidence": [
-        "https://boulangerie-exemple.example/wp-content/uploads/vitrine-pains.jpg (1.4 MB)",
-        "https://boulangerie-exemple.example/wp-content/uploads/tartes-fraises.jpg (1.1 MB)"
+        "https://corner-bakery.example/wp-content/uploads/shop-window.jpg (1.4 MB)",
+        "https://corner-bakery.example/wp-content/uploads/strawberry-tarts.jpg (1.1 MB)"
       ],
       "why": "Photos uploaded straight from a phone or camera often weigh several megabytes each and keep visitors waiting before the page finishes appearing.",
-      "fix": "Resize photos to about 1,600 px wide, aim for under 300 KB, and export them as WebP or AVIF (modern, smaller image formats). Add loading=\"lazy\" on images further down the page.",
+      "fix": "Resize photos to about 1,600 px wide, aim for under 300 KB, and export them as WebP or AVIF (modern, smaller image formats). Add `loading=\"lazy\"` on images further down the page.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -110,7 +97,7 @@
       "detail": "No meta description tag was found on the home page.",
       "evidence": [],
       "why": "Search engines often show those one or two lines under your title to explain what you do, where you are, or why someone should click.",
-      "fix": "Add a plain 70-to-170-character summary inside <head> using <meta name=\"description\" content=\"Fresh sourdough bread, croissants, and coffee baked daily in downtown Austin.\">.",
+      "fix": "Add a plain 70-to-170-character summary inside `<head>` using `<meta name=\"description\" content=\"Fresh sourdough bread, croissants, and coffee baked daily in downtown Austin.\">`.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -123,7 +110,7 @@
       "detail": "5 of 9 images are missing alt text (alt attribute).",
       "evidence": [],
       "why": "Alt text (a short hidden description) is read aloud by screen readers, appears if an image fails to load, and helps search engines understand what the photo shows.",
-      "fix": "Add a concise alt attribute to every meaningful image, like <img src=\"loaf.jpg\" alt=\"Fresh country sourdough loaf\">, and use an empty alt=\"\" only for purely decorative graphics.",
+      "fix": "Add a concise alt attribute to every meaningful image, like `<img src=\"loaf.jpg\" alt=\"Fresh country sourdough loaf\">`, and use an empty `alt=\"\"` only for purely decorative graphics.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -136,7 +123,7 @@
       "detail": "We didn't find a link to a privacy policy on the home page.",
       "evidence": [],
       "why": "People like to know what happens to their email address, phone number, or cookies (small files stored by the browser) when they visit your site or fill out a form.",
-      "fix": "Publish a plain-language Privacy Policy page explaining what data you collect, why, and how to request deletion, then link to it in your footer: <a href=\"/privacy\">Privacy Policy</a>.",
+      "fix": "Publish a plain-language Privacy Policy page explaining what data you collect, why, and how to request deletion, then link to it in your footer: `<a href=\"/privacy\">Privacy Policy</a>`.",
       "effort": "moyen",
       "who": "vous"
     },
@@ -146,12 +133,12 @@
       "weight": 3,
       "status": "improve",
       "title": "Your page title could be tightened up",
-      "detail": "The title is 90 characters long, which is a bit long (recommended: 15 to 65 characters).",
+      "detail": "The title is 92 characters long, which is a bit long (recommended: 15 to 65 characters).",
       "evidence": [
-        "Boulangerie Exemple — Pains au levain, viennoiseries et pâtisseries artisanales à Mulhouse"
+        "Corner Bakery | Sourdough bread, pastries and birthday cakes baked every morning in Portland"
       ],
       "why": "The page title is the headline shown in search results and browser tabs. A clear title with your name and what you offer helps people know they are in the right place.",
-      "fix": "Place one clear <title> tag of 15 to 65 characters inside <head>, for example: <title>Oak Bakery — Sourdough Bread & Pastries in Austin</title>.",
+      "fix": "Place one clear `<title>` tag of 15 to 65 characters inside `<head>`, for example: `<title>Oak Bakery: Sourdough Bread & Pastries in Austin</title>`.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -163,14 +150,14 @@
       "title": "The home page is a bit heavy to download",
       "detail": "Measured total weight: 3.2 MB (recommended: 1.5 MB or less), across 14 of 16 resources measured.",
       "evidence": [
-        "https://boulangerie-exemple.example/wp-content/uploads/vitrine-pains.jpg (1.4 MB)",
-        "https://boulangerie-exemple.example/wp-content/uploads/tartes-fraises.jpg (1.1 MB)",
-        "https://boulangerie-exemple.example/wp-content/uploads/croissants.jpg (288 KB)",
-        "https://boulangerie-exemple.example/wp-content/uploads/equipe.jpg (181 KB)",
-        "https://boulangerie-exemple.example/wp-content/themes/boulangerie/app.js (138 KB)"
+        "https://corner-bakery.example/wp-content/uploads/shop-window.jpg (1.4 MB)",
+        "https://corner-bakery.example/wp-content/uploads/strawberry-tarts.jpg (1.1 MB)",
+        "https://corner-bakery.example/wp-content/uploads/croissants.jpg (288 KB)",
+        "https://corner-bakery.example/wp-content/uploads/our-team.jpg (181 KB)",
+        "https://corner-bakery.example/wp-content/themes/bakery/app.js (138 KB)"
       ],
       "why": "A heavier page takes longer to open on mobile data or slower connections, which can make impatient visitors leave before seeing your content.",
-      "fix": "Aim to keep the home page under 1.5 MB: compress the largest images, remove unused scripts (JavaScript code files), and add loading=\"lazy\" to images below the first screen.",
+      "fix": "Aim to keep the home page under 1.5 MB: compress the largest images, remove unused scripts (JavaScript code files), and add `loading=\"lazy\"` to images below the first screen.",
       "effort": "moyen",
       "who": "prestataire"
     },
@@ -196,7 +183,7 @@
       "detail": "2 of 24 links and buttons have no readable name.",
       "evidence": [],
       "why": "An icon-only button or link (like a menu icon or social logo) with no text label is announced as empty by screen readers, leaving visitors guessing what it does.",
-      "fix": "Add visible text or an aria-label attribute (a text name read aloud by assistive tools) to icon-only controls, for example: <button aria-label=\"Open menu\">...</button>.",
+      "fix": "Add visible text or an `aria-label` attribute (a text name read aloud by assistive tools) to icon-only controls, for example: `<button aria-label=\"Open menu\">...</button>`.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -224,7 +211,7 @@
       "detail": "No HSTS security header was found.",
       "evidence": [],
       "why": "Without HSTS (Strict-Transport-Security, a rule that tells browsers to always use HTTPS), the first visit on a public Wi-Fi network can briefly go over unencrypted HTTP before redirecting.",
-      "fix": "Once HTTPS works across your whole site, add the HTTP response header Strict-Transport-Security: max-age=31536000; includeSubDomains (tells browsers to remember HTTPS for one year).",
+      "fix": "Once HTTPS works across your whole site, add the HTTP response header `Strict-Transport-Security: max-age=31536000; includeSubDomains` (tells browsers to remember HTTPS for one year).",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -237,7 +224,7 @@
       "detail": "Incomplete sharing preview (Open Graph): missing the image.",
       "evidence": [],
       "why": "When someone shares your link in a text message, Slack, or social app, a preview card with a title, short summary, and image makes the link look clean and inviting.",
-      "fix": "Add Open Graph tags (metadata read by chat and social apps) inside <head>: <meta property=\"og:title\" content=\"...\">, <meta property=\"og:description\" content=\"...\">, and <meta property=\"og:image\" content=\"https://yoursite.com/share.jpg\">.",
+      "fix": "Add Open Graph tags (metadata read by chat and social apps) inside `<head>`: `<meta property=\"og:title\" content=\"...\">`, `<meta property=\"og:description\" content=\"...\">`, and `<meta property=\"og:image\" content=\"https://yoursite.com/share.jpg\">`.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -250,7 +237,7 @@
       "detail": "Could not check whether the site blocks embedding in external frames.",
       "evidence": [],
       "why": "Without frame protection, a malicious site can load your page inside a hidden iframe (an embedded window) to trick visitors into clicking buttons they cannot see.",
-      "fix": "Send the HTTP response header Content-Security-Policy: frame-ancestors 'self' (or X-Frame-Options: SAMEORIGIN) so only your own site can embed your pages.",
+      "fix": "Send the HTTP response header `Content-Security-Policy: frame-ancestors 'self'` (or `X-Frame-Options: SAMEORIGIN`) so only your own site can embed your pages.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -263,7 +250,7 @@
       "detail": "Could not verify the sitemap file.",
       "evidence": [],
       "why": "A sitemap (an XML list of your site's URLs) helps search engines discover your important pages and notice updates sooner.",
-      "fix": "Generate a /sitemap.xml file in your CMS or build tool and declare it in /robots.txt by adding: Sitemap: https://yoursite.com/sitemap.xml.",
+      "fix": "Generate a `/sitemap.xml` file in your CMS or build tool and declare it in `/robots.txt` by adding: `Sitemap: https://yoursite.com/sitemap.xml`.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -289,7 +276,7 @@
       "detail": "A valid viewport tag (mobile scaling setting) was found.",
       "evidence": [],
       "why": "Many visitors open your site on a phone while on the go. Without a viewport setting (a tag that matches the page width to the phone screen), the page shrinks down and forces constant pinching and zooming.",
-      "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> inside <head>, and avoid user-scalable=no or maximum-scale=1 so visitors can still zoom in.",
+      "fix": "Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` inside `<head>`, and avoid `user-scalable=no` or `maximum-scale=1` so visitors can still zoom in.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -302,9 +289,24 @@
       "detail": "No indexing block (noindex or robots.txt) was found.",
       "evidence": [],
       "why": "A forgotten block left over from a staging site can keep your pages out of search results, even when someone searches for your exact name.",
-      "fix": "Remove <meta name=\"robots\" content=\"noindex\"> (the tag that hides a page from search engines) or the X-Robots-Tag: noindex header, and make sure /robots.txt (the file with crawler rules) does not contain Disallow: / for User-agent: *.",
+      "fix": "Remove `<meta name=\"robots\" content=\"noindex\">` (the tag that hides a page from search engines) or the `X-Robots-Tag: noindex` header, and make sure `/robots.txt` (the file with crawler rules) does not contain `Disallow: /` for `User-agent: *`.",
       "effort": "rapide",
       "who": "prestataire"
+    },
+    {
+      "id": "legal",
+      "category": "confiance",
+      "weight": 3,
+      "status": "ok",
+      "title": "A legal or terms link was found on the page",
+      "detail": "A link to a legal notice or terms page was found on the home page.",
+      "evidence": [
+        "Terms (/terms/)"
+      ],
+      "why": "Visitors want to know who runs a website before reaching out or buying. Putting a clear legal notice, imprint, or terms link in the footer builds immediate trust.",
+      "fix": "Create a Terms or Legal Notice page (owner details, address, and contact info; called Impressum in Germany/Austria or Mentions légales in France) and link to it in the footer: `<a href=\"/terms\">Terms</a>` or `<a href=\"/legal\">Legal Notice</a>`.",
+      "effort": "rapide",
+      "who": "vous"
     },
     {
       "id": "https-redirect",
@@ -315,7 +317,7 @@
       "detail": "Visiting http:// automatically redirects to https://.",
       "evidence": [],
       "why": "When someone types your domain name or follows an old http:// link (an unencrypted address), they can land on the unprotected version and see a browser warning.",
-      "fix": "Turn on automatic HTTPS redirection at your host, or add a 301 redirect (permanent redirect) on port 80, for example in Nginx: return 301 https://$host$request_uri;.",
+      "fix": "Turn on automatic HTTPS redirection at your host, or add a 301 redirect (permanent redirect) on port 80, for example in Nginx: `return 301 https://$host$request_uri;`.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -328,7 +330,7 @@
       "detail": "No resources loaded over insecure HTTP were found.",
       "evidence": [],
       "why": "Even when your page uses HTTPS (an encrypted connection), a single image, font, or script loaded over plain http:// can trigger a browser warning or get blocked.",
-      "fix": "Update every http:// asset URL in your HTML and CSS to https://, or serve the Content-Security-Policy: upgrade-insecure-requests HTTP header (a server rule telling browsers to switch http:// links to https://).",
+      "fix": "Update every http:// asset URL in your HTML and CSS to https://, or serve the `Content-Security-Policy: upgrade-insecure-requests` HTTP header (a server rule telling browsers to switch http:// links to https://).",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -341,7 +343,7 @@
       "detail": "All 3 form fields found have clear labels.",
       "evidence": [],
       "why": "Properly linked labels (such as Name, Email, or Message) stay visible while typing and tell screen readers and mobile browsers what each input expects.",
-      "fix": "Connect a visible <label> to every input (do not rely on placeholder text alone), for example: <label for=\"email\">Email</label><input id=\"email\" type=\"email\">.",
+      "fix": "Connect a visible `<label>` to every input (do not rely on placeholder text alone), for example: `<label for=\"email\">Email</label><input id=\"email\" type=\"email\">`.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -353,10 +355,10 @@
       "title": "Contact details are easy to find",
       "detail": "Found on the home page: a phone number, a contact form and a contact link.",
       "evidence": [
-        "Nous contacter (/contact/)"
+        "Contact us (/contact/)"
       ],
       "why": "When someone wants to ask a question, book, or report an issue, finding a phone number, email, or contact page in seconds makes your site feel real and dependable.",
-      "fix": "Add a visible contact link, clickable phone number, or email in your header or footer, for example: <a href=\"/contact\">Contact us</a> or <a href=\"tel:+15551234567\">+1 555-123-4567</a>.",
+      "fix": "Add a visible contact link, clickable phone number, or email in your header or footer, for example: `<a href=\"/contact\">Contact us</a>` or `<a href=\"tel:+15551234567\">+1 555-123-4567</a>`.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -369,7 +371,7 @@
       "detail": "The X-Content-Type-Options (nosniff) security header is set.",
       "evidence": [],
       "why": "Without this guard, a browser might guess a file's type on its own and treat an uploaded image or text file as runnable code.",
-      "fix": "Add the HTTP response header X-Content-Type-Options: nosniff (stops browsers from guessing file types) in your server, CDN, or hosting headers configuration.",
+      "fix": "Add the HTTP response header `X-Content-Type-Options: nosniff` (stops browsers from guessing file types) in your server, CDN, or hosting headers configuration.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -382,7 +384,7 @@
       "detail": "Server compression (gzip or Brotli) is enabled.",
       "evidence": [],
       "why": "Compressing HTML, CSS, and JavaScript (like zipping files before sending) cuts download size and makes the page open faster on phones.",
-      "fix": "Enable Brotli or gzip (automatic HTTP text compression) in your server or CDN settings, for example gzip on; in Nginx, so responses include a Content-Encoding header.",
+      "fix": "Enable Brotli or gzip (automatic HTTP text compression) in your server or CDN settings, for example `gzip on;` in Nginx, so responses include a `Content-Encoding` header.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -395,7 +397,7 @@
       "detail": "All 9 images declare their dimensions.",
       "evidence": [],
       "why": "When an image's width and height are missing, text and buttons can shift around as photos load, making visitors tap the wrong thing on a phone.",
-      "fix": "Add width and height attributes to every <img> tag, such as <img src=\"hero.webp\" alt=\"...\" width=\"1200\" height=\"800\">, and keep CSS max-width: 100%; height: auto; so it still scales on small screens.",
+      "fix": "Add width and height attributes to every `<img>` tag, such as `<img src=\"hero.webp\" alt=\"...\" width=\"1200\" height=\"800\">`, and keep CSS `max-width: 100%; height: auto;` so it still scales on small screens.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -407,10 +409,10 @@
       "title": "The home page has one clear main heading",
       "detail": "1 main heading (H1 tag) was found on the home page.",
       "evidence": [
-        "Boulangerie Exemple, pains au levain naturel à Mulhouse"
+        "Corner Bakery, naturally leavened bread in Portland"
       ],
       "why": "One clear main heading at the top of the page helps both visitors and search engines understand what your site is about at a glance.",
-      "fix": "Use a single <h1>Your Main Headline</h1> for the main title on the home page, and use <h2> or <h3> (subheadings) for the sections below it.",
+      "fix": "Use a single `<h1>Your Main Headline</h1>` for the main title on the home page, and use `<h2>` or `<h3>` (subheadings) for the sections below it.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -420,10 +422,10 @@
       "weight": 1,
       "status": "ok",
       "title": "The page language is clearly declared",
-      "detail": "Declared language: \"fr\".",
+      "detail": "Declared language: \"en\".",
       "evidence": [],
       "why": "Declaring the page language lets screen readers (software that reads pages aloud for blind or low-vision visitors) use the right pronunciation and keeps browsers from offering unnecessary translations.",
-      "fix": "Add a standard language code (BCP 47 format, like en or en-US) to your opening HTML tag: <html lang=\"en\">.",
+      "fix": "Add a standard language code (BCP 47 format, like `en` or `en-US`) to your opening HTML tag: `<html lang=\"en\">`.",
       "effort": "rapide",
       "who": "prestataire"
     },
@@ -436,7 +438,7 @@
       "detail": "6 properly ordered headings (levels 1 to 3) with no skipped levels.",
       "evidence": [],
       "why": "Ordered headings work like an outline, making the page easier to scan for everyone and helping keyboard and screen-reader users jump straight to the right section.",
-      "fix": "Nest headings in order without skipping levels (<h1>, then <h2>, then <h3>), and use CSS font-size instead of picking a heading tag just for its visual size.",
+      "fix": "Nest headings in order without skipping levels (`<h1>`, then `<h2>`, then `<h3>`), and use CSS `font-size` instead of picking a heading tag just for its visual size.",
       "effort": "rapide",
       "who": "vous"
     },
@@ -449,7 +451,7 @@
       "detail": "A site icon (favicon) was found.",
       "evidence": [],
       "why": "That small icon in browser tabs and bookmarks gives your site a polished look and helps visitors spot it when they have several tabs open.",
-      "fix": "Add a square icon file (PNG or SVG) to your site and link it inside <head>: <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">.",
+      "fix": "Add a square icon file (PNG or SVG) to your site and link it inside `<head>`: `<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">`.",
       "effort": "rapide",
       "who": "vous"
     }

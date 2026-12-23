@@ -17,6 +17,7 @@
 .rapport { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 .bandeau-demo { padding: 0.75rem 1rem; border: 1px solid var(--encre); background: var(--jaune-pale); }
 .rapport-tete { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 2rem; padding: 1.1rem clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--encre); }
+.rapport-tete p span { display: block; }
 .rapport-tete h1 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
 .resultat { display: grid; gap: 1.25rem 2.5rem; align-items: center; justify-items: start; padding: clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--encre); }
 .resultat p + p { margin-top: 0.5rem; }
@@ -50,7 +51,8 @@
 .themes li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 1rem; padding-block: 0.65rem; border-top: 1px solid var(--filet); }
 .themes li strong { font: 700 1.5rem/1 var(--titre); text-align: right; }
 .theme-nom { font-weight: 600; }
-.jauge { grid-column: 1 / -1; grid-row: 2; height: 0.7rem; border: 1.5px solid var(--encre); background: linear-gradient(var(--bleu) 0 0) no-repeat 0 / var(--note) 100%; }
+.jauge { grid-column: 1 / -1; grid-row: 2; height: 0.7rem; width: 100%; border: 1.5px solid var(--encre); }
+.jauge rect { fill: var(--bleu); }
 .themes .discret { grid-column: 1 / -1; }
 .mesures { border-top: 1px solid var(--encre); }
 .mesures dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--filet); }

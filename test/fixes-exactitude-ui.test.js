@@ -6,7 +6,10 @@ import { buildReport } from "../lib/report.js";
 import { RULES_BY_ID } from "../lib/rules/index.js";
 import { hasFrenchPhone } from "../lib/phone.js";
 import { fetchReport } from "../web/js/api.js";
+import { renderWith } from "../web/js/dom.js";
+import { errorView } from "../web/js/erreur.js";
 import { formatDate } from "../web/js/format.js";
+import { reportView } from "../web/js/rapport.js";
 import { makeGoodFacts } from "./fixtures/facts.js";
 
 describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () => {
@@ -282,44 +285,28 @@ describe("Correctifs exactitude et interface (défauts 5 à 12, 14 et 15)", () =
       append(...nodes) { this.children.push(...nodes); }
       addEventListener() {}
     }
-    const prevGlobals = {
-      Node: globalThis.Node,
-      window: globalThis.window,
-      location: globalThis.location,
-      document: globalThis.document,
-    };
-    globalThis.Node = FakeNode;
-    globalThis.window = { addEventListener() {}, print() {} };
-    globalThis.location = { origin: "https://constat-web.pages.dev" };
-    globalThis.document = {
+    const fakePage = {
       createElement: (t) => new FakeNode(t),
       createElementNS: (_ns, t) => new FakeNode(t),
-      createTextNode: (s) => { const n = new FakeNode("#text"); n.textContent = s; return n; },
-      querySelectorAll: () => [],
+      createTextNode: (text) => Object.assign(new FakeNode("#text"), { textContent: text }),
     };
-    try {
-      const { reportView } = await import("../web/js/rapport.js");
-      const { errorView } = await import("../web/js/erreur.js");
+        // buildReport({}) a url: "", redirects: null
+    const emptyReport = buildReport({});
+    emptyReport.findings[0].evidence = null;
+    assert.doesNotThrow(() => renderWith(fakePage, "fr", () => reportView(emptyReport)));
 
-      // buildReport({}) a url: "", redirects: null
-      const emptyReport = buildReport({});
-      emptyReport.findings[0].evidence = null;
-      assert.doesNotThrow(() => reportView(emptyReport));
-
-      // Une erreur serveur non JSON ne mentionne pas de connexion internet
-      const errNode = errorView({ code: "SERVER_ERROR", message: "Constat ne répond pas pour le moment." }, "shop.fr");
-      const allText = [];
-      const collectText = (n) => {
-        if (n.textContent) allText.push(n.textContent);
-        for (const c of n.children || []) collectText(c);
-      };
-      collectText(errNode);
-      const rendered = allText.join(" ");
-      assert.ok(rendered.includes("Constat ne répond pas pour le moment"));
-      assert.equal(rendered.toLowerCase().includes("connexion internet"), false);
-    } finally {
-      Object.assign(globalThis, prevGlobals);
-    }
+    // Une erreur serveur non JSON ne mentionne pas de connexion internet
+    const errNode = renderWith(fakePage, "fr", () =>
+      errorView({ code: "SERVER_ERROR", message: "Constat ne répond pas pour le moment." }, "shop.fr"));
+    const allText = [];
+    const collectText = (n) => {
+      if (n.textContent) allText.push(n.textContent);
+      for (const c of n.children || []) collectText(c);
+    };
+    collectText(errNode);
+    const rendered = allText.join(" ");
+    assert.ok(rendered.includes("Constat ne répond pas pour le moment"));
+    assert.equal(rendered.toLowerCase().includes("connexion internet"), false);
   });
 
   it("15 — XHTML : <script ... /> auto-fermant seulement en application/xhtml+xml, xml:lang en repli partout", async () => {

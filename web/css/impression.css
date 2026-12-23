@@ -33,6 +33,7 @@ h2, summary { break-after: avoid; }
 .themes li { grid-template-columns: 11rem 1fr 2.5rem 11.5rem; padding-block: 0.4rem; }
 .themes .jauge, .themes .discret { grid-column: auto; grid-row: auto; }
 .mesures dl div { padding-block: 0.4rem; }
+.cercle { animation: none !important; }
 .jauge, .numero, .bande, .croquis-numero rect { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 
 /* Bandes à fond clair : si l'imprimante ignore les fonds, le texte reste noir sur blanc. */
