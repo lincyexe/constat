@@ -8,7 +8,11 @@ Tout le texte visible est en français simple, au vouvoiement. Aucune bibliothè
 | Dossier | Rôle |
 |---|---|
 | `lib/guard.js` | Valide une adresse. Fonctions pures. |
-| `lib/collect.js` | Télécharge le site et en tire des **faits** (`Facts`). Aucun jugement. |
+| `lib/net.js` | Requêtes contrôlées : garde, budget, délais, redirections. |
+| `lib/html.js` | Lecteur de balises HTML, en une passe. Pur. |
+| `lib/patterns.js` | Listes : traceurs, bandeaux de consentement, pages anti-robot. |
+| `lib/page.js` | Transforme le HTML en faits. Pur. |
+| `lib/collect.js` | Enchaîne les étapes et rend les **faits** (`Facts`). Aucun jugement. |
 | `lib/rules/*.js` | Transforme les faits en résultats. Fonctions pures, testables dans Node. |
 | `lib/advice.js` | Textes français de chaque règle. |
 | `lib/report.js` | `buildReport(facts)` : applique les règles, calcule la note, trie. Pur. |
@@ -42,7 +46,7 @@ Tout le texte visible est en français simple, au vouvoiement. Aucune bibliothè
 - Refuser : toute IP (v4, v6, formes décimales, hexadécimales, octales), les noms sans point, `localhost`, `.local`, `.internal`, `.lan`, `.home`, `.corp`, `.test`, `.invalid`, `.example`, `.onion`, `.arpa`, et `constat-web.pages.dev` avec ses sous-domaines.
 - **Redirections suivies à la main** (`redirect: "manual"`), chaque saut repasse par le garde. Les ressources et `robots.txt`/`sitemap` aussi.
 - Page : 8 s, 1 Mo de HTML au maximum (au-delà : on coupe et `html.truncated = true`). Ressource : `HEAD`, 4 s. Analyse entière : 20 s.
-- Offre gratuite Cloudflare : 50 sous-requêtes (cache compris), 6 connexions à la fois, 10 ms de calcul. Donc 25 ressources au maximum, 5 à la fois, **40 sous-requêtes au total**, HTML lu en flux avec `HTMLRewriter`, jamais avec des expressions régulières sur la page entière.
+- Offre gratuite Cloudflare : 50 sous-requêtes (cache compris), 6 connexions à la fois, 10 ms de calcul. Donc 25 ressources au maximum, 5 à la fois, **40 sous-requêtes au total**, HTML lu par `lib/html.js`, un lecteur de balises écrit à la main. `HTMLRewriter` a été essayé : environ 25 µs par balise à cause des allers-retours vers JavaScript, soit 40 ms pour une page normale.
 - Agent annoncé : `Constat/1.0 (+https://github.com/lincyexe/constat)`.
 - Le HTML du site n'est jamais renvoyé, ni gardé. Seuls des textes courts (300 caractères au maximum) sortent, et la page les affiche avec `textContent`.
 - Cache d'un rapport : 10 minutes par adresse, avec la Cache API. La limite par IP utilise aussi la Cache API : elle est approximative (par centre de données) et la clé contient un SHA-256 de l'IP, jamais l'IP.
