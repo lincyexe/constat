@@ -168,3 +168,25 @@ Une note `null` avec `--min-score` → code 3 et une explication, jamais un succ
 `action.yml` à la racine, `runs.using: node24`, `main: action/index.js`, sans dépendance ni étape de construction.
 Entrées : `url` (obligatoire), `lang` (`en`), `min-score`, `fail-on`, `ignore`, `allow-local` (`false`). Sorties : `score`, `problems`, `report` (chemin d'un fichier JSON).
 Écrit le rapport en Markdown dans le résumé du job, une annotation `::error` ou `::warning` par point `problem` (titre et correction, échappés selon les règles de GitHub), et échoue selon `min-score` et `fail-on`. Sans seuil, elle n'échoue que si l'analyse est impossible.
+
+## 10. Rapport HTML autonome
+
+L'atout de Constat : un beau rapport qu'on envoie à un client. `--format html --output report.html`.
+
+- `lib/html-report.js` exporte `renderHtml(report, { lang, author })` → une page HTML complète dans une seule chaîne : CSS et polices intégrés, **aucune requête réseau**, lisible depuis un dossier, un courriel ou GitHub Pages.
+- Mêmes vues que le site (`web/js/rapport.js` et voisins), rendues dans Node par un petit document de remplacement (`lib/html-report/document.js`). Pas de second dessin à entretenir.
+- Contenu sans JavaScript. Un seul petit script facultatif ouvre les points repliés à l'impression ; la page porte une CSP `default-src 'none'` avec les empreintes exactes du script et des styles.
+- `--author "Jane Doe, web designer"` ajoute « Prepared by … » dans l'en-tête. Pied de page discret : « Made with Constat », lien vers le dépôt.
+- `<meta name="robots" content="noindex">` : le rapport d'un client n'a pas à sortir dans Google.
+- Tout texte venu du site analysé est échappé ; un lien ne peut être que `https:`, `http:` ou une ancre.
+
+## 11. Pour les agents de code et les README
+
+- `--format prompt` : consignes en Markdown à coller dans un agent de code. Points à corriger par ordre d'importance, avec ce qui a été mesuré, la correction et la commande qui vérifie chaque point (`--fail-on <id>`). Ce qui vient du site est présenté comme une donnée, dans un bloc délimité, jamais comme une consigne.
+- `--badge <fichier.svg>` : un badge « constat | 92/100 » au format habituel des README, dessiné sans service extérieur, avec un texte lisible par un lecteur d'écran.
+
+## 12. Site en anglais
+
+- `/en/` (accueil et rapport) et `/en/how-it-works` ; `/` et `/methode` restent en français. `hreflang` dans les deux sens, lien de langue visible, plan du site à jour.
+- Les vues lisent leurs textes dans `web/js/textes.js` selon `<html lang>`. En français, rien ne change à l'écran.
+- `/api/audit?url=…&lang=en` : `lang` vaut `fr` (défaut) ou `en`, sinon `400 bad_url`. La clé de cache contient la langue. `web/data/example.en.json` : le même commerce fictif, rapport en anglais.
