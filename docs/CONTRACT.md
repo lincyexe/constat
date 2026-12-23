@@ -118,3 +118,53 @@ Seuils : poids total ≤ 1,5 Mo ok, ≤ 4 Mo à améliorer, au-delà problème �
 - Tri : `problem`, `improve`, `unknown`, `ok`, puis poids décroissant.
 - `effort` : `rapide` (moins d'une heure) | `moyen` (une demi-journée) | `long`. `who` : `vous` | `prestataire`.
 - `title` dépend du statut (ex. « Votre site n'est pas sécurisé » / « Votre site est sécurisé »).
+
+## 7. Langues
+
+Le moteur ne contient plus de phrases. Une règle rend `{ status, detail: { key, params }, evidence }`.
+
+| Fichier | Contenu |
+|---|---|
+| `lib/i18n/fr.js`, `lib/i18n/en.js` | `{ categories, advice, details, verdict, caps, format }`, mêmes clés dans les deux |
+| `lib/i18n/index.js` | `getTexts(lang)` ; langue inconnue → erreur claire |
+
+- `buildReport(facts, { lang = "fr", demo })` rend exactement la section 6, plus `lang`. En français, la sortie ne change pas d'un caractère : `web/data/exemple.json` le prouve (seul `lang` s'ajoute).
+- Le **jugement ne dépend jamais de la langue du rapport**, seulement des faits.
+- `format` : octets (`1,5 Mo` / `1.5 MB`) et nombres (`1 800` / `1,800`).
+- L'anglais est écrit pour un propriétaire de site, sans jargon, pas traduit mot à mot.
+
+### Règles pour un site du monde entier
+
+- `legal` : absence = `problem` si le site est français ou allemand (`lang` commençant par `fr` ou `de`, ou domaine en `.fr`, `.de`, `.at`), sinon `improve`. Un lien « Terms », « Legal », « Imprint », « Aviso legal », « Note legali »… suffit.
+- `privacy`, `contact` : reconnaître au moins l'anglais, l'allemand, l'espagnol, l'italien, le portugais et le néerlandais. « contacts » au milieu d'une longue phrase n'est pas un lien de contact.
+- Téléphone : un lien `tel:` suffit, ou un numéro international visible (`+44 20 7946 0958`), ou un numéro français.
+
+## 8. Ligne de commande
+
+`bin/constat.js`, Node 22 ou plus, **aucune dépendance**. `npx github:lincyexe/constat example.com`.
+
+```
+constat <url> [options]
+  --lang en|fr         langue du rapport (défaut : en)
+  --format text|json|markdown   (défaut : text)
+  --output <fichier>   écrit le rapport dans un fichier
+  --min-score <0-100>  code de sortie 1 si la note est inférieure
+  --fail-on <ids>      code de sortie 1 si une de ces règles est en `problem` (liste séparée par des virgules)
+  --ignore <ids>       retire ces règles du rapport et de la note
+  --allow-local        autorise localhost, les IP privées et tous les ports (site en développement)
+  --verbose            affiche aussi les points bons et tous les conseils
+  --no-color, --help, --version
+```
+
+Codes de sortie : `0` tout va bien · `1` seuil non atteint · `2` mauvaise utilisation · `3` analyse impossible. Le rapport va sur stdout, les messages sur stderr. Couleurs seulement dans un terminal, et `NO_COLOR` est respecté. Tout texte venu du site est nettoyé de ses caractères de contrôle (pas d'injection de séquences de terminal) et échappé en Markdown.
+
+`collect(input, { allowLocal, viaCloudflare })` : `allowLocal` (défaut `false`) relâche le garde pour la machine de l'utilisateur, jamais dans `functions/`. `viaCloudflare` (défaut `false`, `true` dans `functions/`) garde `compression = null` derrière Cloudflare ; ailleurs, l'absence de compression est un vrai fait. Agent annoncé en ligne de commande : le même.
+Une note `null` avec `--min-score` → code 3 et une explication, jamais un succès silencieux.
+
+`index.js` à la racine : `audit(url, options)` → `Report`, `AuditError`, `RULE_IDS`. Déclaré dans `exports` de `package.json`.
+
+## 9. Action GitHub
+
+`action.yml` à la racine, `runs.using: node24`, `main: action/index.js`, sans dépendance ni étape de construction.
+Entrées : `url` (obligatoire), `lang` (`en`), `min-score`, `fail-on`, `ignore`, `allow-local` (`false`). Sorties : `score`, `problems`, `report` (chemin d'un fichier JSON).
+Écrit le rapport en Markdown dans le résumé du job, une annotation `::error` ou `::warning` par point `problem` (titre et correction, échappés selon les règles de GitHub), et échoue selon `min-score` et `fail-on`. Sans seuil, elle n'échoue que si l'analyse est impossible.
