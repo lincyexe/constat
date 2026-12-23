@@ -6,7 +6,13 @@ import { EFFORT, STATUS, WHO, formatBytes, formatDate, formatSeconds, plural } f
 import { shortPoint, problemPoint } from './point.js';
 
 export function reportView(report) {
-  const findings = report.findings.map((finding) => shortenEvidence(finding, report.url));
+  let siteOrigin = '';
+  try {
+    if (report.url) siteOrigin = new URL(report.url).origin;
+  } catch {
+    siteOrigin = '';
+  }
+  const findings = (report.findings ?? []).map((finding) => shortenEvidence(finding, siteOrigin));
   const byStatus = (status) => findings.filter((finding) => finding.status === status);
   // Le moteur trie déjà : problèmes d'abord, puis améliorations. Le numéro suit cet ordre.
   const toFix = [...byStatus('problem'), ...byStatus('improve')]
@@ -20,9 +26,9 @@ export function reportView(report) {
       el('div', { class: 'rapport-haut' }, priorities(toFix), sketch(toFix)),
     ),
     actionBar(report),
-    el('div', { class: 'feuille feuille-double' }, themes(report), measures(report.facts)),
+    el('div', { class: 'feuille feuille-double' }, themes(report), measures(report.facts ?? {})),
     el('div', { class: 'colonnes' },
-      problemColumn(toFix, report.categories),
+      problemColumn(toFix, report.categories ?? []),
       goodColumn(byStatus('ok')),
     ),
     unknownPoints(byStatus('unknown')),
@@ -34,9 +40,11 @@ export function reportView(report) {
 }
 
 // Les fichiers du site s'affichent sans répéter son adresse : /photos/vitrine.jpg
-function shortenEvidence(finding, siteUrl) {
-  const { origin } = new URL(siteUrl);
-  const evidence = finding.evidence.map((text) => (text.startsWith(`${origin}/`) ? text.slice(origin.length) : text));
+function shortenEvidence(finding, siteOrigin) {
+  const raw = Array.isArray(finding.evidence) ? finding.evidence : [];
+  const evidence = siteOrigin
+    ? raw.map((text) => (text.startsWith(`${siteOrigin}/`) ? text.slice(siteOrigin.length) : text))
+    : raw;
   return { ...finding, evidence };
 }
 
@@ -48,9 +56,10 @@ function demoBanner() {
 }
 
 function heading(report) {
+  const formattedDate = formatDate(report.analyzedAt);
   return el('header', { class: 'rapport-tete' },
-    el('h1', { tabindex: '-1' }, 'Constat du site ', el('span', { class: 'adresse' }, report.host)),
-    el('p', { class: 'discret' }, `Page analysée le ${formatDate(report.analyzedAt)}`));
+    el('h1', { tabindex: '-1' }, 'Constat du site ', el('span', { class: 'adresse' }, report.host || '')),
+    formattedDate ? el('p', { class: 'discret' }, `Page analysée le ${formattedDate}`) : null);
 }
 
 // --- Note et verdict -------------------------------------------------------
@@ -143,10 +152,10 @@ function themeSummary({ counts, score }) {
 
 function measures(facts) {
   const rows = [];
-  if (facts.responseMs !== null) rows.push(['Temps de réponse', formatSeconds(facts.responseMs)]);
-  if (facts.totalBytes !== null) rows.push(['Poids mesuré', formatBytes(facts.totalBytes)]);
-  if (facts.found) rows.push(['Fichiers mesurés', `${facts.measured} sur ${facts.found}`]);
-  rows.push(['Redirections', facts.redirects]);
+  if (facts.responseMs !== null && facts.responseMs !== undefined) rows.push(['Temps de réponse', formatSeconds(facts.responseMs)]);
+  if (facts.totalBytes !== null && facts.totalBytes !== undefined) rows.push(['Poids mesuré', formatBytes(facts.totalBytes)]);
+  if (facts.found && facts.measured !== null && facts.measured !== undefined) rows.push(['Fichiers mesurés', `${facts.measured} sur ${facts.found}`]);
+  if (facts.redirects !== null && facts.redirects !== undefined) rows.push(['Redirections', facts.redirects]);
   if (facts.generator) rows.push(['Fabriqué avec', facts.generator]);
 
   return el('section', { class: 'mesures' },

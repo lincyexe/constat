@@ -36,7 +36,9 @@ export function formatSeconds(ms) {
 }
 
 export function formatDate(iso) {
-  return date.format(new Date(iso));
+  if (!iso) return '';
+  const parsed = new Date(iso);
+  return Number.isNaN(parsed.getTime()) ? '' : date.format(parsed);
 }
 
 export function plural(count, one, many) {

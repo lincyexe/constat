@@ -13,9 +13,10 @@ const NEXT_STEP = {
   HTTP_ERROR: "Vérifiez que l'adresse mène bien à la page d'accueil du site.",
   NOT_HTML: "Donnez l'adresse de la page d'accueil, pas celle d'une image ou d'un document.",
   TOO_MANY_REDIRECTS: 'Le site renvoie sans fin vers une autre adresse. Signalez-le à la personne qui le gère.',
+  SERVER_ERROR: 'Réessayez dans quelques minutes.',
   OFFLINE: 'Vérifiez votre connexion internet, puis réessayez.',
 };
-const RETRY = ['UNREACHABLE', 'TIMEOUT', 'HTTP_ERROR', 'REFUSED', 'OFFLINE'];
+const RETRY = ['UNREACHABLE', 'TIMEOUT', 'HTTP_ERROR', 'REFUSED', 'SERVER_ERROR', 'OFFLINE'];
 
 export function errorView(error, site = '') {
   const known = error.code in NEXT_STEP;

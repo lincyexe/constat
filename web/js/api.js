@@ -11,8 +11,13 @@ export class ReportError extends Error {
 export async function fetchReport(site, cancelSignal) {
   const signal = AbortSignal.any([cancelSignal, AbortSignal.timeout(MAX_WAIT)]);
   const answer = await getJson(`/api/audit?url=${encodeURIComponent(site)}`, signal);
-  if (answer.ok) return answer.report;
-  throw new ReportError(answer.error.code, answer.error.message);
+  if (answer && typeof answer === 'object') {
+    if (answer.ok && answer.report && typeof answer.report === 'object') return answer.report;
+    if (answer.error && typeof answer.error === 'object' && answer.error.code) {
+      throw new ReportError(answer.error.code, answer.error.message || "Le rapport n'a pas pu être affiché.");
+    }
+  }
+  throw new ReportError('SERVER_ERROR', 'Constat ne répond pas pour le moment.');
 }
 
 export function fetchExample(cancelSignal) {
@@ -20,14 +25,19 @@ export function fetchExample(cancelSignal) {
 }
 
 async function getJson(url, signal) {
+  let response;
   try {
-    const response = await fetch(url, { signal });
-    return await response.json();
+    response = await fetch(url, { signal });
   } catch (error) {
     if (error.name === 'AbortError') throw error; // annulé par le visiteur
     if (error.name === 'TimeoutError') {
       throw new ReportError('TIMEOUT', "L'analyse a pris trop de temps.");
     }
     throw new ReportError('OFFLINE', 'Constat ne répond pas pour le moment.');
+  }
+  try {
+    return await response.json();
+  } catch {
+    throw new ReportError('SERVER_ERROR', 'Constat ne répond pas pour le moment.');
   }
 }

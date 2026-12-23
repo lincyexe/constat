@@ -42,14 +42,14 @@ Tout le texte visible est en français simple, au vouvoiement. Aucune bibliothè
 
 ## 3. Garde-fous du collecteur
 
-- `http:` et `https:` seulement, ports 80 et 443 (ou vide), pas d'identifiants dans l'adresse. Sans protocole, essayer `https://` puis `http://` si la connexion échoue.
+- `http:` et `https:` seulement, ports 80 et 443 (ou vide), pas d'identifiants dans l'adresse. Sans protocole, essayer `https://` puis `http://` si la connexion échoue. L'API ignore la partie `?…` de l'adresse saisie (le chemin est gardé) ; les redirections conservent leurs paramètres.
 - Refuser : toute IP (v4, v6, formes décimales, hexadécimales, octales), les noms sans point, `localhost`, `.local`, `.internal`, `.lan`, `.home`, `.corp`, `.test`, `.invalid`, `.example`, `.onion`, `.arpa`, et `constat-web.pages.dev` avec ses sous-domaines.
-- **Redirections suivies à la main** (`redirect: "manual"`), chaque saut repasse par le garde. Les ressources et `robots.txt`/`sitemap` aussi.
-- Page : 8 s, 1 Mo de HTML au maximum (au-delà : on coupe et `html.truncated = true`). Ressource : `GET` d'un seul octet (`Range`), qui annonce la taille totale, 4 s. Analyse entière : 20 s.
+- **Redirections suivies à la main** (`redirect: "manual"`), chaque saut repasse par le garde. Les ressources et `robots.txt`/`sitemap` aussi. Un `Sitemap` déclaré dans `robots.txt` n'est suivi que sur le même hôte, un sous-domaine ou le domaine parent du site analysé (sinon repli sur `/sitemap.xml`).
+- Page : 8 s, 1 Mo de HTML au maximum (au-delà : on coupe et `html.truncated = true`). Ressource : `GET` d'un seul octet (`Range`), qui annonce la taille totale, 4 s. Au plus 12 requêtes de pesée par hôte étranger au site (sous-domaines du site exclus, redirections comprises) ; au-delà, on passe aux ressources d'autres hôtes dans la limite de 25 ressources. Analyse entière : 20 s.
 - Offre gratuite Cloudflare : 50 sous-requêtes (cache compris), 6 connexions à la fois, 10 ms de calcul. Donc 25 ressources au maximum, 5 à la fois, **40 sous-requêtes au total**, HTML lu par `lib/html.js`, un lecteur de balises écrit à la main. `HTMLRewriter` a été essayé : environ 25 µs par balise à cause des allers-retours vers JavaScript, soit 40 ms pour une page normale.
 - Agent annoncé : `Constat/1.0 (+https://github.com/lincyexe/constat)`.
 - Le HTML du site n'est jamais renvoyé, ni gardé. Seuls des textes courts (300 caractères au maximum) sortent, et la page les affiche avec `textContent`.
-- Cache d'un rapport : 10 minutes par adresse, avec la Cache API. La limite par IP utilise aussi la Cache API : elle est approximative (par centre de données) et la clé contient un SHA-256 de l'IP, jamais l'IP.
+- Cache d'un rapport : 10 minutes par adresse, avec la Cache API. La limite par IP utilise aussi la Cache API : elle est approximative (par centre de données) et la clé contient un SHA-256 de l'IP normalisée (préfixe `/64` en IPv6), jamais l'IP.
 
 ## 4. `Facts`
 

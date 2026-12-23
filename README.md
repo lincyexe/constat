@@ -29,7 +29,7 @@ adresse ──► garde ──► téléchargement ──► faits ──► 28 
 
 **Tenir dans 10 ms de calcul.** L'offre gratuite de Cloudflare coupe une requête qui calcule trop longtemps. `HTMLRewriter`, l'analyseur fourni, demande un aller-retour vers JavaScript à chaque balise : 57 ms pour une page de 1 500 balises. Un lecteur HTML écrit à la main, en une seule passe, descend à 4,3 ms (mesures en local, `node scripts/bench.mjs`). Sur 15 pages réelles, il compte les mêmes titres, images, liens et champs que Chromium.
 
-**Télécharger l'adresse d'un inconnu sans se faire piéger.** Un visiteur peut donner l'adresse d'un réseau privé, ou d'un site qui redirige vers elle. Chaque adresse, chaque redirection et chaque fichier repasse par le même garde. Le nombre de requêtes, leur durée et leur taille sont bornés.
+**Télécharger l'adresse d'un inconnu sans se faire piéger.** Un visiteur peut donner l'adresse d'un réseau privé, ou d'un site qui redirige vers elle. Chaque adresse, chaque redirection et chaque fichier repasse par le même garde. Le nombre de requêtes, leur durée et leur taille sont bornés, y compris vers un site tiers cité par la page.
 
 **Peser un fichier sans le télécharger.** `HEAD` ne donne pas toujours la taille. L'outil demande un seul octet : le serveur répond avec la taille totale.
 

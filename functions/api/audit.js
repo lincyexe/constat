@@ -1,7 +1,7 @@
 // Route HTTP Cloudflare Pages Functions : GET /api/audit?url=<adresse>
 // Gère la protection cross-site, la validation, la limite par IP, le cache et les erreurs.
 
-import { checkUrl } from "../../lib/guard.js";
+import { checkUrl, hasExplicitProtocol } from "../../lib/guard.js";
 import { collect as defaultCollect, AuditError } from "../../lib/collect.js";
 import { buildReport as defaultBuildReport } from "../../lib/report.js";
 import {
@@ -117,7 +117,8 @@ export async function handleAudit(request, deps = {}) {
     return errorResponse("INVALID_URL");
   }
 
-  const checked = checkUrl(rawUrl);
+  // On analyse une page d'accueil : la partie "?…" saisie est ignorée (les redirections gardent les leurs).
+  const checked = checkUrl(rawUrl, { stripSearch: true });
   if (!checked.ok) {
     return errorResponse(checked.code);
   }
@@ -140,10 +141,13 @@ export async function handleAudit(request, deps = {}) {
 
   const collectFn = deps.collect ?? defaultCollect;
   const buildReportFn = deps.buildReport ?? defaultBuildReport;
+  const collectTarget = hasExplicitProtocol(rawUrl)
+    ? checked.url
+    : checked.url.slice("https://".length);
 
   let facts;
   try {
-    facts = await collectFn(rawUrl, {
+    facts = await collectFn(collectTarget, {
       fetch: deps.fetch,
       now,
     });
@@ -161,7 +165,13 @@ export async function handleAudit(request, deps = {}) {
     return errorResponse("INTERNAL_ERROR");
   }
 
-  await putCachedReport(checked.url, report, cacheOption);
+  // Un repli https -> http ne doit pas empoisonner la clé de cache https://.
+  const fellBackToHttp =
+    checked.url.startsWith("https://") &&
+    typeof report?.url === "string" &&
+    report.url.startsWith("http://");
+  const cacheTarget = fellBackToHttp ? report.url : checked.url;
+  await putCachedReport(cacheTarget, report, cacheOption);
   return jsonResponse({ ok: true, report }, 200);
 }
 
